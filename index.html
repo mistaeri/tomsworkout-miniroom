@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>탐습운 미니룸 · 탐습운 공유 자료실</title>
+<meta name="description" content="탐습운 운동방 미니룸에서 물건을 콕 누르면 줌·운동방, 신입 한 장 가이드, 2027 일정 17개, 출석부 36개, 자세별 코칭 노트, 추천 운동템, 녹음 서랍이 열려요.">
+<meta name="theme-color" content="#F3EEE3">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="탐습운 미니룸 · 탐습운 공유 자료실">
+<meta property="og:description" content="운동방 안의 물건을 눌러 자료를 찾아보세요 — 2027 일정 17개 · 출석부 36개 · 자세별 코칭 · 추천 운동템">
+<meta property="og:image" content="bg.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏠%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="bg.png" as="image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --paper:#F3EEE3; --paper-2:#FBF8F2; --card:#FFFDF9;
+  --ink:#3B342C; --ink-2:#5A5044; --muted:#857A6B;
+  --line:#E3D9C8; --line-2:#D5C8B2;
+  --blue:#2D75B0; --blue-d:#1F5D92; --blue-soft:#E7F0F9;
+  --sage:#528C6E; --sage-d:#3A6B53; --sage-soft:#E8F1EB;
+  --navy:#1D3354; --navy-soft:#E9EEF5;
+  --amber:#9C6418; --amber-soft:#FAF0DC;
+  --warm:#B85F41; --warm-soft:#FAEDE7;
+  --shadow:0 10px 30px rgba(70,56,36,.10);
+}
+body{
+  margin:0; color:var(--ink); background-color:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.32  0 0 0 0 0.27  0 0 0 0 0.19  0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  line-height:1.55; word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+body.no-scroll{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue-d)}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;padding:8px 14px;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid rgba(45,117,176,.55);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(14px,2.6vw,24px)}
+
+/* ---------- header ---------- */
+.site-head{padding:clamp(20px,3.2vw,36px) 0 4px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--sage-soft);color:var(--sage-d);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.site-head h1{margin:10px 0 6px;font-size:clamp(28px,3.8vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.lead{margin:0;color:var(--ink-2);font-size:clamp(14px,1.25vw,16px);font-weight:500}
+.btn-padlet{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 16px rgba(45,117,176,.28);transition:transform .15s,background .15s;white-space:nowrap}
+.btn-padlet:hover{background:var(--blue-d);transform:translateY(-1px)}
+
+/* ---------- room ---------- */
+.room-wrap{margin-top:14px}
+.room{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#F4F0E5;
+  box-shadow:0 18px 46px rgba(74,58,34,.14), inset 0 0 0 1px rgba(255,255,255,.45);
+  aspect-ratio:1344/756; container-type:inline-size; --zoom:1.25; isolation:isolate}
+.room-inner{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%) scale(var(--zoom));transform-origin:center center}
+.room-inner>img.bg{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
+
+.hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+  transform:translate(-50%,-50%);margin:0;padding:0;border:0;background:transparent;
+  border-radius:16px; -webkit-tap-highlight-color:transparent; z-index:2}
+.hotspot::before{content:"";position:absolute;inset:-3px;border-radius:16px;background:rgba(255,248,224,0);
+  box-shadow:0 0 0 0 rgba(45,117,176,0);transition:background .2s,box-shadow .2s}
+.hotspot .breath{position:absolute;left:50%;top:50%;width:74%;height:74%;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(closest-side, rgba(255,214,120,.42), rgba(255,214,120,0));
+  animation:breath 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes breath{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+@media (hover:hover){
+  .hotspot:hover::before,.hotspot:focus-visible::before{background:rgba(255,249,226,.25);
+    box-shadow:0 0 0 2px rgba(45,117,176,.65),0 0 26px rgba(45,117,176,.28)}
+  .hotspot:hover{z-index:6}
+  .hotspot:hover .bubble{background:#FFFDF7;box-shadow:0 8px 20px rgba(45,117,176,.26);border-color:rgba(45,117,176,.55)}
+}
+.hotspot:focus-visible{z-index:6}
+
+.bubble{position:absolute;z-index:4;display:inline-flex;align-items:center;white-space:nowrap;
+  font-size:13px;font-size:clamp(11px,1.08cqw,13.5px);font-weight:700;line-height:1;color:var(--ink);
+  background:#FFFCF3;border:1px solid rgba(168,150,120,.8);border-radius:999px;padding:.56em .86em .6em;
+  box-shadow:0 5px 14px rgba(70,52,28,.16);pointer-events:none;letter-spacing:-.01em;
+  transition:background .2s,box-shadow .2s,border-color .2s}
+.bubble::after{content:"";position:absolute;width:0;height:0;border:6px solid transparent}
+.bubble--up{left:50%;bottom:calc(100% + 8px);transform:translateX(-50%)}
+.bubble--up::after{top:100%;left:50%;transform:translateX(-50%);border-top-color:#FFFCF3;border-bottom-width:0}
+.bubble--down{left:50%;top:calc(100% + 8px);transform:translateX(-50%)}
+.bubble--down::after{bottom:100%;left:50%;transform:translateX(-50%);border-bottom-color:#FFFCF3;border-top-width:0}
+.bubble--left{right:calc(100% + 9px);top:50%;transform:translateY(-50%)}
+.bubble--left::after{left:100%;top:50%;transform:translateY(-50%);border-left-color:#FFFCF3;border-right-width:0}
+.bubble--right{left:calc(100% + 9px);top:50%;transform:translateY(-50%)}
+.bubble--right::after{right:100%;top:50%;transform:translateY(-50%);border-right-color:#FFFCF3;border-left-width:0}
+
+.pin{display:none;position:absolute;left:var(--pinl,50%);top:var(--pint,50%);transform:translate(-50%,-50%);
+  width:17px;height:17px;border-radius:50%;background:rgba(255,252,244,.95);
+  border:1.5px solid rgba(45,117,176,.7);box-shadow:0 3px 8px rgba(70,52,28,.25);
+  align-items:center;justify-content:center;font-size:9px;line-height:1;pointer-events:auto}
+
+/* ---------- quick menu chips ---------- */
+.quick{margin:14px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.chip{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13.5px;
+  letter-spacing:-.02em;box-shadow:0 3px 10px rgba(80,60,30,.06);line-height:1.2;text-align:center;
+  transition:transform .15s,border-color .15s,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.chip em{font-style:normal;font-size:16px;line-height:1}
+.chip:hover{transform:translateY(-2px);border-color:rgba(45,117,176,.55);box-shadow:0 8px 18px rgba(45,117,176,.16);background:#fff}
+.chip:active{transform:translateY(0);background:var(--blue-soft)}
+
+/* ---------- footer ---------- */
+.site-foot{margin:26px 0 0;padding:20px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.site-foot p{margin:4px 0}
+.site-foot .foot-title{font-weight:800;color:var(--ink);font-size:14.5px}
+.site-foot a{font-weight:700}
+.site-foot .foot-small{font-size:12px;opacity:.9}
+
+/* ---------- backdrop + sheet ---------- */
+.backdrop{position:fixed;inset:0;z-index:50;background:rgba(43,34,22,.46);animation:fadeIn .2s ease-out;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{position:fixed;left:50%;bottom:0;z-index:60;width:min(760px,100vw);max-height:88vh;max-height:min(88dvh,900px);
+  display:flex;flex-direction:column;overflow:hidden;background:var(--paper-2);
+  border-radius:26px 26px 0 0;box-shadow:0 -16px 60px rgba(40,30,14,.30);
+  transform:translateX(-50%);animation:sheetUp .32s cubic-bezier(.2,.8,.25,1)}
+@keyframes sheetUp{from{transform:translate(-50%,44px);opacity:.35}to{transform:translate(-50%,0);opacity:1}}
+.grab{flex:none;width:44px;height:5px;border-radius:999px;background:#D8CCB8;margin:10px auto 0}
+.sheet-close{position:absolute;top:12px;right:12px;z-index:5;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,253,249,.94);font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(70,52,28,.12);color:var(--ink-2)}
+.sheet-close:hover{background:#fff;border-color:var(--line-2)}
+.sheet-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.panel{padding:18px clamp(16px,4vw,30px) 22px}
+@media (min-width:760px){
+  .sheet{top:50%;bottom:auto;width:min(840px,92vw);max-height:86vh;border-radius:24px;
+    transform:translate(-50%,-50%);animation:sheetPop .22s ease-out}
+  @keyframes sheetPop{from{opacity:0;transform:translate(-50%,-48.5%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .grab{display:none}
+  .panel{padding-top:26px}
+}
+
+/* ---------- panel header ---------- */
+.p-head{display:flex;align-items:center;gap:14px;padding-right:44px;margin-bottom:10px}
+.p-emoji{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;background:var(--blue-soft);border:1px solid rgba(45,117,176,.22)}
+.tone-sage .p-emoji{background:var(--sage-soft);border-color:rgba(82,140,110,.26)}
+.tone-warm .p-emoji{background:var(--warm-soft);border-color:rgba(184,95,65,.24)}
+.tone-navy .p-emoji{background:var(--navy-soft);border-color:rgba(29,51,84,.2)}
+.p-kicker{margin:0 0 2px;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+.p-title{margin:0;font-size:clamp(21px,3.2vw,26px);font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.p-desc{margin:10px 0 16px;color:var(--ink-2);font-size:14.5px}
+.sec-title{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.sec-title::before{content:"";flex:none;width:4px;height:15px;border-radius:2px;background:var(--blue)}
+.note{margin:9px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- link cards ---------- */
+.link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.link-card{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 3px 10px rgba(80,60,30,.05);flex-wrap:wrap}
+.link-card .ico{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:19px}
+.link-card .lc-main{flex:1 1 140px;min-width:0}
+.link-card .nm{display:block;font-weight:800;font-size:14.5px;letter-spacing:-.01em}
+.link-card .ds{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.link-card .go{margin-left:auto;color:var(--blue);font-weight:800;font-size:15px}
+.link-card.is-pending{border-style:dashed;background:#FBF8F0;box-shadow:none}
+.link-card.is-pending .ico{background:#F1EADA;filter:grayscale(.2)}
+.badge-soon{display:inline-flex;align-items:center;white-space:nowrap;font-size:11px;font-weight:800;color:var(--amber);
+  background:var(--amber-soft);border:1px solid rgba(156,100,24,.28);border-radius:999px;padding:3px 8px;letter-spacing:-.01em;line-height:1.3}
+
+/* ---------- time table ---------- */
+.time-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+.time-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.time-lab{flex:none;font-size:12px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:8px;padding:4px 8px;min-width:62px;text-align:center}
+.time-row:nth-child(2) .time-lab{color:var(--blue-d)}
+.time-row:nth-child(3) .time-lab{color:var(--sage-d);background:var(--sage-soft)}
+.time{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.time small{font-weight:600;color:var(--muted);font-size:11.5px}
+
+/* ---------- sequence ---------- */
+.seq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.seq-card{border-radius:16px;padding:12px 12px 12px 14px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lc,var(--blue))}
+.seq-card.seq-l{--lc:var(--sage)}
+.seq-card.seq-b{--lc:var(--blue)}
+.seq-card.seq-c{--lc:var(--navy)}
+.seq-card .l{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--lc)}
+.seq-card .t{font-size:13px;font-weight:800;margin-top:1px}
+.seq-card .e{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.seq-arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:800;font-size:16px}
+@media (max-width:560px){
+  .seq{grid-template-columns:1fr}
+  .seq-arrow{transform:rotate(90deg);line-height:1;height:14px}
+  .link-grid{grid-template-columns:1fr}
+}
+
+/* ---------- CTA ---------- */
+.cta{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(135deg,var(--blue),#25618f);color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(45,117,176,.28)}
+.cta:hover{filter:brightness(1.06)}
+.cta .ico{font-size:22px;flex:none}
+.cta strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.cta small{display:block;opacity:.9;font-size:12px;line-height:1.45}
+.cta .go{margin-left:auto;font-size:18px;font-weight:800;flex:none}
+.cta.cta-sage{background:linear-gradient(135deg,var(--sage),#3B6F57);box-shadow:0 10px 24px rgba(82,140,110,.28)}
+.cta.cta-navy{background:linear-gradient(135deg,var(--navy),#16294a);box-shadow:0 10px 24px rgba(29,51,84,.28)}
+
+/* ---------- board ---------- */
+.guide-frame{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 22px rgba(70,52,28,.12)}
+.img-zoom{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.img-zoom img{display:block;width:100%;height:auto}
+.img-cap{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:9px 12px;font-size:12px;color:var(--muted);background:var(--card);border-top:1px solid var(--line)}
+.img-cap a{font-weight:700;white-space:nowrap}
+.news-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;margin-top:14px}
+@media (max-width:620px){.news-grid{grid-template-columns:1fr}}
+.news-card{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(80,60,30,.05)}
+.poster-thumb{display:flex;justify-content:center;background:#F6F1E6;padding:10px}
+.poster-thumb img{height:250px;width:auto;max-width:100%;border-radius:10px;box-shadow:0 6px 16px rgba(70,52,28,.2)}
+.news-body{padding:11px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.news-body h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.news-body p{margin:0;font-size:13px;color:var(--ink-2)}
+.news-body .text-link{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700;text-decoration:none}
+.news-body .text-link:hover{text-decoration:underline}
+.check-card{padding:14px 16px}
+.check-card h3{margin:0 0 9px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.check-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.check-card li{display:flex;gap:8px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.check-card li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--sage-soft);color:var(--sage-d);
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.check-card b{color:var(--ink)}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tab{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.tab i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);background:#EFE8DA;border-radius:999px;padding:1px 6px}
+.tab:hover{border-color:rgba(45,117,176,.5)}
+.tab.is-active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(45,117,176,.25)}
+.tab.is-active i{background:rgba(255,255,255,.24);color:#fff}
+@media (max-width:640px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none}
+}
+
+/* ---------- calendar ---------- */
+.cal-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cal-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.cal-row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 16px rgba(45,117,176,.13);transform:translateY(-1px)}
+.cal-date{flex:none;font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;color:var(--blue-d);background:var(--blue-soft);
+  border-radius:9px;padding:5px 8px;min-width:70px;text-align:center;letter-spacing:.01em;white-space:nowrap}
+.cal-name{font-weight:700;font-size:14.5px;letter-spacing:-.01em;flex:1;min-width:0}
+.cal-btn{flex:none;display:inline-flex;align-items:center;gap:3px;padding:6px 10px;border-radius:999px;border:1px solid rgba(45,117,176,.4);
+  color:var(--blue-d);font-size:12.5px;font-weight:800;background:#F4F9FD;white-space:nowrap}
+.cal-row:hover .cal-btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (max-width:479px){
+  .cal-row{gap:8px;padding:9px 9px}
+  .cal-date{min-width:62px;font-size:12.5px;padding:4px 5px}
+  .cal-name{font-size:13.5px}
+  .cal-btn{padding:5px 8px;font-size:12px}
+  .cal-btn .full{display:none}
+}
+
+/* ---------- shelf ---------- */
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:#fff;border-radius:14px;padding:0 12px;margin-bottom:10px}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,117,176,.15)}
+.search .s-ico{font-size:15px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:12px 0;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
+.search input::placeholder{color:#A99C88}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search-clear{flex:none;border:0;background:#EFE8DA;width:26px;height:26px;border-radius:50%;font-size:11px;font-weight:800;color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.result-note{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media (max-width:640px){.rows{grid-template-columns:1fr}}
+.row{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,176,.12);transform:translateY(-1px)}
+.row .r-ico{flex:none;width:30px;height:30px;border-radius:9px;background:var(--sage-soft);display:flex;align-items:center;justify-content:center;font-size:15px}
+.row .r-main{min-width:0;flex:1}
+.row .r-name{display:block;font-weight:800;font-size:13.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r-sub{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r-go{flex:none;color:var(--blue);font-weight:800;font-size:13px}
+.row.is-pending{border-style:dashed;background:#FBF8F0}
+.empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line-2);border-radius:14px}
+
+/* ---------- coaching ---------- */
+.routine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:16px;
+  background:var(--blue-soft);border:1px solid rgba(45,117,176,.2)}
+.routine .r-badge{font-weight:800;font-size:15px;letter-spacing:-.02em;color:#fff;background:var(--blue);border-radius:10px;padding:4px 10px}
+.routine .r-sub{font-size:13px;color:var(--ink-2);font-weight:700;flex:1;min-width:180px}
+.coach-panel.tone-navy .routine{background:var(--navy-soft);border-color:rgba(29,51,84,.18)}
+.coach-panel.tone-navy .routine .r-badge{background:var(--navy)}
+.coach-panel.tone-sage .routine{background:var(--sage-soft);border-color:rgba(82,140,110,.22)}
+.coach-panel.tone-sage .routine .r-badge{background:var(--sage)}
+.routine.routine--navy{background:var(--navy);border-color:var(--navy)}
+.routine.routine--navy .r-badge{background:#F4C542;color:var(--navy)}
+.routine.routine--navy .r-sub{color:#DCE6F3}
+.ex-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 15px 12px;margin-bottom:10px}
+.ex-name{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.ex-num{flex:none;font-size:12px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:8px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.ex-name em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.tone-navy .ex-num{color:var(--navy);background:var(--navy-soft)}
+.tone-sage .ex-num{color:var(--sage-d);background:var(--sage-soft)}
+.ex-list{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.ex-list li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.ex-list li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.7}
+.tone-navy .ex-list li::before{background:var(--navy)}
+.tone-sage .ex-list li::before{background:var(--sage)}
+.ex-tip{margin:9px 0 0;padding:8px 11px;border-radius:10px;background:var(--blue-soft);font-size:12.5px;font-weight:700;color:var(--blue-d);line-height:1.5}
+.ex-tip--plain{background:#F5F1E6;color:var(--ink-2)}
+.tone-navy .ex-tip{background:var(--navy-soft);color:var(--navy)}
+.tone-sage .ex-tip{background:var(--sage-soft);color:var(--sage-d)}
+.tone-sage .ex-tip--plain{background:#F5F1E6;color:var(--ink-2)}
+.principle{display:flex;gap:12px;padding:14px 15px;border-radius:16px;background:var(--navy);color:#fff;margin-bottom:10px}
+.principle .pn{flex:none;font-size:20px;font-weight:800;color:#F4C542;line-height:1.2}
+.principle h4{margin:0 0 3px;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.principle p{margin:0;font-size:13px;opacity:.9;line-height:1.6}
+.quote{margin:12px 0 0;padding:13px 16px;border-left:4px solid #F4C542;background:#F6F2E7;border-radius:0 12px 12px 0;font-weight:800;font-size:14.5px;color:var(--ink);line-height:1.55}
+
+/* ---------- gear ---------- */
+.gear-card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:15px 16px;margin-bottom:12px}
+.gear-head{display:flex;gap:12px;align-items:center;margin-bottom:9px}
+.gear-ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--warm-soft);display:flex;align-items:center;justify-content:center;font-size:24px}
+.gear-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.gear-head .sub{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.crit li{display:flex;gap:8px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.crit li::before{content:"✔";flex:none;color:var(--sage);font-weight:800;font-size:12px;margin-top:2px}
+.soon-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2)}
+.soon-bar .sn{font-size:12px;color:var(--muted)}
+
+/* ---------- radio ---------- */
+.radio-stage{text-align:center;padding:24px 18px 22px;border-radius:20px;border:2px dashed var(--line-2);background:var(--card)}
+.radio-art{font-size:56px;line-height:1}
+.radio-stage h3{margin:8px 0 8px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.radio-stage .rn{margin:12px auto 15px;max-width:430px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.btn-disabled{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid var(--line-2);
+  background:#F1EADA;color:#93856F;font-weight:800;font-size:14.5px;cursor:not-allowed}
+.info-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.info-list li{padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.info-list b{color:var(--ink)}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(30,24,15,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;animation:fadeIn .18s ease-out}
+.lightbox img{max-width:min(94vw,900px);max-height:82vh;max-height:82dvh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#fff;object-fit:contain}
+.lightbox-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;color:#F5F0E6;font-size:13px;text-align:center}
+.lightbox-bar a{color:#fff;font-weight:700}
+.lightbox-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
+
+/* ---------- responsive ---------- */
+@media (max-width:899px){
+  .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:719px){
+  .room{aspect-ratio:358/296;--zoom:1.86;border-radius:20px}
+  .bubble{display:none}
+  .pin{display:flex}
+  .room-inner>img.bg{pointer-events:none}
+  .room{box-shadow:0 12px 30px rgba(74,58,34,.16)}
+  .site-head{align-items:flex-start}
+  .btn-padlet{padding:10px 15px;font-size:13.5px}
+}
+@media (max-width:479px){
+  .quick{gap:7px}
+  .chip{flex-direction:column;gap:3px;padding:9px 4px;font-size:11.5px;border-radius:13px}
+  .chip em{font-size:17px}
+  .p-head{gap:11px}
+  .p-emoji{width:46px;height:46px;font-size:24px;border-radius:14px}
+  .cta{padding:13px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#room">방으로 바로 가기</a>
+<div class="wrap">
+  <header class="site-head">
+    <div class="head-left">
+      <span class="eyebrow">🏠 탐습운 공유 자료실</span>
+      <h1>탐습운 미니룸</h1>
+      <p class="lead">운동방 안의 물건을 콕 누르거나, 아래 메뉴를 눌러 보세요. 필요한 자료 서랍이 열려요.</p>
+    </div>
+    <div class="head-actions">
+      <a class="btn-padlet" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">📌 패들렛 공유 자료실 전체 보기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="room-wrap" aria-label="탐습운 운동방 미니룸 — 물건을 누르면 자료 서랍이 열려요">
+      <div class="room" id="room">
+        <div class="room-inner">
+          <img class="bg" src="bg.png" width="1344" height="756" draggable="false"
+               alt="따뜻한 미색 종이 배경 위 탐습운 운동방 미니룸 일러스트 — 책상 위 노트북과 미니 라디오, 벽 공지 보드와 달력, 선반, 요가매트와 덤벨, 사이드 테이블">
+          <button type="button" class="hotspot" data-drawer="board" aria-haspopup="dialog" aria-label="벽 공지 보드 — 신입 한 장 가이드 &amp; 추천 소식 열기" style="--x:53.1%;--y:32.3%;--w:4.8%;--h:11.6%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" aria-hidden="true">📌 신입 가이드</span><span class="pin" aria-hidden="true">📌</span></button>
+        <button type="button" class="hotspot" data-drawer="calendar" aria-haspopup="dialog" aria-label="벽 달력 — 2027 주요 일정 열기" style="--x:58.1%;--y:37.2%;--w:3.6%;--h:11.0%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" aria-hidden="true">📅 2027 일정</span><span class="pin" aria-hidden="true">📅</span></button>
+        <button type="button" class="hotspot" data-drawer="shelf" aria-haspopup="dialog" aria-label="벽 선반 — 출석부 &amp; 기본자료 열기" style="--x:64.1%;--y:40.8%;--w:8.4%;--h:16.8%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">📋 출석부·자료</span><span class="pin" aria-hidden="true">📋</span></button>
+        <button type="button" class="hotspot" data-drawer="zoom" aria-haspopup="dialog" aria-label="책상 위 노트북 — 줌 &amp; 라이브 운동방 열기" style="--x:53.0%;--y:42.5%;--w:5.4%;--h:8.0%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--left" aria-hidden="true">💻 줌·운동방</span><span class="pin" aria-hidden="true" style="--pinl:16%">💻</span></button>
+        <button type="button" class="hotspot" data-drawer="radio" aria-haspopup="dialog" aria-label="책상 위 미니 라디오 — 녹음 / 라디오 열기" style="--x:55.2%;--y:48.9%;--w:4.6%;--h:4.8%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">📻 녹음·라디오</span><span class="pin" aria-hidden="true" style="--pinl:93%">📻</span></button>
+        <button type="button" class="hotspot" data-drawer="mat" aria-haspopup="dialog" aria-label="요가매트 · 덤벨 · 밴드 — 자세별 코칭 노트 열기" style="--x:54.4%;--y:68.5%;--w:17.3%;--h:19.4%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">🧘 자세 코칭</span><span class="pin" aria-hidden="true">🧘</span></button>
+        <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="사이드 테이블 쉐이커통 — 추천 운동템 고르는 기준 열기" style="--x:65.85%;--y:59.3%;--w:5.3%;--h:13.2%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">🥤 추천 운동템</span><span class="pin" aria-hidden="true">🥤</span></button>
+        </div>
+      </div>
+
+      <nav class="quick" aria-label="퀵 메뉴">
+        <button type="button" class="chip" data-drawer="zoom" aria-haspopup="dialog"><em aria-hidden="true">💻</em>줌·운동방</button>
+        <button type="button" class="chip" data-drawer="board" aria-haspopup="dialog"><em aria-hidden="true">📌</em>신입 가이드</button>
+        <button type="button" class="chip" data-drawer="calendar" aria-haspopup="dialog"><em aria-hidden="true">📅</em>2027 일정</button>
+        <button type="button" class="chip" data-drawer="shelf" aria-haspopup="dialog"><em aria-hidden="true">📋</em>출석부·자료</button>
+        <button type="button" class="chip" data-drawer="mat" aria-haspopup="dialog"><em aria-hidden="true">🧘</em>자세 코칭</button>
+        <button type="button" class="chip" data-drawer="gear" aria-haspopup="dialog"><em aria-hidden="true">🥤</em>추천 운동템</button>
+        <button type="button" class="chip" data-drawer="radio" aria-haspopup="dialog"><em aria-hidden="true">🎙️</em>녹음/라디오</button>
+      </nav>
+    </section>
+
+    <footer class="site-foot">
+      <p class="foot-title">🏠 탐습운 미니룸 — 탐습운 공유 자료실</p>
+      <p>방 안의 물건을 누르면 자료 서랍이 열려요. 전체 자료는 <a href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">탐습운 공유 패들렛 ↗</a>에서 한눈에 볼 수 있어요.</p>
+      <p class="foot-small">마지막 업데이트 2026.12.27 · [링크 연결 예정] 항목은 확인되는 대로 연결됩니다.</p>
+    </footer>
+  </main>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="탐습운 미니룸 자료 서랍" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <button type="button" class="sheet-close" id="sheetClose" aria-label="서랍 닫기">✕</button>
+  <div class="sheet-scroll" id="sheetScroll">
+
+    <!-- ============ 1. 💻 책상 위 노트북 → 줌 & 라이브 운동방 ============ -->
+    <div class="panel tone-blue" data-panel="zoom" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">💻</span>
+        <div>
+          <p class="p-kicker">책상 위 노트북 · 초록 타이머 화면</p>
+          <h2 class="p-title" id="pt-zoom">줌 &amp; 라이브 운동방</h2>
+        </div>
+      </header>
+      <p class="p-desc">매일 하루 13타임, 줌 라이브로 함께 운동해요. 노트북 화면엔 초록 타이머가 돌아가고 있어요.</p>
+
+      <h3 class="sec-title">바로가기</h3>
+      <div class="link-grid">
+      <div class="link-card is-pending"><span class="ico" aria-hidden="true">⏱️</span><span class="lc-main"><span class="nm">탐습운 자동 타임키퍼</span><span class="ds">타임 시작·종료를 자동으로 알려 주는 타임키퍼</span></span><span class="badge-soon">[링크 연결 예정]</span></div>
+      <div class="link-card is-pending"><span class="ico" aria-hidden="true">🎮</span><span class="lc-main"><span class="nm">근육퀘스트</span><span class="ds">탐습운 운동 퀘스트</span></span><span class="badge-soon">[링크 연결 예정]</span></div>
+      <div class="link-card is-pending"><span class="ico" aria-hidden="true">▶️</span><span class="lc-main"><span class="nm">공식 유튜브</span><span class="ds">탐습운 공식 영상 채널</span></span><span class="badge-soon">[링크 연결 예정]</span></div>
+      <div class="link-card is-pending"><span class="ico" aria-hidden="true">📸</span><span class="lc-main"><span class="nm">공식 인스타그램 · 릴스</span><span class="ds">탐습운 소식과 릴스</span></span><span class="badge-soon">[링크 연결 예정]</span></div>
+      <div class="link-card is-pending"><span class="ico" aria-hidden="true">🎬</span><span class="lc-main"><span class="nm">워크샵 영상 아카이빙</span><span class="ds">워크샵 다시 보기 영상 모음</span></span><span class="badge-soon">[링크 연결 예정]</span></div>
+      </div>
+
+      <h3 class="sec-title">하루 13타임 시간표</h3>
+      <div class="time-box">
+        <div class="time-row"><span class="time-lab">이른 아침</span><span class="time">05:30</span><span class="time">06:00</span><span class="time">06:30</span><span class="time">07:00</span><span class="time">07:30</span></div>
+        <div class="time-row"><span class="time-lab">오전</span><span class="time">08:00</span><span class="time">08:30</span><span class="time">09:00</span><span class="time">09:30</span></div>
+        <div class="time-row"><span class="time-lab">오후·저녁</span><span class="time">12:30</span><span class="time">14:00<small> 휴식</small></span><span class="time">15:00<small> 유럽방</small></span><span class="time">20:00</span></div>
+      </div>
+      <p class="note">내 시간에 맞춰 입장하면 돼요. 14:00은 휴식, 15:00은 유럽방이에요.</p>
+
+      <h3 class="sec-title">3일 시퀀스 L → B → C</h3>
+      <div class="seq">
+        <div class="seq-card seq-l"><div class="l">L</div><div class="t">Legs · 하체</div><div class="e">스쿼트 · 런지</div></div>
+        <div class="seq-arrow" aria-hidden="true">→</div>
+        <div class="seq-card seq-b"><div class="l">B</div><div class="t">BBC · 등·이두</div><div class="e">밴드/덤벨로우 · 컬</div></div>
+        <div class="seq-arrow" aria-hidden="true">→</div>
+        <div class="seq-card seq-c"><div class="l">C</div><div class="t">CST · 가슴·어깨·삼두</div><div class="e">푸시업 · 프레스 · 킥백</div></div>
+      </div>
+      <p class="note">2027-01-01(금)은 C(CST) 기준 · 3일 주기로 반복됩니다.</p>
+
+      <a class="cta" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📌</span>
+        <span><strong>탐습운 공유 패들렛 바로가기</strong><small>자세 코칭 PDF · 2027 달력 · 배경화면 · 엠블럼 · 포스터 모음</small></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <!-- ============ 2. 📌 벽 공지 보드 → 신입 한 장 가이드 & 추천 소식 ============ -->
+    <div class="panel tone-warm" data-panel="board" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">📌</span>
+        <div>
+          <p class="p-kicker">벽 공지 보드 · 포스트잇</p>
+          <h2 class="p-title" id="pt-board">신입 한 장 가이드 &amp; 추천 소식</h2>
+        </div>
+      </header>
+      <p class="p-desc">처음 오신 분들을 위한 한 장 가이드예요. 이미지를 누르면 크게 볼 수 있어요.</p>
+
+      <figure class="guide-frame">
+        <button type="button" class="img-zoom" data-zoom="newbie_guide.png" data-caption="탐습운 · 신입 한 장 가이드"
+                data-alt="탐습운 신입 한 장 가이드 — 3일 운동 시퀀스 L·B·C, 하루 13타임, 자주 쓰는 용어, 성장하는 탐습운 3원칙">
+          <img src="newbie_guide.png" width="1080" height="1680" loading="lazy"
+               alt="탐습운 신입 한 장 가이드 — 3일 운동 시퀀스 L·B·C, 하루 13타임, 자주 쓰는 용어(탐투클·탐멘운·프라임·이끔이·코칭), 성장하는 탐습운 3원칙">
+        </button>
+        <figcaption class="img-cap">
+          <span>🔍 이미지를 누르면 크게 볼 수 있어요</span>
+          <a href="newbie_guide.png" target="_blank" rel="noopener">원본 새 창에서 보기 ↗</a>
+        </figcaption>
+      </figure>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <button type="button" class="img-zoom poster-thumb" data-zoom="poster_35.jpg" data-caption="탐습운 35기 · 이끔이 &amp; 코칭 스텝 모집 포스터"
+                  data-alt="탐습운 35기 이끔이 & 코칭 스텝 모집 포스터 (QR 포함)">
+            <img src="poster_35.jpg" width="720" height="900" loading="lazy"
+                 alt="탐습운 35기 이끔이 & 코칭 스텝 모집 포스터 (QR 포함)">
+          </button>
+          <div class="news-body">
+            <h3>📣 35기 모집 포스터</h3>
+            <p>이끔이 &amp; 코칭 스텝 모집 — 신입의 첫 50일</p>
+            <a class="text-link" href="poster_35.jpg" target="_blank" rel="noopener">포스터 원본 새 창에서 보기 ↗</a>
+          </div>
+        </article>
+        <article class="news-card check-card">
+          <h3>🔒 개인정보 · 권한 체크리스트</h3>
+          <ul>
+            <li>다 같이 여는 출석부·워크샵 자료는 <b>연락처·주소·개인 기록 노출 여부</b> 사전 확인</li>
+            <li>구글 시트 공유 시 <b>일반 참여자는 뷰어(열람 전용)</b>, 운영진만 편집자로 권한 분리</li>
+            <li>패들렛 보드도 <b>‘링크 있는 사람 읽기 전용’</b>으로 유지</li>
+          </ul>
+        </article>
+      </div>
+
+      <a class="cta cta-sage" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📚</span>
+        <span><strong>추천 소식 · 더 많은 자료 보기</strong><small>탐습운 공유 패들렛 — 신입 가이드 · 코칭 · 달력 · 배경화면 · 포스터</small></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <!-- ============ 3. 📅 벽 달력 → 2027 주요 일정 ============ -->
+    <div class="panel tone-blue" data-panel="calendar" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">📅</span>
+        <div>
+          <p class="p-kicker">벽 달력</p>
+          <h2 class="p-title" id="pt-calendar">2027 주요 일정</h2>
+        </div>
+      </header>
+      <p class="p-desc">일정을 누르면 내 구글 캘린더에 바로 저장돼요. 총 17개 일정이에요.</p>
+
+      <div class="tabs" role="tablist" aria-label="일정 구분" data-tabs="cal">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>17</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="gA" data-label="상반기 35·36·37기">상반기 35·36·37기 <i>6</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="gB" data-label="프라임 5기">프라임 5기 <i>5</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="gC" data-label="프라임 6기">프라임 6기 <i>6</i></button>
+      </div>
+
+      <section class="cal-group" data-group="gA"><h3 class="sec-title">상반기 35·36·37기</h3><ul class="cal-list"><li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+35%EA%B8%B0+%ED%83%90%EC%8A%B5%EC%9A%B4&amp;dates=20270101T080000%2F20270101T090000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.01.01</span><span class="cal-name">35기 탐습운</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+35%EA%B8%B0%EC%99%84%EC%A3%BC%ED%8A%B9%EA%B0%95&amp;dates=20270220T070000%2F20270220T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.02.20</span><span class="cal-name">35기 완주특강</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+36%EA%B8%B0+%ED%83%90%EC%8A%B5%EC%9A%B4&amp;dates=20270301T053000%2F20270301T063000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.03.01</span><span class="cal-name">36기 탐습운</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+36%EA%B8%B0%EC%99%84%EC%A3%BC%ED%8A%B9%EA%B0%95&amp;dates=20270420T070000%2F20270420T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.04.20</span><span class="cal-name">36기 완주특강</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+37%EA%B8%B0+%ED%83%90%EC%8A%B5%EC%9A%B4&amp;dates=20270501T090000%2F20270501T100000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.05.01</span><span class="cal-name">37기 탐습운</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+37%EA%B8%B0%EC%99%84%EC%A3%BC%ED%8A%B9%EA%B0%95&amp;dates=20270620T070000%2F20270620T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.06.20</span><span class="cal-name">37기 완주특강</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li></ul></section>
+      <section class="cal-group" data-group="gB"><h3 class="sec-title">프라임 5기</h3><ul class="cal-list"><li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+5%EA%B8%B0+%EC%84%BC%EC%84%9C%EA%B8%B0+%EB%B6%80%EC%B0%A9&amp;dates=20270131T210000%2F20270131T220000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.01.31</span><span class="cal-name">프라임 5기 센서기 부착</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+5%EA%B8%B0&amp;dates=20270201%2F20270202&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.02.01</span><span class="cal-name">프라임 5기</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+5%EA%B8%B0+%EC%A4%91%EA%B0%84%EB%AF%B8%ED%8C%85+1&amp;dates=20270208T070000%2F20270208T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.02.08</span><span class="cal-name">프라임 5기 중간미팅 1</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+5%EA%B8%B0+%EC%A4%91%EA%B0%84%EB%AF%B8%ED%8C%85+2&amp;dates=20270219T070000%2F20270219T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.02.19</span><span class="cal-name">프라임 5기 중간미팅 2</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+5%EA%B8%B0+%ED%8C%8C%EC%9D%B4%EB%84%90&amp;dates=20270303T070000%2F20270303T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.03.03</span><span class="cal-name">프라임 5기 파이널</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li></ul></section>
+      <section class="cal-group" data-group="gC"><h3 class="sec-title">프라임 6기</h3><ul class="cal-list"><li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+OT&amp;dates=20270325T070000%2F20270325T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.03.25</span><span class="cal-name">프라임 6기 OT</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+%EC%84%BC%EC%84%9C%EA%B8%B0+%EB%B6%80%EC%B0%A9&amp;dates=20270331T210000%2F20270331T220000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.03.31</span><span class="cal-name">프라임 6기 센서기 부착</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0&amp;dates=20270401%2F20270402&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.04.01</span><span class="cal-name">프라임 6기</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+%EC%A4%91%EA%B0%84%EB%AF%B8%ED%8C%85+1&amp;dates=20270408T070000%2F20270408T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.04.08</span><span class="cal-name">프라임 6기 중간미팅 1</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+%EC%A4%91%EA%B0%84%EB%AF%B8%ED%8C%85+2&amp;dates=20270419T070000%2F20270419T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.04.19</span><span class="cal-name">프라임 6기 중간미팅 2</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li>
+<li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+%ED%8C%8C%EC%9D%B4%EB%84%90&amp;dates=20270501T070000%2F20270501T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.05.01</span><span class="cal-name">프라임 6기 파이널</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li></ul></section>
+
+      <p class="note">💡 ‘캘린더 저장’을 누르면 구글 캘린더 저장 화면이 새 창으로 열려요. 구글 계정으로 로그인돼 있으면 한 번에 저장할 수 있어요.</p>
+    </div>
+
+    <!-- ============ 4. 📋 벽 선반 → 출석부 36개 & 기본자료 ============ -->
+    <div class="panel tone-sage" data-panel="shelf" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">📋</span>
+        <div>
+          <p class="p-kicker">벽 선반 · 클립보드 · 노트 · 트로피</p>
+          <h2 class="p-title" id="pt-shelf">출석부 &amp; 기본자료</h2>
+        </div>
+      </header>
+      <p class="p-desc">각 기수 출석부 36개 시트와 오리엔테이션·특강·워크샵 기본자료 5개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
+
+      <div class="search">
+        <span class="s-ico" aria-hidden="true">🔍</span>
+        <input id="shelfSearch" type="search" placeholder="기수·이름 검색 (예: 23기, 프라임, 유럽)" aria-label="출석부·자료 검색" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" id="shelfClear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="출석부 구분" data-tabs="shelf">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>42</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g1" data-label="7~16기">7~16기 <i>10</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g2" data-label="17~26기">17~26기 <i>10</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g3" data-label="27~34기">27~34기 <i>9</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g4" data-label="특별반·크루">특별반·크루 <i>8</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="docs" data-label="기본자료">기본자료 <i>5</i></button>
+      </div>
+
+      <p class="result-note" id="shelfCount" aria-live="polite" data-default="출석부 시트 36개(링크 예정 1개 포함) · 기본자료 5개 · 총 42개 항목 — 검색하거나 기수 탭으로 골라 보세요.">출석부 시트 36개(링크 예정 1개 포함) · 기본자료 5개 · 총 42개 항목 — 검색하거나 기수 탭으로 골라 보세요.</p>
+
+      <div class="shelf-list" id="shelfList">
+        <section class="shelf-group" data-group="g1"><h3 class="sec-title">출석부 ① · 7~16기</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/154Mu9lnGRVFcOHGvortPs6RlmrmqTF5813wmlmz3z0o/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="7기 출석부 탐습운 7기 출석체크&amp;타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">7기 출석부</span><span class="r-sub">탐습운 7기 출석체크&amp;타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1ihlMLicpZqXysezWdFJ6t1E4We7kCeG9ia9RYmbSz0A/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="8기 출석부 탐습운 8기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">8기 출석부</span><span class="r-sub">탐습운 8기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1u6DRB94iG2KSAG59s9BVYeF1M7ivnjuK8pCYRKG9kGc/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="9기 출석부 탐습운 9기 출첵시트 및 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">9기 출석부</span><span class="r-sub">탐습운 9기 출첵시트 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/15QGmGKwrhuYVCplkAF_w_BvBlvDrgqFKf0lgPMxML7Y/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="10기 출석부 탐습운 10기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">10기 출석부</span><span class="r-sub">탐습운 10기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1MqfRbXvgWFc8ygfwKkoRLgEwbvY09LI4iKEJaAdqDgg/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="11기 출석부 탐습운 11기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">11기 출석부</span><span class="r-sub">탐습운 11기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1oSXJR-0IN2QMeKUkCM2atYnneOeNm_HonPzFUFfaIj0/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="12기 출석부 탐습운 12기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">12기 출석부</span><span class="r-sub">탐습운 12기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1uMIjCAEnwtz4QvvExYW467oqHOX6PR8fJBWBzib9Po8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="13기 출석부 탐습운 13기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">13기 출석부</span><span class="r-sub">탐습운 13기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1kaM9DyG6HW4tVxeARKupTqx22tmwwyD-RWwjCB-DNvY/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="14기 출석부 탐습운 14기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">14기 출석부</span><span class="r-sub">탐습운 14기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1p0evtn8V6sNg-H8pAcq2sM6-ueldGAFLotPPhAQn75k/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="15기 출석부 탐습운 15기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">15기 출석부</span><span class="r-sub">탐습운 15기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1NpKeBQ4vcbnF22XmhM5_FeNZJagcCS8T7bZG9dRENuo/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="16기 출석부 탐습운 16기 출석체크 &amp; 타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">16기 출석부</span><span class="r-sub">탐습운 16기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
+        <section class="shelf-group" data-group="g2"><h3 class="sec-title">출석부 ② · 17~26기</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1zWw6TVLSmmPpXdkrfqWX-34bWP3hJtktFcRrfUIpCnE/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="17기 출석부 탐습운 17기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">17기 출석부</span><span class="r-sub">탐습운 17기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/159BYL2WeFmAkiQm9_2sW89pH7OEYHjzwRpEOoQ7k34o/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="18기 출석부 탐습운 18기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">18기 출석부</span><span class="r-sub">탐습운 18기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/19QkFd7ROvGRTgLzrQADA9Rw2wfw8U9W4tku5WL1yufs/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="19기 출석부 탐습운 19기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">19기 출석부</span><span class="r-sub">탐습운 19기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/16903FCxNiq_CwtbWmzqrvz2k3CmkIfKoTT1OWO2W35Q/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="20기 출석부 탐습운 20기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">20기 출석부</span><span class="r-sub">탐습운 20기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1trjifnD972Uyn7AG1QuyewgWvMbIGY1SR1jmJ4Sd9o4/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="21기 출석부 탐습운 21기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">21기 출석부</span><span class="r-sub">탐습운 21기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1spEigycC9KsFANbRWxkbvR7SN2Q15s5xZg0o65kGXnE/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="22기 출석부 탐습운 22기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">22기 출석부</span><span class="r-sub">탐습운 22기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1GvolJsd3WHutpFWoXZAAXmbRaPg-W4XnK6f1Q2jNgOo/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="23기 출석부 탐습운 23기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">23기 출석부</span><span class="r-sub">탐습운 23기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1sgJX6cQzjZkAhPohx_iso8MjxaYkznRdiijmQC3EqCE/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="24기 출석부 탐습운 24기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">24기 출석부</span><span class="r-sub">탐습운 24기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1MivLexbHZplZuLVrbDcsARuvpDhrg8qmtyPv0LFM4pk/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="25기 출석부 탐습운 25기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">25기 출석부</span><span class="r-sub">탐습운 25기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1A8PT1DQ6xWRIxW_Zdb0PlEktFpyBGi99LhFo5qz6gmM/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="26기 출석부 탐습운 26기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">26기 출석부</span><span class="r-sub">탐습운 26기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
+        <section class="shelf-group" data-group="g3"><h3 class="sec-title">출석부 ③ · 27~34기 · 35기 코칭스텝</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1iC5flD92SbXo7vYzcj0J7ykk_Q0mB97c-9XwUB_WYpI/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="27기 출석부 탐습운 27기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">27기 출석부</span><span class="r-sub">탐습운 27기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1I6VAxumwienZqWlXzO2s7bmdL9lKgo4D9D4z-nfB_vU/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="28기 출석부 탐습운 28기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">28기 출석부</span><span class="r-sub">탐습운 28기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/11nCJmR2zOBDcSMdFLo7loNFvvya6T2-HMbGjcyv5dOI/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="29기 출석부 💪탐습운 29기 출석체크 및 타임키퍼⏱️ 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">29기 출석부</span><span class="r-sub">💪탐습운 29기 출석체크 및 타임키퍼⏱️</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1BKNy4hQtVuVCy9iGxavEM-p37Y0s_wfuc3irY6Ja9bg/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="30기 출석부 탐습운 30기 출석체크 및 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">30기 출석부</span><span class="r-sub">탐습운 30기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1bWOFcH2KqsE5D5du84pHYcJHs9dkSscUaYC-VG_auu8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="31기 출석부 탐습운 31기 출석체크 및 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">31기 출석부</span><span class="r-sub">탐습운 31기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1syHlU-U0Yh4jl6haTmeLi_Nvi8Qngm6xwa_NFtz0mw4/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="32기 출석부 탐습운 32기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">32기 출석부</span><span class="r-sub">탐습운 32기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1HuFqKvavv_x3oPA53CRB-2oUBQFc_IWcqpekwZWRwN8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="33기 출석부 탐습운 33기 출석체크 및 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">33기 출석부</span><span class="r-sub">탐습운 33기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1j9qteGz9BYN6ayZW6TadCiJDMWnlSaJhDOzwFqASD6w/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="34기 출석부 탐습운 34기 출석체크 및 타임키퍼 출석부 ③ · 27~34기 · 35기 코칭스텝"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">34기 출석부</span><span class="r-sub">탐습운 34기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<div class="shelf-row row is-pending" data-cat="g3" data-search="35기 코칭스텝 시트 링크 확인 후 추가 예정"><span class="r-ico" aria-hidden="true">📋</span><span class="r-main"><span class="r-name">35기 코칭스텝 시트</span><span class="r-sub">링크 확인 후 추가 예정입니다.</span></span><span class="badge-soon">[링크 연결 예정]</span></div></div></section>
+        <section class="shelf-group" data-group="g4"><h3 class="sec-title">출석부 ④ · 특별반·크루</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1E0kCc0H6iDjr1AUU-pd5JS7Y1CVme2GHrftEOCb2ttM/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="MARA:TOM 출석체크 MARA:TOM 출석체크 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">MARA:TOM 출석체크</span><span class="r-sub">MARA:TOM 출석체크</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1h1OX5Ut_O3xqFaiGNCXxunvty5X1rb7Lx9XRaimJ1zM/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="개근 리스트 탐습운 개근 리스트 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">개근 리스트</span><span class="r-sub">탐습운 개근 리스트</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1eCxOu_FTS5HQJryBhw6rz7lld60YIoAlAPei00sLme4/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="끊끊5기 출석부 탐습운 끊끊5기 출석체크 타임키퍼 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">끊끊5기 출석부</span><span class="r-sub">탐습운 끊끊5기 출석체크 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1JofjoDnteByMF8e362l8q9Tn_Od6FeqN7L9elaYyr4U/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="산소방 출석부 탐습운 산소방 출석시트 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">산소방 출석부</span><span class="r-sub">탐습운 산소방 출석시트</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1mkoc4KDBmZbgcryn24Pl1pwze1nUoE2madpFh69vl1o/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="유럽 출석부 탐습운 유럽 출석체크 &amp; 타임키퍼 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">유럽 출석부</span><span class="r-sub">탐습운 유럽 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/13AOxr-NbQdab-IfqAfVB3ugWiEGn4X10LPQ8le0otZc/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="작은산소관 출석부 탐습운 작은산소관 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">작은산소관 출석부</span><span class="r-sub">탐습운 작은산소관</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1_k-ixOAEJqSvup4ISB_v43ojes69qcD5ZbYv8ZmjZRY/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="프라임2 출석부 탐습운 프라임2 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">프라임2 출석부</span><span class="r-sub">탐습운 프라임2</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1xvIZJkaPKQU6jsFok9MCVFyaEtLOSiDDBzD8xLgIhoA/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="프라임3기 출석부 탐습운 프라임3기 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">프라임3기 출석부</span><span class="r-sub">탐습운 프라임3기</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
+        <section class="shelf-group" data-group="docs"><h3 class="sec-title">📚 기본자료 · 오리엔테이션 · 특강 · 워크샵</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/17cN5gpf64M1sLGVteBzt5FqDeWN7hUZAqeZfYbkjYbg/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="[탐습운] 워크샵 3개년(2024~2026) 비교·준비 시트 시트 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">[탐습운] 워크샵 3개년(2024~2026) 비교·준비 시트</span><span class="r-sub">기본자료 · 시트</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1AvluVHc7ksY1Ig82dMG3kGBOjm1gBEInmLAUb18Tj5Q/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="2026 워크샵 시트 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">2026 워크샵</span><span class="r-sub">기본자료 · 시트</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://drive.google.com/file/d/1nIlAkxKmFpWRkHDJ9XitJdHCpMpyilsX/view?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_오리엔테이션_v3_0.pdf PDF 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📄</span><span class="r-main"><span class="r-name">탐습운_오리엔테이션_v3_0.pdf</span><span class="r-sub">기본자료 · PDF</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/presentation/d/13raPo-1zdH77o6XYS-rKioOB8BWgtXGD/edit?usp=drivesdk&amp;ouid=109037830742567043811&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_오리엔테이션_v3_0.pptx PPT 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📑</span><span class="r-main"><span class="r-name">탐습운_오리엔테이션_v3_0.pptx</span><span class="r-sub">기본자료 · PPT</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://drive.google.com/file/d/1xmENjptmsDVj0zNoVe2dhnldCBYw0E9l/view?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_특강_v2_0.pdf PDF 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📄</span><span class="r-main"><span class="r-name">탐습운_특강_v2_0.pdf</span><span class="r-sub">기본자료 · PDF</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
+      </div>
+      <p class="empty" id="shelfEmpty" hidden>검색 결과가 없어요. 다른 기수나 이름으로 검색해 보세요.</p>
+    </div>
+
+    <!-- ============ 5. 🧘 요가매트 · 덤벨 · 밴드 → 자세별 코칭 노트 ============ -->
+    <div class="panel tone-blue" data-panel="mat" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">🧘</span>
+        <div>
+          <p class="p-kicker">요가매트 · 덤벨 · 밴드</p>
+          <h2 class="p-title" id="pt-mat">자세별 코칭 노트</h2>
+        </div>
+      </header>
+      <p class="p-desc">탐아저씨의 자세별 핵심 코칭을 BBC · CST · Legs 순서로 정리했어요.</p>
+
+      <a class="cta" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📄</span>
+        <span><strong>탐아저씨 자세코칭 PDF 보러 가기</strong><small>패들렛 공유 자료실 › 💪 자세별 코칭 노트 컬럼 (PDF 9쪽)</small></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+
+      <h3 class="sec-title" style="margin-top:20px">자세별 요약</h3>
+      <div class="tabs" role="tablist" aria-label="자세별 코칭 구분" data-tabs="coach">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="bbc">BBC · 등·이두</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="cst">CST · 가슴·어깨·삼두</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="legs">Legs · 하체</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="rule">코칭 3원칙</button>
+      </div>
+
+      <div class="coach-panel tone-blue" data-coach="bbc"><div class="routine"><span class="r-badge">BBC</span><span class="r-sub">등 · 이두 (B) — 등으로 당기고, 맨 끝에서 한 박자 버텨 주세요</span></div><article class="ex-card"><h4 class="ex-name"><span class="ex-num">01</span>밴드로우<em>등 · B</em></h4><ul class="ex-list"><li>줄 높이는 당길 때 지면과 평행이 되게 설치</li>
+<li>엉덩이는 뒤로 빼서 기마자세(오리궁뎅이) 느낌으로 안정감 확보</li>
+<li>상체가 앞으로 기울거나 밴드에 휘청이지 않게 단단히 고정</li>
+<li>팔꿈치를 최대한 뒤로 보내고 가슴을 활짝 편 뒤 잠깐 버티기</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">02</span>덤벨로우<em>등 · B</em></h4><ul class="ex-list"><li>팔 각도가 너무 벌어지면 어깨 개입↑ → 안쪽(90°~45°) 유지</li>
+<li>올라갔을 때 꼭대기에서 등을 반으로 접듯 꼬이며 버티기</li>
+<li>내려갈 땐 천천히 통제하지 말고 힘 빼서 자연스럽게 톡!</li>
+<li>시선은 목에 무리 가지 않게 과하게 숙이지 말기</li>
+<li>상체는 너무 깊이 숙이지 말고 적당한 각도 유지</li></ul><p class="ex-tip">💡 TIP · 가벼운 덤벨은 인위적으로 내리게 돼요. 무게감 있는 덤벨을 추천해요!</p></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">03</span>바이셉스 컬<em>이두 · B</em></h4><ul class="ex-list"><li>6시에서 8시 방향으로 올릴 때 손목을 안으로 먼저 감고 시작</li>
+<li>손목을 감아 주면 전완근 자극까지 함께 챙길 수 있어요</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">04</span>등 스트레칭<em>기본 + 탐아저씨 추천</em></h4><ul class="ex-list"><li>기본(바나나): 옆으로만 가지 말고 상체를 앞으로 살짝 숙여 손목 잡고 뽑기</li>
+<li>추천(벽·봉 한 손): 한 손으로 벽·모서리를 잡고 엉덩이만 같은 쪽으로 밀기</li>
+<li>오른쪽 갈 땐 오른손바닥이 오른쪽, 왼쪽 갈 땐 왼손바닥이 왼쪽 향하게 잡기</li>
+<li>두 손 쓰지 말고 한 손만 사용 → 바나나보다 훨씬 강하게 늘어나요!</li></ul><p class="ex-tip ex-tip--plain">※ 벽·봉 스트레칭은 발·어깨·머리는 일자로 두고 엉덩이만 옆으로 이동!</p></article></div>
+<div class="coach-panel tone-navy" data-coach="cst" hidden><div class="routine"><span class="r-badge">CST</span><span class="r-sub">가슴 · 어깨 · 삼두 (C·S·T) — 손 위치와 팔꿈치 일자 라인이 핵심이에요</span></div><article class="ex-card"><h4 class="ex-name"><span class="ex-num">05</span>푸시업<em>가슴 · C</em></h4><ul class="ex-list"><li>정면에서 봤을 때 양손 간격은 어깨너비보다 약간 넓게 잡는다.</li>
+<li>옆에서 봤을 때 손목은 어깨 아래에 위치하도록 한다. 손이 턱 방향으로 지나치게 올라가지 않도록 주의한다.</li>
+<li>손은 어깨 라인에 맞추고, 힘들면 무릎을 대고 진행한다.</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">06</span>숄더 프레스<em>어깨 · S</em></h4><ul class="ex-list"><li>맨 위로 밀어 올렸을 때 팔꿈치가 일자로 끝까지 다 펴지도록 체크</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">07</span>레터럴 레이즈<em>어깨 · S</em></h4><ul class="ex-list"><li>팔꿈치를 살짝 굽히되, 너무 과하게 접지 않기</li>
+<li>옆에서 볼 때 팔꿈치가 어깨·몸통과 같은 라인(일자)으로 상승</li>
+<li>손은 약간 앞으로 나와도 OK, 팔꿈치 라인이 기준이에요</li>
+<li>어깨 높이까지 올라갔을 때 잠깐 멈추고 내려오기</li></ul><p class="ex-tip">💡 TIP · 줌 카메라에 옆모습을 보여 주면 정확도를 바로 볼 수 있어요.</p></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">08</span>트라이셉스 킥백<em>삼두 · T</em></h4><ul class="ex-list"><li>동작 중 팔꿈치가 자꾸 떨어지지 않도록 하늘을 향하게 고정!</li>
+<li>계속 떨어지면 조금 더 가벼운 덤벨로 정확한 자세부터 잡기</li></ul><p class="ex-tip">💡 TIP · 마지막 1분은 힘 빠져서 팔꿈치가 조금 내려가도 정상이에요!</p></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">09</span>오버헤드 익스텐션<em>삼두 · T</em></h4><ul class="ex-list"><li>팔꿈치가 구부러진 채 끝나지 않도록 일자로 끝까지 쭉 펴기</li>
+<li>팔꿈치가 양옆으로 너무 벌어지지 않게 안정감 있게 진행해요</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">10</span>어깨 스트레칭 (코끼리)<em>어깨</em></h4><ul class="ex-list"><li>반대 팔을 걸 때 팔꿈치보다 어깨 쪽에 더 가깝게 걸어 당기기</li>
+<li>팔꿈치 끝에 걸면 힘이 분산돼요 — 어깨 가까이 깊게 안아 주세요</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">11</span>트라이셉스(삼두) 스트레칭<em>삼두</em></h4><ul class="ex-list"><li>팔꿈치를 최대한 머리 뒤로 보내 깊게 접어 주기</li>
+<li>머리로 뒤쪽을 살짝 젖혀 밀어 주면 삼두가 훨씬 시원하게 늘어나요</li></ul></article></div>
+<div class="coach-panel tone-sage" data-coach="legs" hidden><div class="routine"><span class="r-badge">Legs</span><span class="r-sub">하체 (L) — 시작 포인트와 무릎 펴는 정도만 기억하면 쉬워요</span></div><article class="ex-card"><h4 class="ex-name"><span class="ex-num">12</span>스쿼트<em>하체 · L</em></h4><ul class="ex-list"><li>시작 포인트는 “앉아서 들고 있는 자세”!</li>
+<li>항상 그 시작 포인트에서 한 박자 멈췄다가 올라오기</li>
+<li>올라왔을 때 무릎은 2% 정도만 남기고 펴 주기</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">13</span>런지<em>하체 · L</em></h4><ul class="ex-list"><li>스쿼트와 달리 올라올 때 무릎을 끝까지 다 펴기!</li>
+<li>요가매트 위라면 뒷무릎이 매트에 거의 닿을 정도까지 내려가기</li>
+<li>딱딱한 맨바닥이라면 닿기 직전 살짝 띄우는 정도까지 진행</li></ul><p class="ex-tip ex-tip--plain">비교 한눈에 · 스쿼트는 98% 펴기 / 런지는 100% 끝까지 펴기!</p></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">14</span>런지 스트레칭<em>하체</em></h4><ul class="ex-list"><li>앞무릎이 완전히 접힐 정도로 골반을 앞무릎 가까이 깊게 나가기</li>
+<li>뒷다리 안쪽 허벅지와 종아리가 당기는 느낌이 나야 골반이 활짝 열려요</li>
+<li>카메라엔 앞무릎까지 보이도록 옆모습을 잡아 주세요</li></ul></article>
+<article class="ex-card"><h4 class="ex-name"><span class="ex-num">15</span>레그(햄스트링) 스트레칭<em>하체</em></h4><ul class="ex-list"><li>다리가 많이 안 벌어지면 작은 덤벨 대신 의자·폼롤러 등 높은 지지대 잡기</li>
+<li>불안정하게 버티지 말고, 상체를 한쪽으로 완전히 기울여 20초 유지</li>
+<li>양쪽 번갈아 진행하고, 가능하면 두 다리를 최대한 벌려 햄스트링 늘리기</li></ul><p class="ex-tip">💡 TIP · 자세가 흔들리면 효과가 떨어져요. 편하게 지지하고 깊게 늘려요!</p></article></div>
+<div class="coach-panel coach-rule" data-coach="rule" hidden><div class="routine routine--navy"><span class="r-badge">COACH MINDSET</span><span class="r-sub">탐아저씨가 전한 코칭 핵심 3원칙</span></div><div class="principle"><span class="pn">01</span><div><h4>무게(저항)를 계속 올려야 성장해요</h4><p>1년 전 덤벨을 그대로 들면 정체가 와서 의욕이 떨어져요. 첫 30일 챌린지처럼 계속 힘들게 자극을 주는 게 핵심!</p></div></div>
+<div class="principle"><span class="pn">02</span><div><h4>진짜 운동은 마지막 1분·30초!</h4><p>4분을 대충 보내지 않도록 표정과 강도를 함께 봐 주세요. 마지막 30초는 자세가 좀 풀려도 OK, 낑낑댈 만큼 열심히!</p></div></div>
+<div class="principle"><span class="pn">03</span><div><h4>정중하고 나이스하게 아낌없이!</h4><p>도와주려는 마음이니까 주저 말고 편하게 짚어 주세요. 군대 교관 NO! 따뜻하고 다정한 톤으로 안내하면 좋아요.</p></div></div><p class="quote">“운동을 잘하는 사람보다, 함께 돕는 마음을 가진 분이 탐습운 코치입니다.”</p></div>
+    </div>
+
+    <!-- ============ 6. 🥤 사이드 테이블 → 추천 운동템 고르는 기준 ============ -->
+    <div class="panel tone-warm" data-panel="gear" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">🥤</span>
+        <div>
+          <p class="p-kicker">사이드 테이블 · 쉐이커통 · 보충제 통</p>
+          <h2 class="p-title" id="pt-gear">추천 운동템 고르는 기준</h2>
+        </div>
+      </header>
+      <p class="p-desc">링크만 나열하지 않고, 고르는 기준을 함께 정리했어요. 구입 링크는 확인되는 대로 연결됩니다.</p>
+
+      <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">🥤</span><div><h3>단백질 쉐이크 (단쉐)</h3><p class="sub">운동 후 한 잔, 단백질 채우기</p></div></div><ul class="crit"><li>1회 제공량 당 단백질 함량 (20g+ 기준)</li><li>당류 · 칼로리 확인</li><li>본인 소화 — 유당불내증이면 분리유청 / 식물성</li></ul><div class="soon-bar"><span class="badge-soon">[링크 연결 예정]</span><span class="sn">추천 링크 확인 중</span></div></article>
+      <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">💊</span><div><h3>크레아틴</h3><p class="sub">가성비 위주로 단순하게</p></div></div><ul class="crit"><li>첨가물 적은 모노하이드레이트 (Creapure 등)</li><li>단일 성분</li><li>무맛 · 가성비 위주로 선택</li></ul><div class="soon-bar"><span class="badge-soon">[링크 연결 예정]</span><span class="sn">추천 링크 확인 중</span></div></article>
+      <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">🎗️</span><div><h3>밴드로우 밴드</h3><p class="sub">집에서 하는 등 운동용</p></div></div><ul class="crit"><li>장력(강도) 단계별로 선택 가능</li><li>도어앵커 포함 여부</li><li>찢어짐 방지 내구성 확인</li></ul><div class="soon-bar"><span class="badge-soon">[링크 연결 예정]</span><span class="sn">추천 링크 확인 중</span></div></article>
+
+      <p class="note">구입 링크가 준비되면 이 카드의 [링크 연결 예정] 배지가 바로 누를 수 있는 버튼으로 바뀌어요.</p>
+    </div>
+
+    <!-- ============ 7. 📻 미니 라디오 → 녹음 / 라디오 ============ -->
+    <div class="panel tone-warm" data-panel="radio" hidden>
+      <header class="p-head">
+        <span class="p-emoji" aria-hidden="true">📻</span>
+        <div>
+          <p class="p-kicker">책상 위 미니 라디오 · 녹음기</p>
+          <h2 class="p-title" id="pt-radio">녹음 / 라디오</h2>
+        </div>
+      </header>
+      <p class="p-desc">책상 위 미니 라디오를 누르면 열리는 녹음 서랍이에요. 녹음 링크가 확인되는 대로 이 라디오에 연결됩니다.</p>
+
+      <div class="radio-stage">
+        <div class="radio-art" aria-hidden="true">📻</div>
+        <h3>녹음 링크 연결 자리</h3>
+        <span class="badge-soon">[녹음 링크 연결 예정]</span>
+        <p class="rn">녹음 페이지 주소를 받으면 이 라디오 버튼이 바로 그 링크로 열리도록 연결돼요.</p>
+        <button type="button" class="btn-disabled" disabled>🎙️ 녹음 시작 <span>[연결 예정]</span></button>
+      </div>
+
+      <h3 class="sec-title">안내</h3>
+      <ul class="info-list">
+        <li><b>이 라디오는?</b> 책상 앞쪽에 놓인 작은 미니 라디오예요. 누르면 이 녹음·라디오 서랍이 열려요.</li>
+        <li><b>녹음 링크가 연결되면</b> 위의 ‘녹음 시작’ 버튼 한 번으로 녹음 페이지가 열려요.</li>
+        <li><b>그 전까지는</b> 패들렛 공유 자료실에서 다른 자료를 볼 수 있어요.</li>
+      </ul>
+
+      <a class="cta cta-navy" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📌</span>
+        <span><strong>탐습운 공유 패들렛 가기</strong><small>자세 코칭 · 2027 달력 · 배경화면 · 엠블럼 · 포스터</small></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" hidden>
+  <button type="button" class="lightbox-close" aria-label="크게 보기 닫기">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-bar">
+    <span id="lightboxTitle"></span>
+    <a id="lightboxOrig" href="#" target="_blank" rel="noopener">원본 새 창에서 열기 ↗</a>
+  </div>
+</div>
+
+<noscript><p style="max-width:1140px;margin:12px auto;padding:0 20px;font-size:14px;color:#857A6B">서랍을 열려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+<script>
+
+(function(){
+  'use strict';
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  var backdrop = $('#backdrop');
+  var sheet = $('#sheet');
+  var sheetScroll = $('#sheetScroll');
+  var closeBtn = $('#sheetClose');
+  var panels = $$('.panel', sheet);
+  var lightbox = $('#lightbox');
+  var current = null;
+  var lastTrigger = null;
+
+  /* ---------- drawer ---------- */
+  function findPanel(id){
+    for (var i = 0; i < panels.length; i++) { if (panels[i].getAttribute('data-panel') === id) return panels[i]; }
+    return null;
+  }
+  function openDrawer(id, trigger){
+    var panel = findPanel(id);
+    if (!panel) return;
+    panels.forEach(function(p){ p.hidden = (p !== panel); });
+    if (trigger) lastTrigger = trigger;
+    sheet.hidden = false;
+    backdrop.hidden = false;
+    sheet.setAttribute('aria-labelledby', panel.querySelector('.p-title').id);
+    sheetScroll.scrollTop = 0;
+    document.body.classList.add('no-scroll');
+    current = id;
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  function closeDrawer(){
+    if (!current) return;
+    sheet.hidden = true;
+    backdrop.hidden = true;
+    document.body.classList.remove('no-scroll');
+    current = null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (lastTrigger && document.contains(lastTrigger)) {
+      try { lastTrigger.focus({ preventScroll: true }); } catch (e) { lastTrigger.focus(); }
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-drawer]') : null;
+    if (t) { e.preventDefault(); openDrawer(t.getAttribute('data-drawer'), t); }
+  });
+  backdrop.addEventListener('click', closeDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+
+  /* focus trap inside the sheet */
+  sheet.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    var f = $$('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', sheet)
+      .filter(function(el){ return !el.hidden && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (lightbox && !lightbox.hidden) { closeLightbox(); return; }
+    if (current) closeDrawer();
+  });
+
+  /* open drawer from #hash (shareable link) */
+  function openFromHash(){
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var trigger = $('.hotspot[data-drawer="' + id + '"]') || $('.chip[data-drawer="' + id + '"]');
+    if (findPanel(id)) openDrawer(id, trigger);
+  }
+  window.addEventListener('hashchange', function(){
+    var id = (location.hash || '').replace('#', '');
+    if (!id) { if (current) closeDrawer(); return; }
+    if (id !== current) openFromHash();
+  });
+
+  /* ---------- tabs ---------- */
+  var shelfFilter = 'all';
+  function applyTab(name, val){
+    if (name === 'cal') {
+      $$('.cal-group').forEach(function(g){ g.hidden = !(val === 'all' || g.getAttribute('data-group') === val); });
+    } else if (name === 'coach') {
+      $$('.coach-panel').forEach(function(p){ p.hidden = p.getAttribute('data-coach') !== val; });
+    } else if (name === 'shelf') {
+      shelfFilter = val;
+      applyShelf();
+    }
+  }
+  $$('.tabs[data-tabs]').forEach(function(bar){
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.tab') : null;
+      if (!b || !bar.contains(b)) return;
+      $$('.tab', bar).forEach(function(t){
+        var on = (t === b);
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      applyTab(bar.getAttribute('data-tabs'), b.getAttribute('data-tab'));
+    });
+  });
+
+  /* ---------- shelf search + filter ---------- */
+  var shelfSearch = $('#shelfSearch');
+  var shelfClear = $('#shelfClear');
+  var shelfEmpty = $('#shelfEmpty');
+  var shelfCount = $('#shelfCount');
+  var shelfRows = $$('.shelf-row');
+  var shelfGroups = $$('.shelf-group');
+  function applyShelf(){
+    var q = (shelfSearch.value || '').trim().toLowerCase();
+    var shown = 0;
+    shelfRows.forEach(function(r){
+      var hay = (r.getAttribute('data-search') || r.textContent || '').toLowerCase();
+      var okCat = q ? true : (shelfFilter === 'all' || r.getAttribute('data-cat') === shelfFilter);
+      var vis = okCat && (!q || hay.indexOf(q) !== -1);
+      r.hidden = !vis;
+      if (vis) shown++;
+    });
+    shelfGroups.forEach(function(g){
+      g.hidden = !$$('.shelf-row', g).some(function(r){ return !r.hidden; });
+    });
+    shelfEmpty.hidden = shown > 0;
+    shelfClear.hidden = !q;
+    var msg;
+    if (q) {
+      msg = '\u2018' + shelfSearch.value.trim() + '\u2019 검색 결과 ' + shown + '개';
+    } else if (shelfFilter !== 'all') {
+      var active = $('.tabs[data-tabs="shelf"] .tab.is-active');
+      var lab = active ? active.getAttribute('data-label') : '';
+      msg = lab + ' · ' + shown + '개 항목';
+    } else {
+      msg = shelfCount.getAttribute('data-default');
+    }
+    shelfCount.textContent = msg;
+  }
+  shelfSearch.addEventListener('input', applyShelf);
+  shelfClear.addEventListener('click', function(){ shelfSearch.value = ''; applyShelf(); shelfSearch.focus(); });
+
+  /* ---------- lightbox ---------- */
+  var lbImg = $('#lightboxImg'), lbTitle = $('#lightboxTitle'), lbOrig = $('#lightboxOrig'), lbClose = $('.lightbox-close');
+  var lbReturn = null;
+  function closeLightbox(){
+    lightbox.hidden = true;
+    if (!current) document.body.classList.remove('no-scroll');
+    if (lbReturn && document.contains(lbReturn)) { try { lbReturn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  $$('.img-zoom').forEach(function(b){
+    b.addEventListener('click', function(){
+      lbReturn = b;
+      var src = b.getAttribute('data-zoom');
+      lbImg.src = src;
+      lbImg.alt = b.getAttribute('data-alt') || '';
+      lbTitle.textContent = b.getAttribute('data-caption') || '';
+      lbOrig.href = src;
+      lightbox.hidden = false;
+      document.body.classList.add('no-scroll');
+      try { lbClose.focus({ preventScroll: true }); } catch (e) { lbClose.focus(); }
+    });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+
+  openFromHash();
+})();
+
+</script>
+</body>
+</html>
