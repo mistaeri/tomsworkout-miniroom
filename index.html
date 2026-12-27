@@ -505,6 +505,11 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .sf-list li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
 .sf-list b{color:var(--ink);font-weight:800}
 .sf-eg{display:inline;color:var(--muted);font-size:12px}
+.b35-card{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 14px}
+.b35-card h4{margin:0 0 6px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.b35-period{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue-d);font-size:12.5px;font-weight:700;line-height:1.4}
+.b35-period b{font-weight:800}
+.sf-due{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11.5px;font-weight:800;white-space:nowrap;vertical-align:1px}
 @media (max-width:560px){
   .starter-grid{grid-template-columns:1fr}
 }
@@ -694,10 +699,11 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 
       <h3 class="sec-title">✅ 신입 첫걸음 체크</h3>
       <div class="starter-grid">
-        <div class="starter-card"><h4>📱 필수 앱 3종</h4><div class="app-chips"><span class="app-chip">Zoom</span><span class="app-chip">Google Sheets</span><span class="app-chip">Interval Timer</span></div><p class="st-tip">📱 아이폰은 최초 접속 시 <b>“사파리에서 열기”</b> 안내가 나와요.</p><p class="st-tip">🏷 이름 규칙 — <b>카톡 · Zoom · 출석시트 이름 통일</b></p></div>
+        <div class="starter-card"><h4>📱 필수 앱 3종</h4><div class="app-chips"><span class="app-chip">Zoom</span><span class="app-chip">Google Sheets</span><span class="app-chip">Interval Timer</span></div><p class="st-tip">📱 아이폰은 최초 접속 시 <b>“사파리에서 열기”</b> 안내가 나와요.</p><p class="st-tip">🏷 이름 규칙 — <b>카톡 · Zoom · 출석시트 이름만 입력</b> (닉네임 불가)</p></div>
         <a class="starter-card starter-link" href="https://www.instagram.com/p/DLYoPInzvWx/?igsh=emNjcXc2eDJuZXJr" target="_blank" rel="noopener noreferrer"><h4>📸 탐습운 가이드 (인스타그램)</h4><p class="st-sub">처음 오신 분을 위한 탐습운 가이드 보기</p><span class="st-go">인스타그램에서 보기 ↗</span></a>
       </div>
-      <section class="sf-card" aria-labelledby="sfTitle"><h4 id="sfTitle">🍬 첫 필수 과제 — “Sugar-Free Home” 만들기</h4><ul class="sf-list"><li><b>고체 음식</b> — 1회 섭취량 총 중량의 <b>10% 이상</b> 당류면 폐기 <span class="sf-eg">(예: 50g 중 5g 이상 · 기준치 %가 아닌 절대 당 함량 g 기준)</span></li><li><b>액체 음료</b> — 1병(또는 1팩) 기준 <b>당 3g 이상</b> 폐기 <span class="sf-eg">(단, 우유 예외)</span></li><li><b>양념류(요리용)</b> — 폐기 대상 아님, 사용량 최소화</li><li><b>폐기할 제품이 없으면</b> 직접 확인한 영양성분표 인증샷 공유</li></ul></section>
+      <section class="b35-card" aria-labelledby="b35Title"><h4 id="b35Title">🌱 35기 50일 챌린지 안내</h4><div class="b35-period"><b>1월 1일 ~ 2월 19일</b> (50일간) · 매일 <b>8:00AM (KST)</b></div><ul class="sf-list"><li><b>이름 통일</b> — 카톡 · Zoom · 출석시트 <b>이름만</b> 입력 (닉네임 불가)</li><li><b>출석 기준</b> — 50일 모두 출석 / 부득이 불참 시 <b>5회 이내</b> 당일 자정까지 운동 인증영상 업로드 시 인정 <span class="sf-eg">(하루라도 빠지면 탈락·퇴장)</span></li><li><b>완주 후 안내</b> — 정식 <b>35기</b> → 2월 말까지 같은 시간 신입방 줌 유지 → <b>3월부터</b> 다른 기수와 통합방·다양한 시간대 줌 오픈</li><li><b>사진·영상 활용 안내</b> — 오픈채팅방 운동 사진·영상은 향후 탐스쿨 공식 인스타 스토리·릴스 등 콘텐츠로 활용될 수 있어요.</li></ul></section>
+      <section class="sf-card" aria-labelledby="sfTitle"><h4 id="sfTitle">🍬 첫 필수 과제 — “Sugar-Free Home” 만들기 <span class="sf-due">12월 말까지 필수!</span></h4><ul class="sf-list"><li><b>고체 음식</b> — 1회 섭취량 총 중량의 <b>10% 이상</b> 당류면 폐기 <span class="sf-eg">(예: 50g 중 5g 이상 · 기준치 %가 아닌 절대 당 함량 g 기준)</span></li><li><b>액체 음료</b> — 1병(또는 1팩) 기준 <b>당 3g 이상</b> 폐기 <span class="sf-eg">(단, 우유 예외)</span></li><li><b>양념류(요리용)</b> — 폐기 대상 아님, 사용량 최소화</li><li><b>폐기할 제품이 없으면</b> 직접 확인한 영양성분표 인증샷 공유</li></ul></section>
 
       <h3 class="sec-title">📣 모집 포스터</h3>
       <div class="poster-gallery">
