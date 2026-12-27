@@ -532,6 +532,138 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .lightbox-bar a{color:#fff;font-weight:700}
 .lightbox-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
 
+/* ---------- livebar (실시간 KST 현황) ---------- */
+.livebar{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.32fr) minmax(0,1.24fr) minmax(0,1fr);
+  margin:0 0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);
+  box-shadow:0 8px 22px rgba(70,56,36,.08);overflow:hidden}
+.lb-cell{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 14px 11px;min-width:0}
+.lb-cell + .lb-cell{border-left:1px solid var(--line)}
+.lb-k{display:block;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-v{display:block;line-height:1.2;min-width:0}
+.lb-time{font-size:clamp(21px,2.8vw,27px);font-weight:800;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-time small{font-size:11px;font-weight:800;color:var(--blue-d);margin-left:4px;letter-spacing:.04em;vertical-align:2px}
+.lb-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.lb-today-v{display:flex;align-items:center;gap:7px;min-width:0}
+.lb-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 7px;border-radius:9px;
+  background:#168A4C;color:#fff;font-size:15px;font-weight:800;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
+.lb-name{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-next-v{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.lb-daytag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--blue-soft);color:var(--blue-d);font-size:11px;font-weight:800;line-height:1.4;white-space:nowrap}
+#lbNextName{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-room{font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.lb-count{display:block;font-size:13.5px;font-weight:800;color:var(--blue-d);font-variant-numeric:tabular-nums;line-height:1.35}
+.lb-people-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:3px;padding:6px 12px;border-radius:999px;
+  background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;line-height:1.3;white-space:nowrap;
+  box-shadow:0 5px 12px rgba(45,117,176,.24);transition:background .15s,transform .15s}
+.lb-people-btn:hover{background:var(--blue-d);transform:translateY(-1px)}
+@media (max-width:719px){
+  .livebar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px}
+  .lb-cell{padding:9px 11px 10px;gap:2px}
+  .lb-cell + .lb-cell{border-left:0}
+  .lb-cell:nth-child(2n){border-left:1px solid var(--line)}
+  .lb-cell:nth-child(n+3){border-top:1px solid var(--line)}
+  .lb-time{font-size:22px}
+  .lb-name{font-size:14.5px}
+  #lbNextName{font-size:14.5px}
+  .lb-room{font-size:12px}
+  .lb-count{font-size:12.5px;line-height:1.4}
+  .lb-sub{font-size:11px}
+  .lb-people-btn{padding:5px 10px;font-size:12px}
+}
+
+/* ---------- anniversary banner (기수 기념일 세로 현수막) ---------- */
+.room-stage{position:relative;container-type:inline-size}
+.congrats{position:absolute;left:2.2%;top:-6px;z-index:5;width:clamp(102px,12.6%,140px);height:55%;pointer-events:none}
+.congrats-btn{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;margin:0;padding:0;
+  border:0;background:transparent;color:var(--navy);text-align:center;cursor:pointer;font:inherit;
+  -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 16px rgba(70,52,28,.22));transition:transform .18s ease}
+.congrats-btn:hover{transform:translateY(3px)}
+.congrats-btn:focus-visible{outline-offset:4px;border-radius:8px}
+.cg-rod{position:relative;display:block;flex:none;height:9px;margin:0 -8px;border-radius:999px;z-index:2;
+  background:linear-gradient(180deg,#D2A468 0%,#A6743B 55%,#7C5124 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 3px rgba(60,40,15,.3)}
+.cg-rod::before,.cg-rod::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translateY(-50%);
+  background:radial-gradient(circle at 35% 30%,#FBE6A6,#D9AE45 58%,#A97C22);box-shadow:0 1px 2px rgba(60,40,15,.35)}
+.cg-rod::before{left:-2px}.cg-rod::after{right:-2px}
+.cg-ribbon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0;
+  margin-top:-4px;padding:20px 7px 32px;
+  background:linear-gradient(180deg,#FFFAEC 0%,#FDF0D2 55%,#F7E0B0 100%);
+  border-left:2px solid #D2A544;border-right:2px solid #D2A544;border-top:2px solid #D2A544;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%)}
+.cg-kicker{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#B0552C;letter-spacing:.02em;line-height:1.3;white-space:nowrap}
+.cg-list{display:flex;flex-direction:column;align-items:center;gap:7px;margin:3px 0 0}
+.cg-item{display:flex;flex-direction:column;align-items:center;line-height:1.12}
+.cg-co{font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.cg-val{font-style:normal;font-size:clamp(17px,2.2cqw,23px);font-weight:900;letter-spacing:-.03em;color:#C2562F;white-space:nowrap;line-height:1.15}
+.cg-item.is-year .cg-val{color:var(--navy)}
+.cg-foot{font-size:9.5px;font-weight:700;color:#8A6A3A;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:719px){
+  .congrats{position:static;width:auto;height:auto;margin:0 0 8px;pointer-events:auto}
+  .congrats-btn{height:auto;filter:drop-shadow(0 4px 10px rgba(70,52,28,.14));transition:none}
+  .congrats-btn:hover{transform:none}
+  .cg-rod{display:none}
+  .cg-ribbon{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px 8px;margin:0;padding:8px 12px;
+    border:1px solid #D2A544;border-radius:12px;clip-path:none}
+  .cg-kicker{font-size:11.5px}
+  .cg-list{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:0}
+  .cg-item{flex-direction:row;align-items:baseline;gap:4px}
+  .cg-co{font-size:13px}
+  .cg-val{font-size:16px}
+  .cg-foot{display:none}
+}
+
+/* ---------- routine chart + 3일 루틴 카드 (#mat) ---------- */
+.routine-fig{margin:0 0 12px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 22px rgba(70,52,28,.10)}
+.routine-img-link{display:flex;justify-content:center;background:#fff;cursor:zoom-in}
+.routine-img-link img{display:block;width:100%;height:auto}
+@media (min-width:720px){
+  .routine-img-link img{width:auto;max-width:100%;max-height:min(58vh,560px)}
+}
+.routine-days{display:grid;gap:10px;margin:0 0 10px}
+.rd-card{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.rd-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 13px;background:var(--blue-soft);border-bottom:1px solid rgba(45,117,176,.16)}
+.rd-day{font-size:11.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:999px;padding:2px 9px;line-height:1.45;white-space:nowrap}
+.rd-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25}
+.rd-en{font-size:12px;font-weight:700;color:var(--ink-2)}
+.rd-total{margin-left:auto;font-size:12px;font-weight:800;color:var(--blue-d);background:#fff;border:1px solid rgba(45,117,176,.3);border-radius:999px;padding:2px 9px;line-height:1.45;white-space:nowrap}
+.rd-navy .rd-head{background:var(--navy-soft);border-bottom-color:rgba(29,51,84,.16)}
+.rd-navy .rd-day{background:var(--navy)}
+.rd-navy .rd-total{color:var(--navy);border-color:rgba(29,51,84,.3)}
+.rd-sage .rd-head{background:var(--sage-soft);border-bottom-color:rgba(82,140,110,.2)}
+.rd-sage .rd-day{background:var(--sage)}
+.rd-sage .rd-total{color:var(--sage-d);border-color:rgba(82,140,110,.32)}
+.rd-steps{list-style:none;margin:0;padding:4px 13px 8px}
+.rd-steps li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:3px 9px;padding:8px 0;border-top:1px dashed var(--line)}
+.rd-steps li:first-child{border-top:0}
+.rd-slot{font-size:11.5px;font-weight:800;color:var(--ink-2);background:#F5F1E6;border-radius:7px;padding:2px 7px;line-height:1.45;white-space:nowrap}
+.rd-body{font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;min-width:0}
+.rd-rest{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.rd-navy .rd-rest{color:var(--navy)}
+.rd-sage .rd-rest{color:var(--sage-d)}
+@media (max-width:560px){
+  .rd-head{padding:9px 11px}
+  .rd-steps{padding:2px 11px 6px}
+  .rd-steps li{grid-template-columns:auto minmax(0,1fr);gap:3px 8px;padding:7px 0}
+  .rd-rest{grid-column:2}
+  .rd-body{font-size:13px}
+}
+
+/* ---------- downloads (#cal) ---------- */
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dl-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);
+  text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+.dl-card:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,176,.12);transform:translateY(-1px)}
+.dl-ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:17px}
+.dl-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.dl-name{display:block;font-weight:800;font-size:13.5px;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
+.dl-meta{display:block;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.dl-go{flex:none;display:inline-flex;align-items:center;gap:2px;padding:5px 10px;border-radius:999px;background:var(--blue);color:#fff;
+  font-size:12px;font-weight:800;white-space:nowrap;line-height:1.3}
+.dl-card:hover .dl-go{background:var(--blue-d)}
+@media (max-width:560px){
+  .dl-grid{grid-template-columns:1fr}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:899px){
   .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -588,6 +720,40 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 
   <main>
     <section class="room-wrap" aria-label="탐습운 라운지 — 물건을 누르면 자료 서랍이 열려요">
+      <section class="livebar" id="livebar" aria-label="라운지 실시간 현황 — 한국 시간(KST) 기준">
+        <div class="lb-cell lb-clock">
+          <span class="lb-k">지금 · 한국 시간</span>
+          <span class="lb-v lb-time"><span id="lbTime">--:--:--</span><small>KST</small></span>
+          <span class="lb-sub" id="lbDate">날짜 계산 중…</span>
+        </div>
+        <div class="lb-cell lb-today">
+          <span class="lb-k">오늘의 운동</span>
+          <span class="lb-v lb-today-v"><span class="lb-badge" id="lbBadge">L</span><span class="lb-name" id="lbName">Legs · 하체</span></span>
+          <span class="lb-sub" id="lbTodayDate">오늘 날짜 계산 중…</span>
+        </div>
+        <div class="lb-cell lb-next">
+          <span class="lb-k">다음 운동</span>
+          <span class="lb-v lb-next-v"><span class="lb-daytag" id="lbNextDay">오늘</span><span id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span></span>
+          <span class="lb-count" id="lbCount">--</span>
+        </div>
+        <div class="lb-cell lb-people">
+          <span class="lb-k">오늘 운동 인원</span>
+          <a class="lb-people-btn" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer">실시간 인원 <span aria-hidden="true">↗</span></a>
+          <span class="lb-sub">근육퀘스트에서 실시간 확인</span>
+        </div>
+      </section>
+
+      <div class="room-stage">
+      <aside class="congrats" id="congrats" aria-label="기수 기념일 축하 현수막" hidden>
+        <button type="button" class="congrats-btn" data-drawer="shelf" aria-label="기념일 축하 — 기수별 운동 며칠째 서랍 열기">
+          <span class="cg-rod" aria-hidden="true"></span>
+          <span class="cg-ribbon">
+            <span class="cg-kicker"><span aria-hidden="true">🎉</span> 축하합니다</span>
+            <span class="cg-list" id="cgList"></span>
+            <span class="cg-foot">눌러서 기수별 며칠째 보기 <span aria-hidden="true">→</span></span>
+          </span>
+        </button>
+      </aside>
       <div class="room" id="room">
         <div class="room-inner">
           <img class="bg" src="bg.png" width="1344" height="756" draggable="false"
@@ -600,6 +766,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         <button type="button" class="hotspot" data-drawer="mat" aria-haspopup="dialog" aria-label="요가매트 · 덤벨 · 밴드 — 자세별 코칭 노트 열기" style="--x:54.4%;--y:68.5%;--w:17.3%;--h:19.4%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">💪 자세 코칭</span><span class="pin" aria-hidden="true">💪</span></button>
         <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="사이드 테이블 쉐이커통 — 추천 운동템 고르는 기준 열기" style="--x:65.85%;--y:59.3%;--w:5.3%;--h:13.2%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">🥤 추천 운동템</span><span class="pin" aria-hidden="true">🥤</span></button>
         </div>
+      </div>
       </div>
 
       <a class="openchat-banner" href="https://open.kakao.com/o/gEBYkY0i" target="_blank" rel="noopener noreferrer"><span class="oc-ico" aria-hidden="true">💬</span><span class="oc-main"><strong>35기 8AM 신입방 오픈채팅</strong></span><span class="oc-go">입장 <span aria-hidden="true">↗</span></span></a>
@@ -684,10 +851,10 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </a>
 
       <figure class="guide-frame" style="margin-top:14px">
-        <button type="button" class="img-zoom" data-zoom="newbie_guide.png" data-caption="탐습운 · 신입 한 장 가이드"
-                data-alt="탐습운 신입 한 장 가이드 — 3일 운동 시퀀스 L·B·C, 하루 13타임, 자주 쓰는 용어, 성장하는 탐습운 3원칙">
-          <img src="newbie_guide.png" width="1080" height="1680" loading="lazy"
-               alt="탐습운 신입 한 장 가이드 — 3일 운동 시퀀스 L·B·C, 하루 13타임, 자주 쓰는 용어(탐투클·탐멘운·프라임·이끔이·코칭), 성장하는 탐습운 3원칙">
+        <button type="button" class="img-zoom" data-zoom="newbie_guide.png" data-caption="탐습운 · 신입생 한눈에 가이드"
+                data-alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 L·B·C, 탐습운 프로그램 한눈에, 하루 11타임 운동시간, 35기 50일 핵심 규칙, Sugar-Free Home, 필수 준비물 6종">
+          <img src="newbie_guide.png" width="1080" height="1920" loading="lazy"
+               alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 L·B·C(2027-01-01 금 C 시작), 탐습운 프로그램 한눈에(탐투클·탐습운 프라임·산소방·산소관), 하루 11타임 운동시간, 35기 50일 핵심 규칙, 첫 필수 과제 Sugar-Free Home, 필수 준비물 6종">
         </button>
         <figcaption class="img-cap">
           <span>🔍 이미지를 누르면 크게 볼 수 있어요</span>
@@ -764,6 +931,17 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 <li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+%ED%8C%8C%EC%9D%B4%EB%84%90&amp;dates=20270501T070000%2F20270501T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.05.01</span><span class="cal-name">프라임 6기 파이널</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li></ul></section>
 
       <p class="note">💡 ‘캘린더 저장’을 누르면 구글 캘린더 저장 화면이 새 창으로 열려요. 구글 계정으로 로그인돼 있으면 한 번에 저장할 수 있어요.</p>
+
+      <h3 class="sec-title">📥 2027 달력 · 배경화면 다운로드 <small style="font-weight:700;font-size:12px;color:var(--muted)">바로 받기</small></h3>
+      <div class="dl-grid">
+      <a class="dl-card" href="downloads/cal_2027_a3.pdf" download="2027_탐습운_A3_인쇄용_달력.pdf"><span class="dl-ico" aria-hidden="true">📄</span><span class="dl-main"><span class="dl-name">2027 A3 인쇄용 달력 PDF</span><span class="dl-meta">A3 한 장 포스터 · 인쇄용 · 145KB</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
+      <a class="dl-card" href="downloads/wp_2027_pc_1920x1080.png" download="2027_탐습운_PC배경화면_1920x1080.png"><span class="dl-ico" aria-hidden="true">🖥️</span><span class="dl-main"><span class="dl-name">PC 배경화면 FHD</span><span class="dl-meta">1920×1080 PNG · 2.0MB</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
+      <a class="dl-card" href="downloads/wp_2027_pc_1600x900.png" download="2027_탐습운_PC배경화면_1600x900.png"><span class="dl-ico" aria-hidden="true">🖥️</span><span class="dl-main"><span class="dl-name">PC 배경화면 HD</span><span class="dl-meta">1600×900 PNG · 1.4MB</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
+      <a class="dl-card" href="downloads/wp_2027_tablet_2048x2732.png" download="2027_탐습운_태블릿배경화면_2048x2732.png"><span class="dl-ico" aria-hidden="true">📱</span><span class="dl-main"><span class="dl-name">태블릿 배경화면</span><span class="dl-meta">2048×2732 PNG · 4.9MB</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
+      <a class="dl-card" href="downloads/wp_2027_mobile_1_6.zip" download="2027_탐습운_모바일배경화면_1-6월.zip"><span class="dl-ico" aria-hidden="true">📲</span><span class="dl-main"><span class="dl-name">모바일 배경화면 1~6월</span><span class="dl-meta">ZIP · 1~6월 6장 (1290×2796) · 14.0MB</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
+      <a class="dl-card" href="downloads/wp_2027_mobile_7_12.zip" download="2027_탐습운_모바일배경화면_7-12월.zip"><span class="dl-ico" aria-hidden="true">📲</span><span class="dl-main"><span class="dl-name">모바일 배경화면 7~12월</span><span class="dl-meta">ZIP · 7~12월 6장 (1290×2796) · 14.0MB</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
+      </div>
+      <p class="note">버튼을 누르면 파일이 바로 내려받아져요. 모바일 배경화면은 1~6월·7~12월 ZIP으로 나눠 두었어요(각 6장).</p>
 
       <h3 class="sec-title">기수별 운동시간 <small style="font-weight:700;font-size:12px;color:var(--muted)">35~40기 · 2027</small></h3>
       <ul class="ct-grid" aria-label="기수별 운동시간 35~40기"><li class="ct-cell" title="1월 · 완주 02.20 07:00"><b class="ct-co">35기</b><span class="ct-time">08:00</span></li><li class="ct-cell" title="3월 · 완주 04.20 07:00"><b class="ct-co">36기</b><span class="ct-time">05:30</span></li><li class="ct-cell" title="5월 · 완주 06.20 07:00"><b class="ct-co">37기</b><span class="ct-time">09:00</span></li><li class="ct-cell" title="7월 · 완주 08.20 07:00"><b class="ct-co">38기</b><span class="ct-time">07:30</span></li><li class="ct-cell" title="9월 · 완주 10.21 07:00"><b class="ct-co">39기</b><span class="ct-time">06:00</span></li><li class="ct-cell" title="11월 · 완주 12.21 07:00"><b class="ct-co">40기</b><span class="ct-time">08:30</span></li></ul><p class="ct-note">참고 일정 · 04.17 운동회 · 12.08 워크샵 · 프라임 5기 사전 O/T 01.25 07:00</p>
@@ -897,6 +1075,25 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         </div>
       </header>
       <p class="p-desc">탐아저씨의 자세별 핵심 코칭을 BBC · CST · Legs 순서로 정리했어요.</p>
+
+      <h3 class="sec-title" style="margin-top:6px">📋 3일 루틴 시간표 <small style="font-weight:700;font-size:12px;color:var(--muted)">5기 출석부 ‘참고사항’ 원문</small></h3>
+      <figure class="routine-fig">
+        <a class="routine-img-link" href="routine_chart.png" target="_blank" rel="noopener" aria-label="3일 루틴 동작표 원본 새 창에서 크게 보기">
+          <img src="routine_chart.png" width="1485" height="2048" loading="lazy" alt="탐습운 3일 루틴 동작표 — Legs(스쿼트·런지·카프레이즈), BBC(덤벨로우·바이셉스/해머 컬·싯업·사이드 싯업·싱글 레그 레이즈), CST(푸시업·체스트 프레스·숄더 프레스·레터럴/프론탈 레이즈·트라이셉스 킥백·오버헤드 레이즈)와 스트레칭">
+        </a>
+        <figcaption class="img-cap"><span>🔍 이미지를 누르면 원본이 새 창에서 열려요 · 3일 루틴 동작표</span><a href="routine_chart.png" target="_blank" rel="noopener">원본 새 창에서 보기 ↗</a></figcaption>
+      </figure>
+      <div class="routine-days">
+      <article class="rd-card rd-blue"><header class="rd-head"><span class="rd-day">Day 1</span><b class="rd-title">BBC</b><span class="rd-en">Back · Biceps · Core</span><span class="rd-total">총 16분+</span></header><ul class="rd-steps"><li><span class="rd-slot">첫번째 4분</span><span class="rd-body">등 (band, dumbbell row)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 2분</span></li>
+<li><span class="rd-slot">두번째 4분</span><span class="rd-body">등 1분 + 이두 3분 (biceps curl &amp; hammer curl)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 2분</span></li>
+<li><span class="rd-slot">세번째 4분</span><span class="rd-body">복부 4분 (sit-ups, side sit-ups, single leg raise)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 마무리</span></li></ul></article>
+      <article class="rd-card rd-navy"><header class="rd-head"><span class="rd-day">Day 2</span><b class="rd-title">CST</b><span class="rd-en">Chest · Shoulders · Triceps</span><span class="rd-total">총 16분+</span></header><ul class="rd-steps"><li><span class="rd-slot">첫번째 4분</span><span class="rd-body">가슴 (push-ups, chest press)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 2분</span></li>
+<li><span class="rd-slot">두번째 4분</span><span class="rd-body">가슴 1분 + 어깨 3분 (shoulder press, elbow raise: lateral &amp; front)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 2분</span></li>
+<li><span class="rd-slot">세번째 4분</span><span class="rd-body">어깨 1분 + 삼두 3분 (triceps kick-back, overhead raise)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 마무리</span></li></ul></article>
+      <article class="rd-card rd-sage"><header class="rd-head"><span class="rd-day">Day 3</span><b class="rd-title">Legs</b><span class="rd-en">Upper Legs · Calves</span><span class="rd-total">총 10분+</span></header><ul class="rd-steps"><li><span class="rd-slot">첫번째 4분</span><span class="rd-body">허벅지·엉덩이 “허엉” (squat &amp; lunge)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 2분</span></li>
+<li><span class="rd-slot">두번째 4분</span><span class="rd-body">허엉 1분 + 종아리 3분 (calf raise)</span><span class="rd-rest"><span aria-hidden="true">→</span> Stretch 마무리</span></li></ul></article>
+      </div>
+      <p class="note">5기 출석부 ‘참고사항’의 탐습운 루틴(3-day rotation) 원문 그대로예요. 동작표는 @mistaeri_ds 제작.</p>
 
       <h3 class="sec-title">🎬 탐아저씨 유튜브</h3><div class="video-grid"><a class="video-card v-bbc" href="https://youtu.be/e-eN7F8ZeVo" target="_blank" rel="noopener noreferrer"><span class="v-badge">BBC</span><span class="v-main"><span class="v-name">등 · 이두</span><span class="v-sub">탐아저씨 유튜브 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-cst" href="https://youtu.be/gRTw1ijZ1_g" target="_blank" rel="noopener noreferrer"><span class="v-badge">CST</span><span class="v-main"><span class="v-name">가슴·어깨·삼두</span><span class="v-sub">탐아저씨 유튜브 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-legs" href="https://youtu.be/spMjgShv0U4" target="_blank" rel="noopener noreferrer"><span class="v-badge">Legs</span><span class="v-main"><span class="v-name">하체</span><span class="v-sub">탐아저씨 유튜브 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a></div><h3 class="sec-title">💪 자세 교정 참고 영상</h3><div class="video-grid"><a class="video-card v-bbc" href="https://m.site.naver.com/1J0EO" target="_blank" rel="noopener noreferrer"><span class="v-badge">BBC</span><span class="v-main"><span class="v-name">등 · 이두</span><span class="v-sub">자세 교정 참고 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-cst" href="https://m.site.naver.com/1J0Fk" target="_blank" rel="noopener noreferrer"><span class="v-badge">CST</span><span class="v-main"><span class="v-name">가슴·어깨·삼두</span><span class="v-sub">자세 교정 참고 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-legs" href="https://m.site.naver.com/1J0FE" target="_blank" rel="noopener noreferrer"><span class="v-badge">Legs</span><span class="v-main"><span class="v-name">하체</span><span class="v-sub">자세 교정 참고 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a></div>
 
@@ -1259,6 +1456,100 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
     grid.innerHTML = html;
   }
   renderDayCount();
+
+  /* ---------- 실시간 KST 현황 바 (매초 갱신 · 전부 한국 시간 기준) ---------- */
+  var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+  var TIMES = [
+    ['05:30', '새벽반'], ['06:00', '새벽반'], ['06:30', '새벽반'],
+    ['07:00', '아침반'], ['07:30', '아침반'], ['08:00', '아침반'],
+    ['08:30', '아침반'], ['09:00', '아침반'], ['09:30', '아침반'],
+    ['15:00', '유럽방'], ['20:00', '산소방']
+  ];
+  var CYCLE = {
+    L: { en: 'Legs', ko: 'Legs · 하체', color: '#168A4C' },
+    B: { en: 'BBC', ko: 'BBC · 등·이두·코어', color: '#1D6FD6' },
+    C: { en: 'CST', ko: 'CST · 가슴·어깨·삼두', color: '#14284B' }
+  };
+  var SEQ_ANCHOR_DAY = ymdToDay('2027-01-01');   /* 2027-01-01(금) = C(CST) 기준 · 3일 주기 L → B → C */
+  var ANNIV_D1 = [["35기", "2027-01-01"], ["34기", "2026-11-01"], ["33기", "2026-09-01"], ["32기", "2026-08-01"], ["31기", "2026-07-01"], ["30기", "2026-06-01"], ["29기", "2026-05-01"], ["28기", "2026-04-01"], ["27기", "2026-03-01"], ["26기", "2026-02-01"], ["25기", "2026-01-01"], ["24기", "2025-12-01"], ["23기", "2025-11-01"], ["22기", "2025-10-01"], ["21기", "2025-09-01"], ["20기", "2025-08-01"], ["19기", "2025-07-01"], ["18기", "2025-06-01"], ["17기", "2025-05-01"], ["16기", "2025-04-01"], ["15기", "2025-03-01"], ["14기", "2025-02-01"], ["13기", "2025-01-01"], ["12기", "2024-11-18"], ["11기", "2024-10-19"], ["10기", "2024-09-19"], ["9기", "2024-08-11"], ["7기", "2024-07-25"], ["산소방", "2024-10-01"], ["8기", "2024-07-09"], ["5기", "2024-04-22"]];
+  var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+  function escHtml(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
+  function kstNow(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);   /* KST = UTC+9 (서머타임 없음) */
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    return { y: y, m: m, d: day, wd: d.getUTCDay(), hh: d.getUTCHours(), mm: d.getUTCMinutes(), ss: d.getUTCSeconds(),
+             dayIdx: Math.floor(Date.UTC(y, m - 1, day) / 86400000) };
+  }
+  function dateLabel(t){ return t.y + '-' + pad2(t.m) + '-' + pad2(t.d) + '(' + WEEK_KO[t.wd] + ')'; }
+  function seqLetter(dayIdx){
+    var r = ((dayIdx - SEQ_ANCHOR_DAY) % 3 + 3) % 3;   /* 0 = C, 1 = L, 2 = B (C 다음 날이 L) */
+    return r === 0 ? 'C' : (r === 1 ? 'L' : 'B');
+  }
+  function nextWorkout(t){
+    var curSec = t.hh * 3600 + t.mm * 60 + t.ss;
+    for (var i = 0; i < TIMES.length; i++) {
+      var p = TIMES[i][0].split(':');
+      var sec = (+p[0]) * 3600 + (+p[1]) * 60;
+      if (sec > curSec) return { t: TIMES[i][0], room: TIMES[i][1], left: sec - curSec, tomorrow: false };
+    }
+    var p0 = TIMES[0][0].split(':');
+    return { t: TIMES[0][0], room: TIMES[0][1], left: 86400 - curSec + (+p0[0]) * 3600 + (+p0[1]) * 60, tomorrow: true };
+  }
+  function fmtLeft(s){
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return (h > 0 ? h + '시간 ' : '') + pad2(m) + '분 ' + pad2(sec) + '초 남음';
+  }
+  /* 기수 기념일 현수막 — 100일 단위(100·200·…) + N주년(같은 월·일, 1년 이상) · 없으면 숨김 */
+  function renderAnniv(t){
+    var box = $('#congrats'), list = $('#cgList');
+    if (!box || !list) return;
+    var items = [];
+    ANNIV_D1.forEach(function(c){
+      var name = c[0], sp = c[1].split('-').map(Number);
+      var days = t.dayIdx - ymdToDay(c[1]) + 1;
+      if (days >= 100 && days % 100 === 0) items.push({ name: name, val: days.toLocaleString('ko-KR') + '일', kind: 'day' });
+      var years = t.y - sp[0];
+      if (years >= 1 && t.m === sp[1] && t.d === sp[2]) items.push({ name: name, val: years + '주년', kind: 'year' });
+    });
+    if (!items.length) { box.hidden = true; list.innerHTML = ''; return; }
+    list.innerHTML = items.map(function(it){
+      return '<span class="cg-item' + (it.kind === 'year' ? ' is-year' : '') + '">' +
+             '<b class="cg-co">' + escHtml(it.name) + '</b>' +
+             '<em class="cg-val">' + escHtml(it.val) + '</em></span>';
+    }).join('');
+    var btn = box.querySelector('.congrats-btn');
+    if (btn) btn.setAttribute('aria-label', '기념일 축하 — ' + items.map(function(it){ return it.name + ' ' + it.val; }).join(', ') + ' · 눌러서 기수별 운동 며칠째 서랍 열기');
+    box.hidden = false;
+  }
+  var lastKstDate = '';
+  function renderLive(){
+    var el = $('#lbTime');
+    if (!el) return;
+    var t = kstNow();
+    el.textContent = pad2(t.hh) + ':' + pad2(t.mm) + ':' + pad2(t.ss);
+    var dl = dateLabel(t);
+    var dateEl = $('#lbDate');
+    if (dateEl) dateEl.textContent = dl;
+    var letter = seqLetter(t.dayIdx), cy = CYCLE[letter];
+    var badge = $('#lbBadge'), name = $('#lbName'), td = $('#lbTodayDate');
+    if (badge) { badge.textContent = letter; badge.style.background = cy.color; }
+    if (name) name.textContent = cy.ko;
+    if (td) td.textContent = dl + ' = ' + letter + '(' + cy.en + ') · 3일 주기 L→B→C';
+    var nw = nextWorkout(t);
+    var nd = $('#lbNextDay'), nn = $('#lbNextName'), nr = $('#lbNextRoom'), nc = $('#lbCount');
+    if (nd) nd.textContent = nw.tomorrow ? '내일' : '오늘';
+    if (nn) nn.textContent = nw.t;
+    if (nr) nr.textContent = nw.room;
+    if (nc) nc.textContent = fmtLeft(nw.left);
+    var key = t.y + '-' + t.m + '-' + t.d;
+    if (key !== lastKstDate) { lastKstDate = key; renderAnniv(t); renderDayCount(); }
+  }
+  function liveTick(){
+    renderLive();
+    setTimeout(liveTick, 1000 - (Date.now() % 1000) + 8);   /* 다음 초 경계에 맞춰 갱신 */
+  }
+  liveTick();
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderLive(); });
 
   openFromHash();
 })();
