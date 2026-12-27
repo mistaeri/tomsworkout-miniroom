@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>탐습운 라운지 · 탐습운 공유 자료실</title>
-<meta name="description" content="탐습운 라운지에서 물건을 콕 누르면 줌·운동방(통합 줌 입장·13타임 시간표), 신입 한 장 가이드, 2027 일정 17개, 출석부 36개, 자세별 코칭 노트(유튜브·자세 교정 영상·인터벌 타이머), 추천 운동템, 타이머 녹음이 열려요.">
+<meta name="description" content="탐습운 라운지에서 물건을 콕 누르면 줌·운동방(통합 줌 입장·11타임 시간표), 신입 한 장 가이드, 2027 일정 17개, 출석부 36개, 자세별 코칭 노트(유튜브·자세 교정 영상·인터벌 타이머), 추천 운동템, 타이머 녹음이 열려요.">
 <meta name="theme-color" content="#F3EEE3">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="탐습운 라운지 · 탐습운 공유 자료실">
-<meta property="og:description" content="운동방 안의 물건을 눌러 자료를 찾아보세요 — 통합 줌 입장 · 13타임 시간표 · 인터벌 타이머 · 2027 일정 17개 · 출석부 36개 · 자세별 코칭">
+<meta property="og:description" content="운동방 안의 물건을 눌러 자료를 찾아보세요 — 통합 줌 입장 · 11타임 시간표 · 인터벌 타이머 · 2027 일정 17개 · 출석부 36개 · 자세별 코칭">
 <meta property="og:image" content="bg.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏠%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="bg.png" as="image">
@@ -180,20 +180,33 @@ a{color:var(--blue-d)}
 .time-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px;display:grid;gap:6px}
 .time-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .time-lab{flex:none;font-size:11.5px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:7px;padding:4px 6px;text-align:center;white-space:nowrap;line-height:1.25}
-.time-lab--night{color:#fff;background:var(--navy)}
-.time-lab--day{color:var(--blue-d);background:var(--blue-soft)}
+.time-lab--dawn{color:#fff;background:var(--navy)}
+.time-lab--am{color:var(--blue-d);background:var(--blue-soft)}
 .time-lab--pm{color:var(--sage-d);background:var(--sage-soft)}
+.time-lab--sep{margin-left:4px}
 .time{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;padding:4px 7px;border-radius:8px;border:1px solid var(--line);background:#fff;white-space:nowrap;line-height:1.3}
 .time small{font-weight:600;color:var(--muted);font-size:11px}
-.time-night{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding-left:9px;border-left:1px dashed var(--line-2)}
-.time-night .time{background:var(--navy);border-color:var(--navy);color:#fff}
 @media (max-width:640px){
   .time-box{padding:8px 8px;gap:5px}
   .time-row{gap:4px}
   .time-lab{font-size:11px;padding:3px 6px;border-radius:7px}
-  .time{font-size:12.5px;padding:4px 7px;border-radius:8px}
+  .time-lab--sep{margin-left:2px}
+  .time{font-size:12px;padding:4px 6px;border-radius:8px}
   .time small{font-size:10.5px}
-  .time-night{margin-left:0;padding-left:0;border-left:0}
+}
+/* ---------- cohort exercise times (#cal) ---------- */
+.ct-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ct-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:center;min-width:0}
+.ct-top{display:inline-flex;align-items:center;gap:4px;line-height:1.25}
+.ct-top b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.ct-top em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--blue-d);background:var(--blue-soft);border-radius:999px;padding:1px 5px;line-height:1.3}
+.ct-time{font-size:15px;font-weight:800;color:var(--blue-d);font-variant-numeric:tabular-nums;line-height:1.25}
+.ct-fin{font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
+.ct-note{margin:6px 0 0;font-size:11px;color:var(--muted);line-height:1.45}
+@media (max-width:479px){
+  .ct-cell{padding:6px 3px}
+  .ct-top b{font-size:12px}
+  .ct-fin{font-size:9.5px}
 }
 
 /* ---------- zoom join card ---------- */
@@ -455,6 +468,35 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .crit li::before{content:"✔";flex:none;color:var(--sage);font-weight:800;font-size:12px;margin-top:2px}
 .soon-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2)}
 .soon-bar .sn{font-size:12px;color:var(--muted)}
+.checklist-card .crit li b{color:var(--ink);font-weight:800}
+.checklist-card .crit li span{color:var(--ink-2)}
+.gear-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line-2)}
+.gear-links .gl-lab{font-size:12px;font-weight:800;color:var(--ink-2);margin-right:2px}
+.gear-link{display:inline-flex;align-items:center;gap:3px;padding:6px 11px;border-radius:999px;border:1px solid rgba(45,117,176,.4);background:#F4F9FD;color:var(--blue-d);font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap;line-height:1.3;transition:background .15s,color .15s,border-color .15s}
+.gear-link:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ---------- board starter & sugar-free ---------- */
+.starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.starter-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px 14px;min-width:0}
+.starter-card h4{margin:0 0 8px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.app-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.app-chip{font-size:12.5px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:999px;padding:4px 9px;line-height:1.3;white-space:nowrap}
+.st-tip{margin:4px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.st-tip b{color:var(--ink);font-weight:800}
+.starter-link{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.starter-link:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,176,.12);transform:translateY(-1px)}
+.starter-link .st-sub{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.starter-link .st-go{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:800;color:var(--blue-d)}
+.sf-card{margin-top:10px;border:1px solid rgba(45,117,176,.28);border-radius:16px;background:linear-gradient(180deg,#F1F8FE,var(--card));padding:13px 14px}
+.sf-card h4{margin:0 0 8px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.sf-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sf-list li{position:relative;padding-left:15px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.sf-list li::before{content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.sf-list b{color:var(--ink);font-weight:800}
+.sf-eg{display:inline;color:var(--muted);font-size:12px}
+@media (max-width:560px){
+  .starter-grid{grid-template-columns:1fr}
+}
 
 /* ---------- radio ---------- */
 .radio-stage{text-align:center;padding:24px 18px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(80,60,30,.06)}
@@ -584,7 +626,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
           <h2 class="p-title" id="pt-zoom">줌 &amp; 라이브 운동방</h2>
         </div>
       </header>
-      <p class="p-desc">매일 하루 13타임, 줌 라이브로 함께 운동해요. 노트북 화면엔 초록 타이머가 돌아가고 있어요.</p>
+      <p class="p-desc">매일 하루 11타임, 줌 라이브로 함께 운동해요. 노트북 화면엔 초록 타이머가 돌아가고 있어요.</p>
 
       <h3 class="sec-title" style="margin-top:6px">⏱ 자동 타임키퍼</h3>
       <a class="link-card timer-card" href="https://tomsworkout.mistaeri550748.chatgpt.site/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⏱️</span><span class="lc-main"><span class="nm">탐습운 자동 타임키퍼</span><span class="ds">타임 시작·종료를 자동으로 알려 주는 타임키퍼 — 눌러서 열기</span></span><span class="go" aria-hidden="true">↗</span></a><p class="timer-solo"><a class="timer-solo-link" href="https://tomsworkout.mistaeri550748.chatgpt.site/?mode=zoom" target="_blank" rel="noopener noreferrer">혼자 운동하기! <span aria-hidden="true">↗</span></a></p>
@@ -592,12 +634,12 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       <h3 class="sec-title">통합 줌 운동 링크</h3>
       <div class="zoom-join"><a class="cta cta-zoom" href="https://m.site.naver.com/1NN5E" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎥</span><span><strong>탐습운 통합 줌 입장</strong><small>버튼을 누르면 통합 줌 입장 링크(m.site.naver.com/1NN5E)가 열려요</small></span><span class="go" aria-hidden="true">↗</span></a><div class="zoom-codes"><div class="zcode"><span class="zk">회의 ID</span><span class="zv">849 4848 7002</span><button type="button" class="copy-btn" data-copy="849 4848 7002" aria-label="회의 ID 복사">복사</button></div><div class="zcode"><span class="zk">암호</span><span class="zv">habit</span><button type="button" class="copy-btn" data-copy="habit" aria-label="암호 복사">복사</button></div></div><p class="note">회의 ID와 암호는 ‘복사’ 버튼으로 한 번에 복사할 수 있어요.</p></div>
 
-      <h3 class="sec-title">하루 13타임 시간표 <small style="font-weight:700;font-size:12px;color:var(--muted)">KST 기준</small></h3>
+      <h3 class="sec-title">하루 11타임 시간표 <small style="font-weight:700;font-size:12px;color:var(--muted)">KST 기준</small></h3>
       <div class="time-box">
-        <div class="time-row"><span class="time-lab time-lab--day">이른 아침·오전</span><span class="time">05:30</span><span class="time">06:00</span><span class="time">06:30</span><span class="time">07:00</span><span class="time">07:30</span><span class="time">08:00</span><span class="time">08:30</span><span class="time">09:00</span><span class="time">09:30</span></div>
-        <div class="time-row"><span class="time-lab time-lab--pm">오후</span><span class="time">12:30</span><span class="time">15:00<small> 유럽방</small></span><span class="time">20:00<small> 키즈운동방</small></span><span class="time-night"><span class="time-lab time-lab--night">자정</span><span class="time">24:00</span></span></div>
+        <div class="time-row"><span class="time-lab time-lab--dawn">새벽반</span><span class="time">05:30</span><span class="time">06:00</span><span class="time">06:30</span><span class="time-lab time-lab--am time-lab--sep">아침반</span><span class="time">07:00</span><span class="time">07:30</span><span class="time">08:00</span><span class="time">08:30</span><span class="time">09:00</span><span class="time">09:30</span></div>
+        <div class="time-row"><span class="time-lab time-lab--pm">오후·저녁반</span><span class="time">15:00<small> 유럽방</small></span><span class="time">20:00<small> 산소방</small></span></div>
       </div>
-      <p class="note">운영 시간은 한국 시간(KST) 기준이에요. 24:00은 자정 타임, 15:00은 유럽방, 20:00은 키즈운동방이에요.</p>
+      <p class="note">운영 시간은 한국 시간(KST) 기준이에요. 15:00은 유럽방, 20:00은 산소방이에요.</p>
 
       <h3 class="sec-title">3일 시퀀스 L → B → C</h3>
       <div class="seq">
@@ -638,6 +680,13 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
           <a href="newbie_guide.png" target="_blank" rel="noopener">원본 새 창에서 보기 ↗</a>
         </figcaption>
       </figure>
+
+      <h3 class="sec-title">✅ 신입 첫걸음 체크</h3>
+      <div class="starter-grid">
+        <div class="starter-card"><h4>📱 필수 앱 3종</h4><div class="app-chips"><span class="app-chip">Zoom</span><span class="app-chip">Google Sheets</span><span class="app-chip">Interval Timer</span></div><p class="st-tip">📱 아이폰은 최초 접속 시 <b>“사파리에서 열기”</b> 안내가 나와요.</p><p class="st-tip">🏷 이름 규칙 — <b>카톡 · Zoom · 출석시트 이름 통일</b></p></div>
+        <a class="starter-card starter-link" href="https://www.instagram.com/p/DLYoPInzvWx/?igsh=emNjcXc2eDJuZXJr" target="_blank" rel="noopener noreferrer"><h4>📸 탐습운 가이드 (인스타그램)</h4><p class="st-sub">처음 오신 분을 위한 탐습운 가이드 보기</p><span class="st-go">인스타그램에서 보기 ↗</span></a>
+      </div>
+      <section class="sf-card" aria-labelledby="sfTitle"><h4 id="sfTitle">🍬 첫 필수 과제 — “Sugar-Free Home” 만들기</h4><ul class="sf-list"><li><b>고체 음식</b> — 1회 섭취량 총 중량의 <b>10% 이상</b> 당류면 폐기 <span class="sf-eg">(예: 50g 중 5g 이상 · 기준치 %가 아닌 절대 당 함량 g 기준)</span></li><li><b>액체 음료</b> — 1병(또는 1팩) 기준 <b>당 3g 이상</b> 폐기 <span class="sf-eg">(단, 우유 예외)</span></li><li><b>양념류(요리용)</b> — 폐기 대상 아님, 사용량 최소화</li><li><b>폐기할 제품이 없으면</b> 직접 확인한 영양성분표 인증샷 공유</li></ul></section>
 
       <h3 class="sec-title">📣 모집 포스터</h3>
       <div class="poster-gallery">
@@ -700,6 +749,14 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 <li><a class="cal-row" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%ED%83%90%EC%8A%B5%EC%9A%B4%5D+%ED%94%84%EB%9D%BC%EC%9E%84+6%EA%B8%B0+%ED%8C%8C%EC%9D%B4%EB%84%90&amp;dates=20270501T070000%2F20270501T080000&amp;ctz=Asia%2FSeoul&amp;details=%ED%83%90%EC%8A%B5%EC%9A%B4+%EA%B3%B5%EC%9C%A0+%EC%9E%90%EB%A3%8C%EC%8B%A4%EC%97%90%EC%84%9C+%EC%B6%94%EA%B0%80%ED%95%9C+%EC%9D%BC%EC%A0%95%EC%9E%85%EB%8B%88%EB%8B%A4." target="_blank" rel="noopener"><span class="cal-date">27.05.01</span><span class="cal-name">프라임 6기 파이널</span><span class="cal-btn"><span class="full">캘린더 </span>저장 <span aria-hidden="true">＋</span></span></a></li></ul></section>
 
       <p class="note">💡 ‘캘린더 저장’을 누르면 구글 캘린더 저장 화면이 새 창으로 열려요. 구글 계정으로 로그인돼 있으면 한 번에 저장할 수 있어요.</p>
+
+      <h3 class="sec-title">기수별 운동시간 <small style="font-weight:700;font-size:12px;color:var(--muted)">35~40기 · 2027</small></h3>
+      <ul class="ct-grid" aria-label="기수별 운동시간 35~40기"><li class="ct-cell"><span class="ct-top"><b>35기</b><em>1월</em></span><span class="ct-time">8:00</span><span class="ct-fin">완주 02.20 07:00</span></li><li class="ct-cell"><span class="ct-top"><b>36기</b><em>3월</em></span><span class="ct-time">5:30</span><span class="ct-fin">완주 04.20 07:00</span></li><li class="ct-cell"><span class="ct-top"><b>37기</b><em>5월</em></span><span class="ct-time">9:00</span><span class="ct-fin">완주 06.20 07:00</span></li><li class="ct-cell"><span class="ct-top"><b>38기</b><em>7월</em></span><span class="ct-time">7:30</span><span class="ct-fin">완주 08.20 07:00</span></li><li class="ct-cell"><span class="ct-top"><b>39기</b><em>9월</em></span><span class="ct-time">6:00</span><span class="ct-fin">완주 10.21 07:00</span></li><li class="ct-cell"><span class="ct-top"><b>40기</b><em>11월</em></span><span class="ct-time">8:30</span><span class="ct-fin">완주 12.21 07:00</span></li></ul><p class="ct-note">참고 일정 · 04.17 운동회 · 12.08 워크샵 · 프라임 5기 사전 O/T 01.25 07:00</p>
+      <h3 class="sec-title">하루 11타임 운동시간 <small style="font-weight:700;font-size:12px;color:var(--muted)">35기부터 · KST</small></h3>
+      <div class="time-box">
+        <div class="time-row"><span class="time-lab time-lab--dawn">새벽반</span><span class="time">05:30</span><span class="time">06:00</span><span class="time">06:30</span><span class="time-lab time-lab--am time-lab--sep">아침반</span><span class="time">07:00</span><span class="time">07:30</span><span class="time">08:00</span><span class="time">08:30</span><span class="time">09:00</span><span class="time">09:30</span></div>
+        <div class="time-row"><span class="time-lab time-lab--pm">오후·저녁반</span><span class="time">15:00<small> 유럽방</small></span><span class="time">20:00<small> 산소방</small></span></div>
+      </div>
     </div>
 
     <!-- ============ 4. 📋 벽 선반 → 출석부 36개 & 기본자료 ============ -->
@@ -907,9 +964,10 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </header>
       <p class="p-desc">링크만 나열하지 않고, 고르는 기준을 함께 정리했어요. 구입 링크는 확인되는 대로 연결됩니다.</p>
 
+      <article class="gear-card checklist-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">🎒</span><div><h3>필수 준비물 체크리스트</h3><p class="sub">운동 시작 전에 챙겨 두세요</p></div></div><ul class="crit"><li><b>무거운 덤벨 1쌍</b> <span>(남: 5~6kg / 여: 2.5~3kg)</span></li><li><b>가벼운 덤벨 1쌍</b> <span>(남: 2~3kg / 여: 1.5~2kg)</span></li><li><b>저항 밴드 1세트</b> <span>(문 틈 설치용)</span></li><li><b>폼롤러</b> <span>(60~90cm, 지름 15cm)</span></li><li><b>요가매트</b> <span>(6mm 이하 천연고무 또는 TPE 재질 추천)</span></li><li><b>단백질 보충제</b> <span>(고르는 방법 공지 참조)</span></li></ul></article>
       <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">🥤</span><div><h3>단백질 쉐이크 (단쉐)</h3><p class="sub">운동 후 한 잔, 단백질 채우기</p></div></div><ul class="crit"><li>1회 제공량 당 단백질 함량 (20g+ 기준)</li><li>당류 · 칼로리 확인</li><li>본인 소화 — 유당불내증이면 분리유청 / 식물성</li></ul><div class="soon-bar"><span class="badge-soon">[링크 연결 예정]</span><span class="sn">추천 링크 확인 중</span></div></article>
       <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">💊</span><div><h3>크레아틴</h3><p class="sub">가성비 위주로 단순하게</p></div></div><ul class="crit"><li>첨가물 적은 모노하이드레이트 (Creapure 등)</li><li>단일 성분</li><li>무맛 · 가성비 위주로 선택</li></ul><div class="soon-bar"><span class="badge-soon">[링크 연결 예정]</span><span class="sn">추천 링크 확인 중</span></div></article>
-      <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">🎗️</span><div><h3>밴드로우 밴드</h3><p class="sub">집에서 하는 등 운동용</p></div></div><ul class="crit"><li>장력(강도) 단계별로 선택 가능</li><li>도어앵커 포함 여부</li><li>찢어짐 방지 내구성 확인</li></ul><div class="soon-bar"><span class="badge-soon">[링크 연결 예정]</span><span class="sn">추천 링크 확인 중</span></div></article>
+      <article class="gear-card"><div class="gear-head"><span class="gear-ico" aria-hidden="true">🎗️</span><div><h3>밴드로우 밴드</h3><p class="sub">저항 밴드(문 틈 설치용) — 집에서 하는 등 운동</p></div></div><ul class="crit"><li>장력(강도) 단계별로 선택 가능</li><li>도어앵커 포함 여부</li><li>찢어짐 방지 내구성 확인</li></ul><div class="gear-links"><span class="gl-lab">저항 밴드(문 틈 설치용) 구입</span><a class="gear-link" href="https://link.coupang.com/a/c7Pevs" target="_blank" rel="noopener noreferrer">쿠팡 ↗</a><a class="gear-link" href="https://share.temu.com/OxE3Acgop9A" target="_blank" rel="noopener noreferrer">테무 1 ↗</a><a class="gear-link" href="https://share.temu.com/gLfXtEn7H2A" target="_blank" rel="noopener noreferrer">테무 2 ↗</a><a class="gear-link" href="https://share.temu.com/SgPOKGoSywA" target="_blank" rel="noopener noreferrer">테무 3 ↗</a></div></article>
 
       <p class="note">구입 링크가 준비되면 이 카드의 [링크 연결 예정] 배지가 바로 누를 수 있는 버튼으로 바뀌어요.</p>
     </div>
