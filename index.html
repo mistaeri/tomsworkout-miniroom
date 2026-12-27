@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>탐습운 미니룸 · 탐습운 공유 자료실</title>
-<meta name="description" content="탐습운 운동방 미니룸에서 물건을 콕 누르면 줌·운동방, 신입 한 장 가이드, 2027 일정 17개, 출석부 36개, 자세별 코칭 노트, 추천 운동템, 녹음 서랍이 열려요.">
+<title>탐습운 라운지 · 탐습운 공유 자료실</title>
+<meta name="description" content="탐습운 라운지에서 물건을 콕 누르면 줌·운동방(통합 줌 입장·13타임 시간표), 신입 한 장 가이드, 2027 일정 17개, 출석부 36개, 자세별 코칭 노트(유튜브·자세 교정 영상·인터벌 타이머), 추천 운동템, 타이머 녹음이 열려요.">
 <meta name="theme-color" content="#F3EEE3">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="탐습운 미니룸 · 탐습운 공유 자료실">
-<meta property="og:description" content="운동방 안의 물건을 눌러 자료를 찾아보세요 — 2027 일정 17개 · 출석부 36개 · 자세별 코칭 · 추천 운동템">
+<meta property="og:title" content="탐습운 라운지 · 탐습운 공유 자료실">
+<meta property="og:description" content="운동방 안의 물건을 눌러 자료를 찾아보세요 — 통합 줌 입장 · 13타임 시간표 · 인터벌 타이머 · 2027 일정 17개 · 출석부 36개 · 자세별 코칭">
 <meta property="og:image" content="bg.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏠%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="bg.png" as="image">
@@ -52,6 +52,11 @@ a{color:var(--blue-d)}
 .lead{margin:0;color:var(--ink-2);font-size:clamp(14px,1.25vw,16px);font-weight:500}
 .btn-padlet{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 16px rgba(45,117,176,.28);transition:transform .15s,background .15s;white-space:nowrap}
 .btn-padlet:hover{background:var(--blue-d);transform:translateY(-1px)}
+.head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-newbie{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#FEE500;color:#3B2510;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 16px rgba(190,160,0,.22);transition:transform .15s,filter .15s;white-space:nowrap}
+.btn-newbie:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.btn-zoom{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,#1D3354,#2D5A8C);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 16px rgba(29,51,84,.26);transition:transform .15s,filter .15s;white-space:nowrap}
+.btn-zoom:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
 /* ---------- room ---------- */
 .room-wrap{margin-top:14px}
@@ -156,6 +161,9 @@ a{color:var(--blue-d)}
 
 /* ---------- link cards ---------- */
 .link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.link-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.link-grid--3{grid-template-columns:1fr}}
+.yt-channel-card{margin-top:10px}
 .link-card{display:flex;align-items:center;gap:11px;padding:12px 13px;border-radius:16px;border:1px solid var(--line);
   background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 3px 10px rgba(80,60,30,.05);flex-wrap:wrap}
 .link-card .ico{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:19px}
@@ -172,10 +180,69 @@ a{color:var(--blue-d)}
 .time-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:10px}
 .time-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .time-lab{flex:none;font-size:12px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:8px;padding:4px 8px;min-width:62px;text-align:center}
-.time-row:nth-child(2) .time-lab{color:var(--blue-d)}
-.time-row:nth-child(3) .time-lab{color:var(--sage-d);background:var(--sage-soft)}
+.time-lab--night{color:#fff;background:var(--navy)}
+.time-lab--dawn{color:var(--blue-d);background:var(--blue-soft)}
+.time-lab--am{color:var(--blue-d);background:var(--blue-soft)}
+.time-lab--pm{color:var(--sage-d);background:var(--sage-soft)}
 .time{font-variant-numeric:tabular-nums;font-weight:800;font-size:13.5px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:#fff;white-space:nowrap}
 .time small{font-weight:600;color:var(--muted);font-size:11.5px}
+.time-row--night .time{border-color:rgba(29,51,84,.35);background:#F4F7FB}
+
+/* ---------- zoom join card ---------- */
+.zoom-join{display:grid;gap:10px}
+.zoom-join .cta{margin-top:0}
+.zoom-codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zcode{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);flex-wrap:wrap;min-width:0}
+.zcode .zk{flex:none;font-size:11.5px;font-weight:800;color:var(--blue-d);background:var(--blue-soft);border-radius:8px;padding:3px 8px;white-space:nowrap;line-height:1.4}
+.zcode .zv{flex:1;min-width:0;font-weight:800;font-size:16px;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.copy-btn{flex:none;margin-left:auto;padding:6px 11px;border-radius:999px;border:1px solid rgba(45,117,176,.4);background:#F4F9FD;color:var(--blue-d);font-weight:800;font-size:12px;white-space:nowrap;line-height:1.3;transition:background .15s,color .15s,border-color .15s}
+.copy-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.copy-btn.is-copied{background:var(--sage);border-color:var(--sage);color:#fff}
+@media (max-width:520px){.zoom-codes{grid-template-columns:1fr}}
+
+/* ---------- interval timer ---------- */
+.interval-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.interval-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 12px 13px;box-shadow:0 3px 10px rgba(80,60,30,.05);border-top:4px solid var(--sage)}
+.interval-card.is-short{border-top-color:var(--blue)}
+.int-head{display:flex;align-items:center;gap:5px;margin:0 0 9px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.int-links{display:grid;gap:7px}
+.int-link{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s}
+.int-link:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,176,.12);transform:translateY(-1px)}
+.int-link .il-tag{flex:none;font-weight:800;font-size:14.5px;letter-spacing:-.02em;min-width:42px}
+.int-link.int-legs .il-tag{color:var(--sage-d)}
+.int-link.int-bbc .il-tag{color:var(--blue-d)}
+.int-link.int-cst .il-tag{color:var(--navy)}
+.int-link .il-sub{flex:1;font-size:12.5px;color:var(--muted)}
+.int-link .il-go{flex:none;color:var(--blue);font-weight:800;font-size:13px}
+@media (max-width:560px){.interval-grid{grid-template-columns:1fr}}
+
+/* ---------- open chat banner + kakao cta ---------- */
+.openchat-banner{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 16px;border-radius:18px;
+  background:linear-gradient(135deg,#FEE500,#F5D400);color:#3B2510;text-decoration:none;box-shadow:0 10px 24px rgba(190,160,0,.22);
+  transition:transform .15s,filter .15s}
+.openchat-banner:hover{filter:brightness(1.03);transform:translateY(-1px)}
+.openchat-banner .oc-ico{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;font-size:20px}
+.openchat-banner .oc-main{flex:1;min-width:0}
+.openchat-banner strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.openchat-banner small{display:block;font-size:12.5px;opacity:.82;line-height:1.45}
+.openchat-banner .oc-go{flex:none;font-weight:800;font-size:13.5px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.75);white-space:nowrap}
+.cta.cta-kakao{background:linear-gradient(135deg,#FEE500,#F5D400);color:#3B2510;box-shadow:0 10px 24px rgba(190,160,0,.22)}
+.cta.cta-kakao small{opacity:.8}
+
+/* ---------- coach videos ---------- */
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.video-card{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);
+  text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+.video-card:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,176,.12);transform:translateY(-1px)}
+.video-card .v-badge{flex:none;font-size:12px;font-weight:800;border-radius:8px;padding:4px 8px;letter-spacing:-.01em;line-height:1.35}
+.video-card.v-bbc .v-badge{color:var(--blue-d);background:var(--blue-soft)}
+.video-card.v-cst .v-badge{color:var(--navy);background:var(--navy-soft)}
+.video-card.v-legs .v-badge{color:var(--sage-d);background:var(--sage-soft)}
+.video-card .v-main{flex:1;min-width:0}
+.video-card .v-name{display:block;font-weight:800;font-size:13.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-card .v-sub{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.video-card .v-go{flex:none;color:var(--blue);font-weight:800;font-size:13px}
+@media (max-width:560px){.video-grid{grid-template-columns:1fr}}
 
 /* ---------- sequence ---------- */
 .seq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
@@ -188,10 +255,27 @@ a{color:var(--blue-d)}
 .seq-card .e{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
 .seq-arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:800;font-size:16px}
 @media (max-width:560px){
-  .seq{grid-template-columns:1fr}
-  .seq-arrow{transform:rotate(90deg);line-height:1;height:14px}
+  .seq{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+  .seq-arrow{font-size:11px;line-height:1;min-width:8px}
+  .seq-card{padding:9px 6px 9px 8px;border-left-width:4px;border-radius:12px}
+  .seq-card .l{font-size:19px}
+  .seq-card .t{font-size:11.5px;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+  .seq-card .e{font-size:10.5px;line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
   .link-grid{grid-template-columns:1fr}
 }
+@media (max-width:400px){
+  .seq{gap:3px}
+  .seq-arrow{min-width:6px;font-size:10px}
+  .seq-card{padding:8px 5px 8px 7px}
+  .seq-card .l{font-size:18px}
+  .seq-card .t{font-size:11px}
+  .seq-card .e{font-size:10px}
+}
+@media (max-width:340px){
+  .seq-card .t{font-size:10px}
+  .seq-card .e{font-size:9.5px}
+}
+.seq-card .nw{white-space:nowrap}
 
 /* ---------- CTA ---------- */
 .cta{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:18px;
@@ -210,8 +294,7 @@ a{color:var(--blue-d)}
 .img-zoom img{display:block;width:100%;height:auto}
 .img-cap{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:9px 12px;font-size:12px;color:var(--muted);background:var(--card);border-top:1px solid var(--line)}
 .img-cap a{font-weight:700;white-space:nowrap}
-.news-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;margin-top:14px}
-@media (max-width:620px){.news-grid{grid-template-columns:1fr}}
+.poster-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .news-card{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 10px rgba(80,60,30,.05)}
 .poster-thumb{display:flex;justify-content:center;background:#F6F1E6;padding:10px}
 .poster-thumb img{height:250px;width:auto;max-width:100%;border-radius:10px;box-shadow:0 6px 16px rgba(70,52,28,.2)}
@@ -220,13 +303,6 @@ a{color:var(--blue-d)}
 .news-body p{margin:0;font-size:13px;color:var(--ink-2)}
 .news-body .text-link{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:700;text-decoration:none}
 .news-body .text-link:hover{text-decoration:underline}
-.check-card{padding:14px 16px}
-.check-card h3{margin:0 0 9px;font-size:15px;font-weight:800;letter-spacing:-.01em}
-.check-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
-.check-card li{display:flex;gap:8px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
-.check-card li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--sage-soft);color:var(--sage-d);
-  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
-.check-card b{color:var(--ink)}
 
 /* ---------- tabs ---------- */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
@@ -285,18 +361,11 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 
 /* ---------- attendance rule notice (shelf top) ---------- */
 .rule-card{margin:0 0 12px;border:1px solid rgba(156,100,24,.3);border-radius:16px;background:var(--amber-soft);overflow:hidden}
-.rule-card summary{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer;list-style:none}
-.rule-card summary::-webkit-details-marker{display:none}
-.rule-card summary:hover .rc-toggle{background:var(--amber);color:#fff;border-color:var(--amber)}
-.rule-card summary:focus-visible{outline:3px solid rgba(45,117,176,.55);outline-offset:-3px;border-radius:16px}
+.rule-card .rc-head{display:flex;align-items:center;gap:10px;padding:12px 14px 11px}
 .rule-card .rc-main{flex:1;min-width:0}
-.rule-card .rc-title{display:block;font-weight:800;font-size:14px;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.rule-card .rc-title{display:block;font-weight:800;font-size:14.5px;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
 .rule-card .rc-sub{display:block;font-size:12px;color:var(--amber);font-weight:700;margin-top:2px}
-.rule-card .rc-toggle{flex:none;font-size:11.5px;font-weight:800;color:var(--amber);background:#fff;border:1px solid rgba(156,100,24,.28);border-radius:999px;padding:4px 9px;white-space:nowrap;line-height:1.3;transition:background .15s,color .15s}
-.rule-card .rc-toggle .lc-open{display:none}
-.rule-card[open] .rc-toggle .lc-close{display:none}
-.rule-card[open] .rc-toggle .lc-open{display:inline}
-.rule-card .rc-body{padding:11px 14px 13px;border-top:1px dashed rgba(156,100,24,.3);font-size:13px;line-height:1.65;color:var(--ink-2)}
+.rule-card .rc-body{padding:12px 15px 14px;border-top:1px dashed rgba(156,100,24,.3);font-size:13px;line-height:1.65;color:var(--ink-2)}
 .rule-card .rc-body p{margin:0 0 2px}
 .rule-card .rc-body h4{margin:12px 0 3px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.4}
 .rule-card .rc-body ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px}
@@ -352,12 +421,14 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .soon-bar .sn{font-size:12px;color:var(--muted)}
 
 /* ---------- radio ---------- */
-.radio-stage{text-align:center;padding:24px 18px 22px;border-radius:20px;border:2px dashed var(--line-2);background:var(--card)}
+.radio-stage{text-align:center;padding:24px 18px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(80,60,30,.06)}
 .radio-art{font-size:56px;line-height:1}
 .radio-stage h3{margin:8px 0 8px;font-size:18px;font-weight:800;letter-spacing:-.01em}
-.radio-stage .rn{margin:12px auto 15px;max-width:430px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
-.btn-disabled{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid var(--line-2);
-  background:#F1EADA;color:#93856F;font-weight:800;font-size:14.5px;cursor:not-allowed}
+.radio-stage .rn{margin:10px auto 16px;max-width:430px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.btn-record{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:linear-gradient(135deg,var(--blue),#25618f);color:#fff;
+  font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 10px 22px rgba(45,117,176,.30);transition:filter .15s,transform .15s}
+.btn-record:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.inline-link{display:inline;margin:0;padding:0;border:0;background:none;color:var(--blue-d);font-weight:800;font-weight:700;text-decoration:underline;text-underline-offset:2px;font-size:inherit}
 .info-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .info-list li{padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:13.5px;color:var(--ink-2);line-height:1.6}
 .info-list b{color:var(--ink)}
@@ -381,6 +452,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   .room{box-shadow:0 12px 30px rgba(74,58,34,.16)}
   .site-head{align-items:flex-start}
   .btn-padlet{padding:10px 15px;font-size:13.5px}
+  .btn-newbie{padding:10px 15px;font-size:13.5px}
+  .btn-zoom{padding:10px 15px;font-size:13.5px}
 }
 @media (max-width:479px){
   .quick{gap:7px}
@@ -403,43 +476,47 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   <header class="site-head">
     <div class="head-left">
       <span class="eyebrow">🏠 탐습운 공유 자료실</span>
-      <h1>탐습운 미니룸</h1>
+      <h1>탐습운 라운지</h1>
       <p class="lead">운동방 안의 물건을 콕 누르거나, 아래 메뉴를 눌러 보세요. 필요한 자료 서랍이 열려요.</p>
     </div>
     <div class="head-actions">
-      <a class="btn-padlet" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">📌 패들렛 공유 자료실 전체 보기 <span aria-hidden="true">↗</span></a>
+      <a class="btn-padlet" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">📌 공유 패들렛 <span aria-hidden="true">↗</span></a>
+      <a class="btn-zoom" href="https://m.site.naver.com/1NN5E" target="_blank" rel="noopener noreferrer">💻 통합 줌 입장 <span aria-hidden="true">↗</span></a>
+      <a class="btn-newbie" href="https://open.kakao.com/o/gEBYkY0i" target="_blank" rel="noopener noreferrer">🌱 신입방 바로가기 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main>
-    <section class="room-wrap" aria-label="탐습운 운동방 미니룸 — 물건을 누르면 자료 서랍이 열려요">
+    <section class="room-wrap" aria-label="탐습운 라운지 — 물건을 누르면 자료 서랍이 열려요">
       <div class="room" id="room">
         <div class="room-inner">
           <img class="bg" src="bg.png" width="1344" height="756" draggable="false"
-               alt="따뜻한 미색 종이 배경 위 탐습운 운동방 미니룸 일러스트 — 책상 위 노트북과 미니 라디오, 벽 공지 보드와 달력, 선반, 요가매트와 덤벨, 사이드 테이블">
+               alt="따뜻한 미색 종이 배경 위 탐습운 라운지 일러스트 — 책상 위 노트북과 미니 라디오, 벽 공지 보드와 달력, 선반, 요가매트와 덤벨, 사이드 테이블">
           <button type="button" class="hotspot" data-drawer="board" aria-haspopup="dialog" aria-label="벽 공지 보드 — 신입 한 장 가이드 &amp; 추천 소식 열기" style="--x:53.1%;--y:32.3%;--w:4.8%;--h:11.6%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" aria-hidden="true">📌 신입 가이드</span><span class="pin" aria-hidden="true">📌</span></button>
         <button type="button" class="hotspot" data-drawer="calendar" aria-haspopup="dialog" aria-label="벽 달력 — 2027 주요 일정 열기" style="--x:58.1%;--y:37.2%;--w:3.6%;--h:11.0%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" aria-hidden="true">📅 2027 일정</span><span class="pin" aria-hidden="true">📅</span></button>
         <button type="button" class="hotspot" data-drawer="shelf" aria-haspopup="dialog" aria-label="벽 선반 — 출석부 &amp; 기본자료 열기" style="--x:64.1%;--y:40.8%;--w:8.4%;--h:16.8%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">📋 출석부·자료</span><span class="pin" aria-hidden="true">📋</span></button>
         <button type="button" class="hotspot" data-drawer="zoom" aria-haspopup="dialog" aria-label="책상 위 노트북 — 줌 &amp; 라이브 운동방 열기" style="--x:53.0%;--y:42.5%;--w:5.4%;--h:8.0%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--left" aria-hidden="true">💻 줌·운동방</span><span class="pin" aria-hidden="true" style="--pinl:16%">💻</span></button>
         <button type="button" class="hotspot" data-drawer="radio" aria-haspopup="dialog" aria-label="책상 위 미니 라디오 — 녹음 / 라디오 열기" style="--x:55.2%;--y:48.9%;--w:4.6%;--h:4.8%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">📻 녹음·라디오</span><span class="pin" aria-hidden="true" style="--pinl:93%">📻</span></button>
-        <button type="button" class="hotspot" data-drawer="mat" aria-haspopup="dialog" aria-label="요가매트 · 덤벨 · 밴드 — 자세별 코칭 노트 열기" style="--x:54.4%;--y:68.5%;--w:17.3%;--h:19.4%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">🧘 자세 코칭</span><span class="pin" aria-hidden="true">🧘</span></button>
+        <button type="button" class="hotspot" data-drawer="mat" aria-haspopup="dialog" aria-label="요가매트 · 덤벨 · 밴드 — 자세별 코칭 노트 열기" style="--x:54.4%;--y:68.5%;--w:17.3%;--h:19.4%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">💪 자세 코칭</span><span class="pin" aria-hidden="true">💪</span></button>
         <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="사이드 테이블 쉐이커통 — 추천 운동템 고르는 기준 열기" style="--x:65.85%;--y:59.3%;--w:5.3%;--h:13.2%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">🥤 추천 운동템</span><span class="pin" aria-hidden="true">🥤</span></button>
         </div>
       </div>
+
+      <a class="openchat-banner" href="https://open.kakao.com/o/gEBYkY0i" target="_blank" rel="noopener noreferrer"><span class="oc-ico" aria-hidden="true">💬</span><span class="oc-main"><strong>35기 8AM 신입방 오픈채팅</strong><small>탐습운 신입·궁금한 점은 여기서 바로 물어보세요 — 카카오톡 오픈채팅으로 이동</small></span><span class="oc-go">입장 <span aria-hidden="true">↗</span></span></a>
 
       <nav class="quick" aria-label="퀵 메뉴">
         <button type="button" class="chip" data-drawer="zoom" aria-haspopup="dialog"><em aria-hidden="true">💻</em>줌·운동방</button>
         <button type="button" class="chip" data-drawer="board" aria-haspopup="dialog"><em aria-hidden="true">📌</em>신입 가이드</button>
         <button type="button" class="chip" data-drawer="calendar" aria-haspopup="dialog"><em aria-hidden="true">📅</em>2027 일정</button>
         <button type="button" class="chip" data-drawer="shelf" aria-haspopup="dialog"><em aria-hidden="true">📋</em>출석부·자료</button>
-        <button type="button" class="chip" data-drawer="mat" aria-haspopup="dialog"><em aria-hidden="true">🧘</em>자세 코칭</button>
+        <button type="button" class="chip" data-drawer="mat" aria-haspopup="dialog"><em aria-hidden="true">💪</em>자세 코칭</button>
         <button type="button" class="chip" data-drawer="gear" aria-haspopup="dialog"><em aria-hidden="true">🥤</em>추천 운동템</button>
         <button type="button" class="chip" data-drawer="radio" aria-haspopup="dialog"><em aria-hidden="true">🎙️</em>녹음/라디오</button>
       </nav>
     </section>
 
     <footer class="site-foot">
-      <p class="foot-title">🏠 탐습운 미니룸 — 탐습운 공유 자료실</p>
+      <p class="foot-title">🏠 탐습운 라운지 — 탐습운 공유 자료실</p>
       <p>방 안의 물건을 누르면 자료 서랍이 열려요. 전체 자료는 <a href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">탐습운 공유 패들렛 ↗</a>에서 한눈에 볼 수 있어요.</p>
       <p class="foot-small">마지막 업데이트 2026.12.27 · [링크 연결 예정] 항목은 확인되는 대로 연결됩니다.</p>
     </footer>
@@ -448,7 +525,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 
 <div class="backdrop" id="backdrop" hidden></div>
 
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="탐습운 미니룸 자료 서랍" hidden>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="탐습운 라운지 자료 서랍" hidden>
   <div class="grab" aria-hidden="true"></div>
   <button type="button" class="sheet-close" id="sheetClose" aria-label="서랍 닫기">✕</button>
   <div class="sheet-scroll" id="sheetScroll">
@@ -464,42 +541,33 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </header>
       <p class="p-desc">매일 하루 13타임, 줌 라이브로 함께 운동해요. 노트북 화면엔 초록 타이머가 돌아가고 있어요.</p>
 
-      <h3 class="sec-title">바로가기</h3>
-      <div class="link-grid">
-      <a class="link-card" href="https://tomsworkout.mistaeri550748.chatgpt.site/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⏱️</span><span class="lc-main"><span class="nm">탐습운 자동 타임키퍼</span><span class="ds">타임 시작·종료를 자동으로 알려 주는 타임키퍼</span></span><span class="go" aria-hidden="true">↗</span></a>
-      <a class="link-card" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎮</span><span class="lc-main"><span class="nm">근육퀘스트</span><span class="ds">탐습운 운동 퀘스트</span></span><span class="go" aria-hidden="true">↗</span></a>
-      <a class="link-card" href="https://www.youtube.com/@positivetom" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">▶️</span><span class="lc-main"><span class="nm">공식 유튜브</span><span class="ds">탐아저씨 Positive Tom · 탐습운 공식 영상 채널</span></span><span class="go" aria-hidden="true">↗</span></a>
-      <a class="link-card" href="https://www.instagram.com/positivetommy/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📸</span><span class="lc-main"><span class="nm">공식 인스타그램 · 릴스</span><span class="ds">@positivetommy · 탐습운 소식과 릴스</span></span><span class="go" aria-hidden="true">↗</span></a>
-      <div class="link-card is-pending"><span class="ico" aria-hidden="true">🎬</span><span class="lc-main"><span class="nm">워크샵 영상 아카이빙</span><span class="ds">워크샵 다시 보기 영상 모음</span></span><span class="badge-soon">[링크 연결 예정]</span></div>
-      </div>
-      <p class="note">⏱️ 자동 타임키퍼를 줌 송출 전용 화면으로 열려면 <a href="https://tomsworkout.mistaeri550748.chatgpt.site/?mode=zoom" target="_blank" rel="noopener noreferrer">?mode=zoom 바로가기 ↗</a></p>
+      <h3 class="sec-title" style="margin-top:6px">⏱ 자동 타임키퍼</h3>
+      <a class="link-card timer-card" href="https://tomsworkout.mistaeri550748.chatgpt.site/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⏱️</span><span class="lc-main"><span class="nm">탐습운 자동 타임키퍼</span><span class="ds">타임 시작·종료를 자동으로 알려 주는 타임키퍼 — 눌러서 열기</span></span><span class="go" aria-hidden="true">↗</span></a><p class="note">⏱️ 자동 타임키퍼를 줌 송출 전용 화면으로 열려면 <a href="https://tomsworkout.mistaeri550748.chatgpt.site/?mode=zoom" target="_blank" rel="noopener noreferrer">?mode=zoom 바로가기 ↗</a></p>
 
-      <h3 class="sec-title">하루 13타임 시간표</h3>
+      <h3 class="sec-title">통합 줌 운동 링크</h3>
+      <div class="zoom-join"><a class="cta cta-zoom" href="https://m.site.naver.com/1NN5E" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎥</span><span><strong>탐습운 통합 줌 입장</strong><small>버튼을 누르면 통합 줌 입장 링크(m.site.naver.com/1NN5E)가 열려요</small></span><span class="go" aria-hidden="true">↗</span></a><div class="zoom-codes"><div class="zcode"><span class="zk">회의 ID</span><span class="zv">849 4848 7002</span><button type="button" class="copy-btn" data-copy="849 4848 7002" aria-label="회의 ID 복사">복사</button></div><div class="zcode"><span class="zk">암호</span><span class="zv">habit</span><button type="button" class="copy-btn" data-copy="habit" aria-label="암호 복사">복사</button></div></div><p class="note">회의 ID와 암호는 ‘복사’ 버튼으로 한 번에 복사할 수 있어요.</p></div>
+
+      <h3 class="sec-title">하루 13타임 시간표 <small style="font-weight:700;font-size:12px;color:var(--muted)">KST 기준</small></h3>
       <div class="time-box">
-        <div class="time-row"><span class="time-lab">이른 아침</span><span class="time">05:30</span><span class="time">06:00</span><span class="time">06:30</span><span class="time">07:00</span><span class="time">07:30</span></div>
-        <div class="time-row"><span class="time-lab">오전</span><span class="time">08:00</span><span class="time">08:30</span><span class="time">09:00</span><span class="time">09:30</span></div>
-        <div class="time-row"><span class="time-lab">오후·저녁</span><span class="time">12:30</span><span class="time">14:00<small> 휴식</small></span><span class="time">15:00<small> 유럽방</small></span><span class="time">20:00</span></div>
+        <div class="time-row time-row--night"><span class="time-lab time-lab--night">자정</span><span class="time">24:00</span></div>
+        <div class="time-row"><span class="time-lab time-lab--dawn">이른 아침</span><span class="time">05:30</span><span class="time">06:00</span><span class="time">06:30</span><span class="time">07:00</span><span class="time">07:30</span></div>
+        <div class="time-row"><span class="time-lab time-lab--am">오전</span><span class="time">08:00</span><span class="time">08:30</span><span class="time">09:00</span><span class="time">09:30</span></div>
+        <div class="time-row"><span class="time-lab time-lab--pm">오후</span><span class="time">12:30</span><span class="time">15:00<small> 유럽방</small></span><span class="time">20:00<small> 키즈운동방</small></span></div>
       </div>
-      <p class="note">내 시간에 맞춰 입장하면 돼요. 14:00은 휴식, 15:00은 유럽방이에요.</p>
+      <p class="note">운영 시간은 한국 시간(KST) 기준이에요. 24:00은 자정 타임, 15:00은 유럽방, 20:00은 키즈운동방이에요.</p>
 
       <h3 class="sec-title">3일 시퀀스 L → B → C</h3>
       <div class="seq">
-        <div class="seq-card seq-l"><div class="l">L</div><div class="t">Legs · 하체</div><div class="e">스쿼트 · 런지</div></div>
+        <div class="seq-card seq-l"><div class="l">L</div><div class="t">Legs · <span class="nw">하체</span></div><div class="e">스쿼트 · 런지</div></div>
         <div class="seq-arrow" aria-hidden="true">→</div>
-        <div class="seq-card seq-b"><div class="l">B</div><div class="t">BBC · 등·이두</div><div class="e">밴드/덤벨로우 · 컬</div></div>
+        <div class="seq-card seq-b"><div class="l">B</div><div class="t">BBC · <span class="nw">등·이두</span></div><div class="e">밴드/덤벨로우 · 컬</div></div>
         <div class="seq-arrow" aria-hidden="true">→</div>
-        <div class="seq-card seq-c"><div class="l">C</div><div class="t">CST · 가슴·어깨·삼두</div><div class="e">푸시업 · 프레스 · 킥백</div></div>
+        <div class="seq-card seq-c"><div class="l">C</div><div class="t">CST · <span class="nw">가슴·어깨·삼두</span></div><div class="e">푸시업 · 프레스 · 킥백</div></div>
       </div>
       <p class="note">2027-01-01(금)은 C(CST) 기준 · 3일 주기로 반복됩니다.</p>
-
-      <a class="cta" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true">📌</span>
-        <span><strong>탐습운 공유 패들렛 바로가기</strong><small>자세 코칭 PDF · 2027 달력 · 배경화면 · 엠블럼 · 포스터 모음</small></span>
-        <span class="go" aria-hidden="true">↗</span>
-      </a>
     </div>
 
-    <!-- ============ 2. 📌 벽 공지 보드 → 신입 한 장 가이드 & 추천 소식 ============ -->
+    <!-- ============ 2. 📌 벽 공지 보드 → 신입 한 장 가이드 & 모집 포스터 ============ -->
     <div class="panel tone-warm" data-panel="board" hidden>
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">📌</span>
@@ -510,7 +578,13 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </header>
       <p class="p-desc">처음 오신 분들을 위한 한 장 가이드예요. 이미지를 누르면 크게 볼 수 있어요.</p>
 
-      <figure class="guide-frame">
+      <a class="cta cta-kakao" href="https://open.kakao.com/o/gEBYkY0i" target="_blank" rel="noopener noreferrer">
+        <span class="ico" aria-hidden="true">💬</span>
+        <span><strong>35기 8AM 신입방 오픈채팅 입장</strong><small>신입 인사·궁금한 점은 여기서 바로 물어보세요 — 카카오톡 오픈채팅으로 이동</small></span>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+
+      <figure class="guide-frame" style="margin-top:14px">
         <button type="button" class="img-zoom" data-zoom="newbie_guide.png" data-caption="탐습운 · 신입 한 장 가이드"
                 data-alt="탐습운 신입 한 장 가이드 — 3일 운동 시퀀스 L·B·C, 하루 13타임, 자주 쓰는 용어, 성장하는 탐습운 3원칙">
           <img src="newbie_guide.png" width="1080" height="1680" loading="lazy"
@@ -522,7 +596,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         </figcaption>
       </figure>
 
-      <div class="news-grid">
+      <h3 class="sec-title">📣 모집 포스터</h3>
+      <div class="poster-gallery">
         <article class="news-card">
           <button type="button" class="img-zoom poster-thumb" data-zoom="poster_35.jpg" data-caption="탐습운 35기 · 이끔이 &amp; 코칭 스텝 모집 포스터"
                   data-alt="탐습운 35기 이끔이 & 코칭 스텝 모집 포스터 (QR 포함)">
@@ -535,15 +610,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
             <a class="text-link" href="poster_35.jpg" target="_blank" rel="noopener">포스터 원본 새 창에서 보기 ↗</a>
           </div>
         </article>
-        <article class="news-card check-card">
-          <h3>🔒 개인정보 · 권한 체크리스트</h3>
-          <ul>
-            <li>다 같이 여는 출석부·워크샵 자료는 <b>연락처·주소·개인 기록 노출 여부</b> 사전 확인</li>
-            <li>구글 시트 공유 시 <b>일반 참여자는 뷰어(열람 전용)</b>, 운영진만 편집자로 권한 분리</li>
-            <li>패들렛 보드도 <b>‘링크 있는 사람 읽기 전용’</b>으로 유지</li>
-          </ul>
-        </article>
       </div>
+      <p class="note">새 기수 모집 포스터가 나오면 여기에 계속 추가됩니다.</p>
 
       <a class="cta cta-sage" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">📚</span>
@@ -602,14 +670,13 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </header>
       <p class="p-desc">각 기수 출석부 36개 시트와 오리엔테이션·특강·워크샵 기본자료 5개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
 
-      <details class="rule-card">
-        <summary>
+      <section class="rule-card" aria-labelledby="ruleTitle">
+        <div class="rc-head">
           <span class="rc-main">
-            <span class="rc-title">📢 탐습운 출석체크 및 인증 기준 안내</span>
+            <span class="rc-title" id="ruleTitle">📢 탐습운 출석체크 및 인증 기준 안내</span>
             <span class="rc-sub">당일 출석 · 미리 운동 · 누락 출석 · 별 획득 기준</span>
           </span>
-          <span class="rc-toggle" aria-hidden="true"><span class="lc-close">기준 보기 ▾</span><span class="lc-open">접기 ▴</span></span>
-        </summary>
+        </div>
         <div class="rc-body">
           <p>탐습운 출석체크와 운동 인증, 별 획득 기준을 안내해 드립니다.<br> 원활하고 정확한 출석 관리를 위해 아래 기준을 꼭 확인해 주세요.</p>
           <h4>1. 당일 출석체크 기준</h4>
@@ -630,8 +697,16 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
           </ul>
           <p class="rc-close">모두가 동일한 기준으로 출석을 관리할 수 있도록 협조 부탁드립니다.</p>
         </div>
-      </details>
+      </section>
 
+      <h3 class="sec-title">빠른 링크</h3>
+      <div class="link-grid link-grid--3">
+      <a class="link-card" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">🎮</span><span class="lc-main"><span class="nm">근육퀘스트 출석부</span><span class="ds">탐습운 근육퀘스트 출석부 바로가기</span></span><span class="go" aria-hidden="true">↗</span></a>
+      <a class="link-card" href="https://www.instagram.com/tom_schools" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📸</span><span class="lc-main"><span class="nm">탐스쿨 공식 인스타그램</span><span class="ds">@tom_schools · 탐스쿨 공식 인스타그램</span></span><span class="go" aria-hidden="true">↗</span></a>
+      <a class="link-card" href="https://www.instagram.com/positivetommy/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">📸</span><span class="lc-main"><span class="nm">탐아저씨 개인 인스타그램 · 릴스</span><span class="ds">@positivetommy · 탐아저씨 개인 인스타그램</span></span><span class="go" aria-hidden="true">↗</span></a>
+      </div>
+
+      <h3 class="sec-title">전체 출석부 · 기본자료</h3>
       <div class="search">
         <span class="s-ico" aria-hidden="true">🔍</span>
         <input id="shelfSearch" type="search" placeholder="기수·이름 검색 (예: 23기, 프라임, 유럽)" aria-label="출석부·자료 검색" autocomplete="off" enterkeyhint="search">
@@ -695,16 +770,24 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       <p class="empty" id="shelfEmpty" hidden>검색 결과가 없어요. 다른 기수나 이름으로 검색해 보세요.</p>
     </div>
 
-    <!-- ============ 5. 🧘 요가매트 · 덤벨 · 밴드 → 자세별 코칭 노트 ============ -->
+    <!-- ============ 5. 💪 요가매트 · 덤벨 · 밴드 → 자세별 코칭 노트 ============ -->
     <div class="panel tone-blue" data-panel="mat" hidden>
       <header class="p-head">
-        <span class="p-emoji" aria-hidden="true">🧘</span>
+        <span class="p-emoji" aria-hidden="true">💪</span>
         <div>
           <p class="p-kicker">요가매트 · 덤벨 · 밴드</p>
           <h2 class="p-title" id="pt-mat">자세별 코칭 노트</h2>
         </div>
       </header>
       <p class="p-desc">탐아저씨의 자세별 핵심 코칭을 BBC · CST · Legs 순서로 정리했어요.</p>
+
+      <h3 class="sec-title">🎬 탐아저씨 유튜브</h3><div class="video-grid"><a class="video-card v-bbc" href="https://youtu.be/e-eN7F8ZeVo" target="_blank" rel="noopener noreferrer"><span class="v-badge">BBC</span><span class="v-main"><span class="v-name">등 · 이두</span><span class="v-sub">탐아저씨 유튜브 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-cst" href="https://youtu.be/gRTw1ijZ1_g" target="_blank" rel="noopener noreferrer"><span class="v-badge">CST</span><span class="v-main"><span class="v-name">가슴·어깨·삼두</span><span class="v-sub">탐아저씨 유튜브 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-legs" href="https://youtu.be/spMjgShv0U4" target="_blank" rel="noopener noreferrer"><span class="v-badge">Legs</span><span class="v-main"><span class="v-name">하체</span><span class="v-sub">탐아저씨 유튜브 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a></div><h3 class="sec-title">💪 자세 교정 참고 영상</h3><div class="video-grid"><a class="video-card v-bbc" href="https://m.site.naver.com/1J0EO" target="_blank" rel="noopener noreferrer"><span class="v-badge">BBC</span><span class="v-main"><span class="v-name">등 · 이두</span><span class="v-sub">자세 교정 참고 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-cst" href="https://m.site.naver.com/1J0Fk" target="_blank" rel="noopener noreferrer"><span class="v-badge">CST</span><span class="v-main"><span class="v-name">가슴·어깨·삼두</span><span class="v-sub">자세 교정 참고 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a><a class="video-card v-legs" href="https://m.site.naver.com/1J0FE" target="_blank" rel="noopener noreferrer"><span class="v-badge">Legs</span><span class="v-main"><span class="v-name">하체</span><span class="v-sub">자세 교정 참고 영상</span></span><span class="v-go" aria-hidden="true">↗</span></a></div>
+
+      <a class="link-card yt-channel-card" href="https://www.youtube.com/@positivetom" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">▶️</span><span class="lc-main"><span class="nm">탐아저씨 공식 유튜브</span><span class="ds">탐아저씨 Positive Tom · 탐습운 공식 영상 채널 — 눌러서 열기</span></span><span class="go" aria-hidden="true">↗</span></a>
+
+      <h3 class="sec-title">⏱ 인터벌 타이머</h3>
+      <div class="interval-grid"><section class="interval-card is-full"><h4 class="int-head"><span aria-hidden="true">🟢</span> 풀 타임 버전</h4><div class="int-links"><a class="int-link int-legs" href="https://go.beasting.app/N8ye" target="_blank" rel="noopener noreferrer"><span class="il-tag">Legs</span><span class="il-sub">하체</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-bbc" href="https://go.beasting.app/tncW" target="_blank" rel="noopener noreferrer"><span class="il-tag">BBC</span><span class="il-sub">등·이두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-cst" href="https://go.beasting.app/QoL5" target="_blank" rel="noopener noreferrer"><span class="il-tag">CST</span><span class="il-sub">가슴·어깨·삼두</span><span class="il-go" aria-hidden="true">↗</span></a></div></section><section class="interval-card is-short"><h4 class="int-head"><span aria-hidden="true">🔵</span> 30초 버전</h4><div class="int-links"><a class="int-link int-legs" href="https://go.beasting.app/yZDp" target="_blank" rel="noopener noreferrer"><span class="il-tag">Legs</span><span class="il-sub">하체</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-bbc" href="https://go.beasting.app/hdRr" target="_blank" rel="noopener noreferrer"><span class="il-tag">BBC</span><span class="il-sub">등·이두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-cst" href="https://go.beasting.app/CAMB" target="_blank" rel="noopener noreferrer"><span class="il-tag">CST</span><span class="il-sub">가슴·어깨·삼두</span><span class="il-go" aria-hidden="true">↗</span></a></div></section></div>
+      <p class="note">운동할 때 종목(Legs · BBC · CST)에 맞는 인터벌 타이머를 골라 눌러 주세요. 풀 타임 버전과 30초 버전이 있어요.</p>
 
       <a class="cta" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">📄</span>
@@ -795,21 +878,20 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
           <h2 class="p-title" id="pt-radio">녹음 / 라디오</h2>
         </div>
       </header>
-      <p class="p-desc">책상 위 미니 라디오를 누르면 열리는 녹음 서랍이에요. 녹음 링크가 확인되는 대로 이 라디오에 연결됩니다.</p>
+      <p class="p-desc">책상 위 미니 라디오를 누르면 열리는 녹음 서랍이에요. 탐습운 타이머 녹음을 바로 열 수 있어요.</p>
 
       <div class="radio-stage">
         <div class="radio-art" aria-hidden="true">📻</div>
-        <h3>녹음 링크 연결 자리</h3>
-        <span class="badge-soon">[녹음 링크 연결 예정]</span>
-        <p class="rn">녹음 페이지 주소를 받으면 이 라디오 버튼이 바로 그 링크로 열리도록 연결돼요.</p>
-        <button type="button" class="btn-disabled" disabled>🎙️ 녹음 시작 <span>[연결 예정]</span></button>
+        <h3>탐습운 타이머 녹음</h3>
+        <p class="rn">책상 위 레트로 라디오에 연결된 녹음 페이지예요. 아래 버튼을 누르면 탐습운 타이머 녹음이 새 창으로 열려요.</p>
+        <a class="btn-record" href="https://tomsworkout.mistaeri550748.chatgpt.site/voice" target="_blank" rel="noopener noreferrer">🎙️ 탐습운 타이머 녹음 시작 <span aria-hidden="true">↗</span></a>
       </div>
 
       <h3 class="sec-title">안내</h3>
       <ul class="info-list">
         <li><b>이 라디오는?</b> 책상 앞쪽에 놓인 작은 미니 라디오예요. 누르면 이 녹음·라디오 서랍이 열려요.</li>
-        <li><b>녹음 링크가 연결되면</b> 위의 ‘녹음 시작’ 버튼 한 번으로 녹음 페이지가 열려요.</li>
-        <li><b>그 전까지는</b> 패들렛 공유 자료실에서 다른 자료를 볼 수 있어요.</li>
+        <li><b>탐습운 타이머 녹음</b> 위의 ‘탐습운 타이머 녹음 시작’ 버튼 한 번으로 녹음 페이지가 새 창에서 열려요.</li>
+        <li><b>자동 타임키퍼</b> 탐습운 자동 타임키퍼는 <button type="button" class="inline-link" data-drawer="zoom">줌 &amp; 라이브 운동방 서랍 →</button>에서도 열 수 있어요.</li>
       </ul>
 
       <a class="cta cta-navy" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
@@ -1002,6 +1084,31 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   });
   lbClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+
+  /* ---------- copy buttons (zoom ID / passcode) ---------- */
+  function fallbackCopy(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { if (document.execCommand('copy')) done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  $$('.copy-btn').forEach(function(btn){
+    var orig = btn.textContent;
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy') || '';
+      var done = function(){
+        btn.classList.add('is-copied');
+        btn.textContent = '복사됨 ✓';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function(){ btn.classList.remove('is-copied'); btn.textContent = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+      } else { fallbackCopy(text, done); }
+    });
+  });
 
   openFromHash();
 })();
