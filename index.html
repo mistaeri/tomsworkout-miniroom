@@ -359,6 +359,27 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .row.is-pending{border-style:dashed;background:#FBF8F0}
 .empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:14px;border:1px dashed var(--line-2);border-radius:14px}
 
+/* ---------- day count card (#shelf top) ---------- */
+.daycount-card{margin:0 0 12px;border:1px solid rgba(45,117,176,.28);border-radius:16px;background:linear-gradient(180deg,#F1F8FE,var(--card));padding:13px 14px 12px}
+.dc-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px}
+.dc-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.35}
+.dc-title small{display:inline-block;font-weight:700;font-size:11.5px;color:var(--blue-d);background:var(--blue-soft);border-radius:999px;padding:2px 7px;margin-left:3px;vertical-align:1px}
+.dc-today{margin:0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.45}
+.dc-today b{color:var(--blue-d);font-weight:800}
+.dc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.dc-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 4px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:center;min-width:0}
+.dc-co{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap;line-height:1.3}
+.dc-num{font-size:14px;font-weight:800;color:var(--blue-d);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.dc-num small{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:1px}
+.dc-chip.is-soon{border-color:rgba(156,100,24,.4);background:var(--amber-soft)}
+.dc-chip.is-soon .dc-num{color:var(--amber)}
+.dc-note{margin:9px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.dc-note b{color:var(--ink-2)}
+@media (max-width:640px){
+  .dc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dc-chip{padding:8px 4px 7px}
+}
+
 /* ---------- attendance rule notice (shelf top) ---------- */
 .rule-card{margin:0 0 12px;border:1px solid rgba(156,100,24,.3);border-radius:16px;background:var(--amber-soft);overflow:hidden}
 .rule-card .rc-head{display:flex;align-items:center;gap:10px;padding:12px 14px 11px}
@@ -669,6 +690,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         </div>
       </header>
       <p class="p-desc">각 기수 출석부 36개 시트와 오리엔테이션·특강·워크샵 기본자료 5개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
+
+      <section class="daycount-card" aria-labelledby="dcTitle"><div class="dc-head"><h3 class="dc-title" id="dcTitle">📅 기수별 운동 며칠째 <small>오늘 기준 자동 계산</small></h3><p class="dc-today" id="dcToday">오늘 날짜 계산 중…</p></div><ul class="dc-grid" id="dcGrid" aria-live="polite"></ul><p class="dc-note">시트 검증일(각 기수 출석체크 시트 첫 운동일 D1) 기준 · <b>*5기</b>는 2주년 행사일 기준(출석시트 404) · 1~4기·6기·유럽·미국방은 제외</p></section>
 
       <section class="rule-card" aria-labelledby="ruleTitle">
         <div class="rc-head">
@@ -1109,6 +1132,38 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       } else { fallbackCopy(text, done); }
     });
   });
+
+  /* ---------- cohort day count (KST today, automatic every visit) ---------- */
+  var COHORTS = [["35기", "2027-01-01"], ["34기", "2026-11-01"], ["33기", "2026-09-01"], ["32기", "2026-08-01"], ["31기", "2026-07-01"], ["30기", "2026-06-01"], ["29기", "2026-05-01"], ["28기", "2026-04-01"], ["27기", "2026-03-01"], ["26기", "2026-02-01"], ["25기", "2026-01-01"], ["24기", "2025-12-01"], ["23기", "2025-11-01"], ["22기", "2025-10-01"], ["21기", "2025-09-01"], ["20기", "2025-08-01"], ["19기", "2025-07-01"], ["18기", "2025-06-01"], ["17기", "2025-05-01"], ["16기", "2025-04-01"], ["15기", "2025-03-01"], ["14기", "2025-02-01"], ["13기", "2025-01-01"], ["12기", "2024-11-18"], ["11기", "2024-10-19"], ["10기", "2024-09-19"], ["9기", "2024-08-11"], ["7기", "2024-07-25"], ["산소방", "2024-07-18"], ["8기", "2024-07-09"], ["5기*", "2024-04-25"]];
+  function ymdToDay(ymd){ var p = ymd.split('-').map(Number); return Math.floor(Date.UTC(p[0], p[1]-1, p[2]) / 86400000); }
+  function kstTodayStr(){
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function kstWeekday(ymd){
+    try {
+      var p = ymd.split('-').map(Number);
+      return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date(Date.UTC(p[0], p[1]-1, p[2], 3)));
+    } catch (e) { return ''; }
+  }
+  function renderDayCount(){
+    var grid = $('#dcGrid'), todayEl = $('#dcToday');
+    if (!grid) return;
+    var todayStr = kstTodayStr();
+    var t = ymdToDay(todayStr);
+    var p = todayStr.split('-');
+    if (todayEl) todayEl.innerHTML = '오늘 <b>' + p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + kstWeekday(todayStr) + ')</b> · KST · 시트 검증일 기준';
+    var html = '';
+    COHORTS.forEach(function(c){
+      var name = c[0], start = c[1];
+      var diff = t - ymdToDay(start);
+      var num = diff >= 0 ? ((diff + 1) + '<small>일째</small>') : ('D' + diff);
+      html += '<li class="dc-chip' + (diff < 0 ? ' is-soon' : '') + '" title="D1 ' + start + '">' +
+              '<span class="dc-co">' + name + '</span><span class="dc-num">' + num + '</span></li>';
+    });
+    grid.innerHTML = html;
+  }
+  renderDayCount();
 
   openFromHash();
 })();
