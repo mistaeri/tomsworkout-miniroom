@@ -559,9 +559,9 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;line-height:1.3;white-space:nowrap;
   box-shadow:0 5px 12px rgba(45,117,176,.24);transition:background .15s,transform .15s}
 .lb-people-btn:hover{background:var(--blue-d);transform:translateY(-1px)}
-.lbp-main{display:inline-block;white-space:nowrap}
-.lbp-num{display:inline-block;min-width:2.35em;margin:0 1px;padding:0 5px;border-radius:7px;background:#FFF4EA;color:#C24E26;
-  font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.42}
+.lbp-main{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:1.25}
+.lbp-num{display:inline-flex;align-items:center;justify-content:center;min-width:2.35em;height:19px;padding:1px 6px;border-radius:7px;background:#FFF4EA;color:#C24E26;
+  font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1}
 .lbp-unit{font-weight:800}
 .lb-people-btn.has-count .lbp-num{box-shadow:0 0 0 2px rgba(255,244,234,.55)}
 @media (max-width:719px){
@@ -576,8 +576,12 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   .lb-room{font-size:12px}
   .lb-count{font-size:12.5px;line-height:1.4}
   .lb-sub{font-size:11px}
-  .lb-people-btn{padding:5px 8px;font-size:11.5px;gap:2px}
-  .lbp-num{padding:0 4px;min-width:2.2em}
+  .lb-people-btn{padding:5px 9px;font-size:11.5px}
+  .lbp-num{height:17px;padding:1px 4px;min-width:2.2em}
+}
+@media (max-width:480px){
+  .lb-people-btn{padding:5px 9px;font-size:11px}
+  .lbp-num{height:17px;min-width:2.1em;padding:1px 5px}
 }
 
 /* ---------- anniversary banner (기수 기념일 세로 현수막) ---------- */
@@ -748,8 +752,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         <div class="lb-cell lb-people">
           <span class="lb-k">오늘 운동 인원</span>
           <a class="lb-people-btn" id="lbPeopleBtn" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer"
-             data-people-state="loading" aria-label="실시간 오운완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)"><span class="lbp-main" id="lbPeopleMain">🔥 실시간 오운완 <b class="lbp-num" id="lbPeopleNum">···</b><span class="lbp-unit" id="lbPeopleUnit">명</span></span> <span aria-hidden="true">↗</span></a>
-          <span class="lb-sub">근육퀘스트에서 실시간 확인</span>
+             data-people-state="loading" aria-label="실시간 오탐완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)"><span class="lbp-main" id="lbPeopleMain">🔥 실시간 오탐완<b class="lbp-num" id="lbPeopleNum">···</b><span class="lbp-unit" id="lbPeopleUnit">명</span></span></a>
         </div>
       </section>
 
@@ -864,7 +867,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         <button type="button" class="img-zoom" data-zoom="newbie_guide.png" data-caption="탐습운 · 신입생 한눈에 가이드"
                 data-alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 B·C·L, 탐습운 프로그램 한눈에, 35기 50일 핵심 규칙, Sugar-Free Home, 필수 준비물 6종">
           <img src="newbie_guide.png" width="1080" height="1920" loading="lazy"
-               alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 B·C·L(2027-01-01 금 C 시작), 탐습운 프로그램 한눈에(탐습운 프라임·산소방·산소관·마라:탐), 35기 50일 핵심 규칙, 첫 필수 과제 Sugar-Free Home, 필수 준비물 6종">
+               alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 B·C·L(2027-01-01 금 C 시작), 탐습운 프로그램 한눈에(산소방·작은산소관·탐습운 프라임·마라:탐), 35기 50일 핵심 규칙, 첫 필수 과제 Sugar-Free Home, 필수 준비물 6종">
         </button>
         <figcaption class="img-cap">
           <span>🔍 이미지를 누르면 크게 볼 수 있어요</span>
@@ -1561,7 +1564,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   liveTick();
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { renderLive(); loadPeople(); } });
 
-  /* ---------- 실시간 오운완 인원 (근육퀘스트 공개 API · 열 때 1회 + 60초마다 자동 갱신) ---------- */
+  /* ---------- 실시간 오탐완 인원 (근육퀘스트 공개 API · 열 때 1회 + 60초마다 자동 갱신) ---------- */
   var PEOPLE_API = 'https://legrujsvdepqinqevbfn.supabase.co/functions/v1/muscle-room';
   var PEOPLE_INTERVAL_MS = 60000;
   var peopleBusy = false;
@@ -1574,13 +1577,13 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       btn.classList.add('has-count');
       btn.setAttribute('data-people', String(n));
       btn.setAttribute('data-people-state', 'ok');
-      btn.setAttribute('aria-label', '실시간 오운완 ' + n + '명 — 누르면 근육퀘스트에서 실시간 확인 (새 창)');
+      btn.setAttribute('aria-label', '실시간 오탐완 ' + n + '명 — 누르면 근육퀘스트에서 실시간 확인 (새 창)');
     } else {
       num.hidden = true; unit.hidden = true;
       btn.classList.remove('has-count');
       btn.removeAttribute('data-people');
       btn.setAttribute('data-people-state', 'offline');
-      btn.setAttribute('aria-label', '실시간 오운완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)');
+      btn.setAttribute('aria-label', '실시간 오탐완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)');
     }
   }
   function loadPeople(){
