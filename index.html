@@ -559,6 +559,11 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;line-height:1.3;white-space:nowrap;
   box-shadow:0 5px 12px rgba(45,117,176,.24);transition:background .15s,transform .15s}
 .lb-people-btn:hover{background:var(--blue-d);transform:translateY(-1px)}
+.lbp-main{display:inline-block;white-space:nowrap}
+.lbp-num{display:inline-block;min-width:2.35em;margin:0 1px;padding:0 5px;border-radius:7px;background:#FFF4EA;color:#C24E26;
+  font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.42}
+.lbp-unit{font-weight:800}
+.lb-people-btn.has-count .lbp-num{box-shadow:0 0 0 2px rgba(255,244,234,.55)}
 @media (max-width:719px){
   .livebar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px}
   .lb-cell{padding:9px 11px 10px;gap:2px}
@@ -571,7 +576,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   .lb-room{font-size:12px}
   .lb-count{font-size:12.5px;line-height:1.4}
   .lb-sub{font-size:11px}
-  .lb-people-btn{padding:5px 10px;font-size:12px}
+  .lb-people-btn{padding:5px 8px;font-size:11.5px;gap:2px}
+  .lbp-num{padding:0 4px;min-width:2.2em}
 }
 
 /* ---------- anniversary banner (기수 기념일 세로 현수막) ---------- */
@@ -741,19 +747,20 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
         </div>
         <div class="lb-cell lb-people">
           <span class="lb-k">오늘 운동 인원</span>
-          <a class="lb-people-btn" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer">실시간 인원 <span aria-hidden="true">↗</span></a>
+          <a class="lb-people-btn" id="lbPeopleBtn" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer"
+             data-people-state="loading" aria-label="실시간 오운완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)"><span class="lbp-main" id="lbPeopleMain">🔥 실시간 오운완 <b class="lbp-num" id="lbPeopleNum">···</b><span class="lbp-unit" id="lbPeopleUnit">명</span></span> <span aria-hidden="true">↗</span></a>
           <span class="lb-sub">근육퀘스트에서 실시간 확인</span>
         </div>
       </section>
 
       <div class="room-stage">
       <aside class="congrats" id="congrats" aria-label="기수 기념일 축하 현수막" hidden>
-        <button type="button" class="congrats-btn" data-drawer="shelf" aria-label="기념일 축하 — 기수별 운동 며칠째 서랍 열기">
+        <button type="button" class="congrats-btn" data-drawer="shelf" aria-label="기념일 축하 — 기수별 운동 일수 서랍 열기">
           <span class="cg-rod" aria-hidden="true"></span>
           <span class="cg-ribbon">
             <span class="cg-kicker"><span aria-hidden="true">🎉</span> 축하합니다</span>
             <span class="cg-list" id="cgList"></span>
-            <span class="cg-foot">눌러서 기수별 며칠째 보기 <span aria-hidden="true">→</span></span>
+            <span class="cg-foot">기수별 운동 일수 보기 <span aria-hidden="true">→</span></span>
           </span>
         </button>
       </aside>
@@ -825,15 +832,15 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </div>
       <p class="note">운영 시간은 한국 시간(KST) 기준이에요. 15:00은 유럽방, 20:00은 산소방이에요.</p>
 
-      <h3 class="sec-title">3일 시퀀스 L → B → C</h3>
+      <h3 class="sec-title">3일 시퀀스 B → C → L</h3>
       <div class="seq">
-        <div class="seq-card seq-l"><div class="l">L</div><div class="t">Legs · <span class="nw">하체</span></div><div class="e">스쿼트 · 런지</div></div>
-        <div class="seq-arrow" aria-hidden="true">→</div>
         <div class="seq-card seq-b"><div class="l">B</div><div class="t">BBC · <span class="nw">등·이두</span></div><div class="e">밴드/덤벨로우 · 컬</div></div>
         <div class="seq-arrow" aria-hidden="true">→</div>
         <div class="seq-card seq-c"><div class="l">C</div><div class="t">CST · <span class="nw">가슴·어깨·삼두</span></div><div class="e">푸시업 · 프레스 · 킥백</div></div>
+        <div class="seq-arrow" aria-hidden="true">→</div>
+        <div class="seq-card seq-l"><div class="l">L</div><div class="t">Legs · <span class="nw">하체</span></div><div class="e">스쿼트 · 런지</div></div>
       </div>
-      <p class="note">2027-01-01(금)은 C(CST) 기준 · 3일 주기로 반복됩니다.</p>
+      <p class="note">2027-01-01(금) = C(CST) 시작 · 3일 주기 B → C → L로 반복됩니다.</p>
     </div>
 
     <!-- ============ 2. 📌 벽 공지 보드 → 신입 한 장 가이드 & 모집 포스터 ============ -->
@@ -855,9 +862,9 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 
       <figure class="guide-frame" style="margin-top:14px">
         <button type="button" class="img-zoom" data-zoom="newbie_guide.png" data-caption="탐습운 · 신입생 한눈에 가이드"
-                data-alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 L·B·C, 탐습운 프로그램 한눈에, 하루 11타임 운동시간, 35기 50일 핵심 규칙, Sugar-Free Home, 필수 준비물 6종">
+                data-alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 B·C·L, 탐습운 프로그램 한눈에, 35기 50일 핵심 규칙, Sugar-Free Home, 필수 준비물 6종">
           <img src="newbie_guide.png" width="1080" height="1920" loading="lazy"
-               alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 L·B·C(2027-01-01 금 C 시작), 탐습운 프로그램 한눈에(탐투클·탐습운 프라임·산소방·산소관), 하루 11타임 운동시간, 35기 50일 핵심 규칙, 첫 필수 과제 Sugar-Free Home, 필수 준비물 6종">
+               alt="탐습운 신입생 한눈에 가이드 — 3일 운동 시퀀스 B·C·L(2027-01-01 금 C 시작), 탐습운 프로그램 한눈에(탐습운 프라임·산소방·산소관·마라:탐), 35기 50일 핵심 규칙, 첫 필수 과제 Sugar-Free Home, 필수 준비물 6종">
         </button>
         <figcaption class="img-cap">
           <span>🔍 이미지를 누르면 크게 볼 수 있어요</span>
@@ -966,7 +973,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       </header>
       <p class="p-desc">각 기수 출석부 36개 시트와 오리엔테이션·특강·워크샵 기본자료 5개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
 
-      <section class="daycount-card" aria-labelledby="dcTitle"><div class="dc-head"><h3 class="dc-title" id="dcTitle">📅 기수별 운동 며칠째 <small>오늘 기준 자동 계산</small></h3><p class="dc-today" id="dcToday">오늘 날짜 계산 중…</p></div><ul class="dc-grid" id="dcGrid" aria-live="polite"></ul><p class="dc-note">시트 검증일(각 기수 출석체크 시트 첫 운동일 D1) 기준 · <b>*5기</b>는 2주년 행사일 기준(출석시트 404) · 1~4기·6기·유럽·미국방은 제외</p></section>
+      <section class="daycount-card" aria-labelledby="dcTitle"><div class="dc-head"><h3 class="dc-title" id="dcTitle">📅 기수별 운동 일수 <small>오늘 기준 자동 계산</small></h3><p class="dc-today" id="dcToday">오늘 날짜 계산 중…</p></div><ul class="dc-grid" id="dcGrid" aria-live="polite"></ul><p class="dc-note">시트 검증일(각 기수 출석체크 시트 첫 운동일 D1) 기준 · 5기·산소방은 확정 기념일 기준 · 1~4기·6기·유럽·미국방은 제외</p></section>
 
       <section class="rule-card" aria-labelledby="ruleTitle">
         <div class="rc-head">
@@ -1103,8 +1110,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
       <a class="link-card yt-channel-card" href="https://www.youtube.com/@positivetom" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">▶️</span><span class="lc-main"><span class="nm">탐아저씨 공식 유튜브</span><span class="ds">탐아저씨 Positive Tom · 탐습운 공식 영상 채널 — 눌러서 열기</span></span><span class="go" aria-hidden="true">↗</span></a>
 
       <h3 class="sec-title">⏱ 인터벌 타이머</h3>
-      <div class="interval-grid"><section class="interval-card is-full"><h4 class="int-head"><span aria-hidden="true">🟢</span> 풀 타임 버전</h4><div class="int-links"><a class="int-link int-legs" href="https://go.beasting.app/N8ye" target="_blank" rel="noopener noreferrer"><span class="il-tag">Legs</span><span class="il-sub">하체</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-bbc" href="https://go.beasting.app/tncW" target="_blank" rel="noopener noreferrer"><span class="il-tag">BBC</span><span class="il-sub">등·이두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-cst" href="https://go.beasting.app/QoL5" target="_blank" rel="noopener noreferrer"><span class="il-tag">CST</span><span class="il-sub">가슴·어깨·삼두</span><span class="il-go" aria-hidden="true">↗</span></a></div></section><section class="interval-card is-short"><h4 class="int-head"><span aria-hidden="true">🔵</span> 30초 버전</h4><div class="int-links"><a class="int-link int-legs" href="https://go.beasting.app/yZDp" target="_blank" rel="noopener noreferrer"><span class="il-tag">Legs</span><span class="il-sub">하체</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-bbc" href="https://go.beasting.app/hdRr" target="_blank" rel="noopener noreferrer"><span class="il-tag">BBC</span><span class="il-sub">등·이두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-cst" href="https://go.beasting.app/CAMB" target="_blank" rel="noopener noreferrer"><span class="il-tag">CST</span><span class="il-sub">가슴·어깨·삼두</span><span class="il-go" aria-hidden="true">↗</span></a></div></section></div>
-      <p class="note">운동할 때 종목(Legs · BBC · CST)에 맞는 인터벌 타이머를 골라 눌러 주세요. 풀 타임 버전과 30초 버전이 있어요.</p>
+      <div class="interval-grid"><section class="interval-card is-full"><h4 class="int-head"><span aria-hidden="true">🟢</span> 풀 타임 버전</h4><div class="int-links"><a class="int-link int-bbc" href="https://go.beasting.app/tncW" target="_blank" rel="noopener noreferrer"><span class="il-tag">BBC</span><span class="il-sub">등·이두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-cst" href="https://go.beasting.app/QoL5" target="_blank" rel="noopener noreferrer"><span class="il-tag">CST</span><span class="il-sub">가슴·어깨·삼두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-legs" href="https://go.beasting.app/N8ye" target="_blank" rel="noopener noreferrer"><span class="il-tag">Legs</span><span class="il-sub">하체</span><span class="il-go" aria-hidden="true">↗</span></a></div></section><section class="interval-card is-short"><h4 class="int-head"><span aria-hidden="true">🔵</span> 30초 버전</h4><div class="int-links"><a class="int-link int-bbc" href="https://go.beasting.app/hdRr" target="_blank" rel="noopener noreferrer"><span class="il-tag">BBC</span><span class="il-sub">등·이두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-cst" href="https://go.beasting.app/CAMB" target="_blank" rel="noopener noreferrer"><span class="il-tag">CST</span><span class="il-sub">가슴·어깨·삼두</span><span class="il-go" aria-hidden="true">↗</span></a><a class="int-link int-legs" href="https://go.beasting.app/yZDp" target="_blank" rel="noopener noreferrer"><span class="il-tag">Legs</span><span class="il-sub">하체</span><span class="il-go" aria-hidden="true">↗</span></a></div></section></div>
+      <p class="note">운동할 때 종목(BBC · CST · Legs)에 맞는 인터벌 타이머를 골라 눌러 주세요. 풀 타임 버전과 30초 버전이 있어요.</p>
 
       <a class="cta" href="https://padlet.com/mistaeri_v75z/padlet-s026rt4pa7utz45iycnh" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">📄</span>
@@ -1429,7 +1436,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   });
 
   /* ---------- cohort day count (KST today, automatic every visit) ---------- */
-  var COHORTS = [["35기", "2027-01-01"], ["34기", "2026-11-01"], ["33기", "2026-09-01"], ["32기", "2026-08-01"], ["31기", "2026-07-01"], ["30기", "2026-06-01"], ["29기", "2026-05-01"], ["28기", "2026-04-01"], ["27기", "2026-03-01"], ["26기", "2026-02-01"], ["25기", "2026-01-01"], ["24기", "2025-12-01"], ["23기", "2025-11-01"], ["22기", "2025-10-01"], ["21기", "2025-09-01"], ["20기", "2025-08-01"], ["19기", "2025-07-01"], ["18기", "2025-06-01"], ["17기", "2025-05-01"], ["16기", "2025-04-01"], ["15기", "2025-03-01"], ["14기", "2025-02-01"], ["13기", "2025-01-01"], ["12기", "2024-11-18"], ["11기", "2024-10-19"], ["10기", "2024-09-19"], ["9기", "2024-08-11"], ["7기", "2024-07-25"], ["산소방", "2024-07-18"], ["8기", "2024-07-09"], ["5기*", "2024-04-25"]];
+  var COHORTS = [["35기", "2027-01-01"], ["34기", "2026-11-01"], ["33기", "2026-09-01"], ["32기", "2026-08-01"], ["31기", "2026-07-01"], ["30기", "2026-06-01"], ["29기", "2026-05-01"], ["28기", "2026-04-01"], ["27기", "2026-03-01"], ["26기", "2026-02-01"], ["25기", "2026-01-01"], ["24기", "2025-12-01"], ["23기", "2025-11-01"], ["22기", "2025-10-01"], ["21기", "2025-09-01"], ["20기", "2025-08-01"], ["19기", "2025-07-01"], ["18기", "2025-06-01"], ["17기", "2025-05-01"], ["16기", "2025-04-01"], ["15기", "2025-03-01"], ["14기", "2025-02-01"], ["13기", "2025-01-01"], ["12기", "2024-11-18"], ["11기", "2024-10-19"], ["산소방", "2024-10-01"], ["10기", "2024-09-19"], ["9기", "2024-08-11"], ["7기", "2024-07-25"], ["8기", "2024-07-09"], ["5기", "2024-04-22"]];
   function ymdToDay(ymd){ var p = ymd.split('-').map(Number); return Math.floor(Date.UTC(p[0], p[1]-1, p[2]) / 86400000); }
   function kstTodayStr(){
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
@@ -1473,8 +1480,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
     B: { en: 'BBC', ko: 'BBC · 등·이두·코어', color: '#1D6FD6' },
     C: { en: 'CST', ko: 'CST · 가슴·어깨·삼두', color: '#14284B' }
   };
-  var SEQ_ANCHOR_DAY = ymdToDay('2027-01-01');   /* 2027-01-01(금) = C(CST) 기준 · 3일 주기 L → B → C */
-  var ANNIV_D1 = [["35기", "2027-01-01"], ["34기", "2026-11-01"], ["33기", "2026-09-01"], ["32기", "2026-08-01"], ["31기", "2026-07-01"], ["30기", "2026-06-01"], ["29기", "2026-05-01"], ["28기", "2026-04-01"], ["27기", "2026-03-01"], ["26기", "2026-02-01"], ["25기", "2026-01-01"], ["24기", "2025-12-01"], ["23기", "2025-11-01"], ["22기", "2025-10-01"], ["21기", "2025-09-01"], ["20기", "2025-08-01"], ["19기", "2025-07-01"], ["18기", "2025-06-01"], ["17기", "2025-05-01"], ["16기", "2025-04-01"], ["15기", "2025-03-01"], ["14기", "2025-02-01"], ["13기", "2025-01-01"], ["12기", "2024-11-18"], ["11기", "2024-10-19"], ["10기", "2024-09-19"], ["9기", "2024-08-11"], ["7기", "2024-07-25"], ["산소방", "2024-10-01"], ["8기", "2024-07-09"], ["5기", "2024-04-22"]];
+  var SEQ_ANCHOR_DAY = ymdToDay('2027-01-01');   /* 2027-01-01(금) = C(CST) 기준 · 3일 주기 B → C → L 순환 */
+  var ANNIV_D1 = [["35기", "2027-01-01"], ["34기", "2026-11-01"], ["33기", "2026-09-01"], ["32기", "2026-08-01"], ["31기", "2026-07-01"], ["30기", "2026-06-01"], ["29기", "2026-05-01"], ["28기", "2026-04-01"], ["27기", "2026-03-01"], ["26기", "2026-02-01"], ["25기", "2026-01-01"], ["24기", "2025-12-01"], ["23기", "2025-11-01"], ["22기", "2025-10-01"], ["21기", "2025-09-01"], ["20기", "2025-08-01"], ["19기", "2025-07-01"], ["18기", "2025-06-01"], ["17기", "2025-05-01"], ["16기", "2025-04-01"], ["15기", "2025-03-01"], ["14기", "2025-02-01"], ["13기", "2025-01-01"], ["12기", "2024-11-18"], ["11기", "2024-10-19"], ["산소방", "2024-10-01"], ["10기", "2024-09-19"], ["9기", "2024-08-11"], ["7기", "2024-07-25"], ["8기", "2024-07-09"], ["5기", "2024-04-22"]];
   var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
   function escHtml(s){ return String(s).replace(/[&<>"']/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]; }); }
   function kstNow(){
@@ -1485,7 +1492,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   }
   function dateLabel(t){ return t.y + '-' + pad2(t.m) + '-' + pad2(t.d) + '(' + WEEK_KO[t.wd] + ')'; }
   function seqLetter(dayIdx){
-    var r = ((dayIdx - SEQ_ANCHOR_DAY) % 3 + 3) % 3;   /* 0 = C, 1 = L, 2 = B (C 다음 날이 L) */
+    var r = ((dayIdx - SEQ_ANCHOR_DAY) % 3 + 3) % 3;   /* 0 = C, 1 = L, 2 = B (B → C → L 순환, C 다음 날이 L) */
     return r === 0 ? 'C' : (r === 1 ? 'L' : 'B');
   }
   function nextWorkout(t){
@@ -1521,7 +1528,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
              '<em class="cg-val">' + escHtml(it.val) + '</em></span>';
     }).join('');
     var btn = box.querySelector('.congrats-btn');
-    if (btn) btn.setAttribute('aria-label', '기념일 축하 — ' + items.map(function(it){ return it.name + ' ' + it.val; }).join(', ') + ' · 눌러서 기수별 운동 며칠째 서랍 열기');
+    if (btn) btn.setAttribute('aria-label', '기념일 축하 — ' + items.map(function(it){ return it.name + ' ' + it.val; }).join(', ') + ' · 기수별 운동 일수 보기');
     box.hidden = false;
   }
   var lastKstDate = '';
@@ -1537,7 +1544,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
     var badge = $('#lbBadge'), name = $('#lbName'), td = $('#lbTodayDate');
     if (badge) { badge.textContent = letter; badge.style.background = cy.color; }
     if (name) name.textContent = cy.ko;
-    if (td) td.textContent = dl + ' = ' + letter + '(' + cy.en + ') · 3일 주기 L→B→C';
+    if (td) td.textContent = dl + ' = ' + letter + '(' + cy.en + ') · 3일 주기 B→C→L';
     var nw = nextWorkout(t);
     var nd = $('#lbNextDay'), nn = $('#lbNextName'), nr = $('#lbNextRoom'), nc = $('#lbCount');
     if (nd) nd.textContent = nw.tomorrow ? '내일' : '오늘';
@@ -1552,7 +1559,52 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
     setTimeout(liveTick, 1000 - (Date.now() % 1000) + 8);   /* 다음 초 경계에 맞춰 갱신 */
   }
   liveTick();
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderLive(); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { renderLive(); loadPeople(); } });
+
+  /* ---------- 실시간 오운완 인원 (근육퀘스트 공개 API · 열 때 1회 + 60초마다 자동 갱신) ---------- */
+  var PEOPLE_API = 'https://legrujsvdepqinqevbfn.supabase.co/functions/v1/muscle-room';
+  var PEOPLE_INTERVAL_MS = 60000;
+  var peopleBusy = false;
+  function setPeopleNum(n){
+    var btn = $('#lbPeopleBtn'), num = $('#lbPeopleNum'), unit = $('#lbPeopleUnit');
+    if (!btn || !num || !unit) return;
+    if (typeof n === 'number' && isFinite(n) && n >= 0) {
+      num.textContent = String(n);
+      num.hidden = false; unit.hidden = false;
+      btn.classList.add('has-count');
+      btn.setAttribute('data-people', String(n));
+      btn.setAttribute('data-people-state', 'ok');
+      btn.setAttribute('aria-label', '실시간 오운완 ' + n + '명 — 누르면 근육퀘스트에서 실시간 확인 (새 창)');
+    } else {
+      num.hidden = true; unit.hidden = true;
+      btn.classList.remove('has-count');
+      btn.removeAttribute('data-people');
+      btn.setAttribute('data-people-state', 'offline');
+      btn.setAttribute('aria-label', '실시간 오운완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)');
+    }
+  }
+  function loadPeople(){
+    var btn = $('#lbPeopleBtn');
+    if (!btn || peopleBusy || typeof fetch !== 'function') return;
+    peopleBusy = true;
+    fetch(PEOPLE_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'overview', cohort: '5기', nickname: '' }),
+      cache: 'no-store'
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(d){
+      var n = d && typeof d.total === 'number' ? d.total : null;
+      if (n === null || !isFinite(n)) throw new Error('no total');
+      setPeopleNum(n);
+    }).catch(function(){
+      setPeopleNum(null);
+    }).then(function(){ peopleBusy = false; });
+  }
+  loadPeople();
+  setInterval(loadPeople, PEOPLE_INTERVAL_MS);
 
   openFromHash();
 })();
