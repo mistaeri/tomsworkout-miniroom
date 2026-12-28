@@ -1091,6 +1091,22 @@ body{line-height:1.62}
 .amb[data-mood="night"] ~ .wallclock .wc-time{color:#33261A;text-shadow:0 0 .32em rgba(255,196,110,.85)}
 .amb[data-mood="night"] ~ .wallclock .wc-date{color:#6A4E2E}
 
+/* === MOTTO-OVERLAY (실제 텍스트 가훈 액자) === */
+/* ---------- 벽 가훈 액자 — 실제 HTML/CSS 텍스트 (이미지 글씨 제거 · 액자 각도 skewY 26.5° · cqw 비례 · pointer-events:none) ---------- */
+.motto{position:absolute;left:56.845%;top:19.163%;z-index:2;pointer-events:none;-webkit-user-select:none;user-select:none;
+  width:9.003cqw;height:3.148cqw;padding:.14em .54em .06em;
+  font-size:.98cqw;line-height:1;color:#3B3228;text-align:center;
+  transform:skewY(26.5deg);transform-origin:0 0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1em}
+.motto-k{display:flex;align-items:center;justify-content:center;gap:.44em;font-size:.52em;font-weight:800;line-height:1;
+  letter-spacing:.34em;text-indent:.34em;color:#7C6650}
+.motto-k::before,.motto-k::after{content:"";display:block;flex:none;width:.72em;height:.1em;border-radius:1px;background:currentColor;opacity:.62;text-indent:0}
+.motto-line{display:block;font-size:1em;font-weight:900;line-height:1.02;letter-spacing:-.02em;white-space:nowrap;color:#3B3228;
+  text-shadow:0 .035em .05em rgba(72,52,32,.16)}
+.amb[data-mood="night"] ~ .motto{color:#33291E}
+.amb[data-mood="night"] ~ .motto .motto-line{color:#33291E}
+.amb[data-mood="night"] ~ .motto .motto-k{color:#6A5440}
+/* === /MOTTO-OVERLAY === */
 /* ---------- 스페셜 데이 자동 꾸미기 (전구 가랜드·별·리스·플래그·풍선 · pointer-events:none) ---------- */
 .deco{position:absolute;inset:0;z-index:1;pointer-events:none}
 .deco-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
@@ -1403,6 +1419,12 @@ body{line-height:1.62}
               <div class="wc-time" id="wcTime">--:--:--</div>
             </div>
           </div>
+          <!-- MOTTO-OVERLAY: 벽 가훈 액자 실제 텍스트 -->
+          <div class="motto" id="roomMotto" aria-label="가훈 — 쉽다 쉽다 이지이지">
+            <span class="motto-k">가훈</span>
+            <span class="motto-line">쉽다 쉽다 이지이지</span>
+          </div>
+          <!-- /MOTTO-OVERLAY -->
           <div class="deco" id="roomDeco" data-event="none" aria-hidden="true">
             <svg class="deco-svg" viewBox="0 0 1344 756" preserveAspectRatio="none" focusable="false">
               <defs>
