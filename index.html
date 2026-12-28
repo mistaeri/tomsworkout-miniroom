@@ -63,8 +63,8 @@ a{color:var(--blue-d)}
 .room-wrap{margin-top:14px}
 .room{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#F4F0E5;
   box-shadow:0 18px 46px rgba(74,58,34,.14), inset 0 0 0 1px rgba(255,255,255,.45);
-  aspect-ratio:1344/756; container-type:inline-size; --zoom:1.25; isolation:isolate}
-.room-inner{position:absolute;left:50%;top:50%;width:100%;transform:translate(-50%,-50%) scale(var(--zoom));transform-origin:center center}
+  aspect-ratio:1344/756; container-type:inline-size; --zoom:1; --room-cy:50%; isolation:isolate}
+.room-inner{position:absolute;left:50%;top:var(--room-cy,50%);width:100%;transform:translate(-50%,-50%) scale(var(--zoom));transform-origin:center center}
 .room-inner>img.bg{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
 
 .hotspot{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
@@ -90,13 +90,13 @@ a{color:var(--blue-d)}
   box-shadow:0 5px 14px rgba(70,52,28,.16);pointer-events:none;letter-spacing:-.01em;
   transition:background .2s,box-shadow .2s,border-color .2s}
 .bubble::after{content:"";position:absolute;width:0;height:0;border:6px solid transparent}
-.bubble--up{left:50%;bottom:calc(100% + 8px);transform:translateX(-50%)}
+.bubble--up{left:50%;bottom:calc(100% + 8px);transform:translateX(calc(-50% + var(--bn,0px)))}
 .bubble--up::after{top:100%;left:50%;transform:translateX(-50%);border-top-color:#FFFCF3;border-bottom-width:0}
-.bubble--down{left:50%;top:calc(100% + 8px);transform:translateX(-50%)}
+.bubble--down{left:50%;top:calc(100% + 8px);transform:translateX(calc(-50% + var(--bn,0px)))}
 .bubble--down::after{bottom:100%;left:50%;transform:translateX(-50%);border-bottom-color:#FFFCF3;border-top-width:0}
-.bubble--left{right:calc(100% + 9px);top:50%;transform:translateY(-50%)}
+.bubble--left{right:calc(100% + 9px);top:50%;transform:translateY(calc(-50% + var(--bv,0px)))}
 .bubble--left::after{left:100%;top:50%;transform:translateY(-50%);border-left-color:#FFFCF3;border-right-width:0}
-.bubble--right{left:calc(100% + 9px);top:50%;transform:translateY(-50%)}
+.bubble--right{left:calc(100% + 9px);top:50%;transform:translateY(calc(-50% + var(--bv,0px)))}
 .bubble--right::after{right:100%;top:50%;transform:translateY(-50%);border-right-color:#FFFCF3;border-left-width:0}
 
 .pin{display:none;position:absolute;left:var(--pinl,50%);top:var(--pint,50%);transform:translate(-50%,-50%);
@@ -543,8 +543,8 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .lightbox-bar a{color:#fff;font-weight:700}
 .lightbox-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:center}
 
-/* ---------- livebar (실시간 현황 · 왼쪽 실시간 시계 + 3칸 정렬) ---------- */
-.livebar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.02fr);
+/* ---------- livebar (실시간 현황 · 3칸 정렬) ---------- */
+.livebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   margin:0 0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);
   box-shadow:0 8px 22px rgba(70,56,36,.08);overflow:hidden}
 .lb-cell{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:11px 16px 10px;min-width:0}
@@ -553,11 +553,6 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .lb-main{flex:1 1 auto;display:flex;align-items:center;min-height:34px;min-width:0}
 .lb-subrow{flex:none;display:flex;align-items:center;min-height:20px;margin-top:3px;min-width:0}
 .lb-v{display:block;line-height:1.2;min-width:0}
-/* 왼쪽 실시간 시계 — 다른 3칸과 같은 「라벨 줄(날짜) + 메인 줄(시각)」 구조, 가운데 정렬 */
-.lb-clock{padding:11px 12px 10px;text-align:center}
-.lb-clock .lb-main{justify-content:center}
-.lb-time{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:clamp(27px,2.35vw,34px);font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lb-time small{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--blue-d);line-height:1}
 .lb-today-v{display:flex;align-items:center;gap:8px;min-width:0}
 .lb-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:10px;
   background:#168A4C;color:#fff;font-size:16.5px;font-weight:800;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
@@ -576,23 +571,12 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   font-weight:900;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1}
 .lbp-unit{font-weight:800}
 .lb-people-btn.has-count .lbp-num{box-shadow:0 0 0 2px rgba(255,244,234,.55)}
-/* 태블릿(720~1099): 2×2 — 윗줄 시계·오늘의 운동 / 아랫줄 다음 운동·오늘 운동 인원 */
-@media (min-width:720px) and (max-width:1099px){
-  .livebar{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lb-cell + .lb-cell{border-left:0}
-  .lb-cell.lb-today,.lb-cell.lb-people{border-left:1px solid var(--line)}
-  .lb-cell.lb-next,.lb-cell.lb-people{border-top:1px solid var(--line)}
-  .lb-clock{padding:11px 16px 10px}
-}
 @media (max-width:719px){
   .livebar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px}
   .lb-cell{padding:9px 11px 10px}
   .lb-cell + .lb-cell{border-left:0}
-  .lb-clock{grid-column:1/-1;padding:9px 11px 10px;border-bottom:1px solid var(--line)}
-  .lb-clock .lb-subrow{display:none}
-  .lb-time{font-size:28px;gap:4px}
-  .lb-next{border-left:1px solid var(--line)}
-  .lb-people{grid-column:1/-1;border-top:1px solid var(--line)}
+  .lb-cell:nth-child(2){border-left:1px solid var(--line)}
+  .lb-cell:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line)}
   .lb-k{height:17px;line-height:17px;margin-bottom:5px;font-size:13px;letter-spacing:.01em}
   .lb-main{min-height:30px}
   .lb-subrow{min-height:18px;margin-top:2px}
@@ -731,7 +715,7 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:719px){
-  .room{aspect-ratio:358/296;--zoom:1.86;border-radius:20px}
+  .room{aspect-ratio:358/296;--zoom:1.5;--room-cy:49%;border-radius:20px}
   .bubble{display:none}
   .pin{display:flex}
   .room-inner>img.bg{pointer-events:none}
@@ -948,8 +932,15 @@ body{line-height:1.62}
 .amb-wxsnow-room{background:linear-gradient(180deg,rgba(224,232,244,.08) 0%,rgba(232,238,248,.05) 100%);-webkit-backdrop-filter:saturate(.92) brightness(1);backdrop-filter:saturate(.92) brightness(1)}
 
 /* 창문 유리 영역 — 실측 폴리곤(clip-path) 안쪽에만 하늘·여명·노을이 맺힘 */
-.amb-window{position:absolute;inset:0;clip-path:polygon(37.05% 49.87%,36.98% 49.07%,36.90% 48.41%,36.76% 47.49%,36.68% 46.69%,36.68% 45.90%,36.76% 45.11%,36.90% 44.44%,37.13% 43.65%,37.35% 42.59%,37.57% 41.27%,37.72% 39.81%,37.87% 38.49%,38.02% 37.04%,38.10% 35.98%,38.17% 34.66%,38.24% 33.33%,38.24% 32.28%,38.24% 31.48%,38.39% 31.22%,38.62% 30.89%,38.84% 30.49%,39.06% 30.16%,39.29% 29.83%,39.51% 29.56%,39.73% 29.30%,39.96% 29.03%,40.18% 28.84%,40.48% 28.64%,40.77% 28.51%,41.07% 28.44%,41.37% 28.44%,41.67% 28.51%,41.89% 28.61%,42.11% 28.78%,42.34% 29.07%,42.52% 29.37%,42.71% 29.89%,42.82% 30.42%,42.89% 31.22%,42.93% 32.01%,42.95% 32.54%,42.89% 33.20%,42.86% 33.99%,42.86% 38.36%,42.86% 41.67%,42.86% 44.58%,42.71% 44.84%,42.41% 45.11%,41.67% 45.77%,40.92% 46.43%,40.18% 47.09%,39.43% 47.75%,38.69% 48.41%,37.95% 49.07%,37.20% 49.74%);-webkit-clip-path:polygon(37.05% 49.87%,36.98% 49.07%,36.90% 48.41%,36.76% 47.49%,36.68% 46.69%,36.68% 45.90%,36.76% 45.11%,36.90% 44.44%,37.13% 43.65%,37.35% 42.59%,37.57% 41.27%,37.72% 39.81%,37.87% 38.49%,38.02% 37.04%,38.10% 35.98%,38.17% 34.66%,38.24% 33.33%,38.24% 32.28%,38.24% 31.48%,38.39% 31.22%,38.62% 30.89%,38.84% 30.49%,39.06% 30.16%,39.29% 29.83%,39.51% 29.56%,39.73% 29.30%,39.96% 29.03%,40.18% 28.84%,40.48% 28.64%,40.77% 28.51%,41.07% 28.44%,41.37% 28.44%,41.67% 28.51%,41.89% 28.61%,42.11% 28.78%,42.34% 29.07%,42.52% 29.37%,42.71% 29.89%,42.82% 30.42%,42.89% 31.22%,42.93% 32.01%,42.95% 32.54%,42.89% 33.20%,42.86% 33.99%,42.86% 38.36%,42.86% 41.67%,42.86% 44.58%,42.71% 44.84%,42.41% 45.11%,41.67% 45.77%,40.92% 46.43%,40.18% 47.09%,39.43% 47.75%,38.69% 48.41%,37.95% 49.07%,37.20% 49.74%)}
-.amb-winbox{position:absolute;left:36.5%;top:28%;width:6.9%;height:22.4%;opacity:0;transition:opacity 1.6s ease}
+/* 창문 유리 영역 — 초대형 통창 6칸 실측 폴리곤(clip-path · 창살·몬스테라·줌 노트북 제외) 안쪽에만 하늘·여명·노을이 맺힘 */
+.amb-window{position:absolute;inset:0}
+.amb-window--a1{clip-path:polygon(26.56% 36.06%,32.55% 30.65%,32.55% 38.11%,26.56% 43.50%);-webkit-clip-path:polygon(26.56% 36.06%,32.55% 30.65%,32.55% 38.11%,26.56% 43.50%)}
+.amb-window--a2{clip-path:polygon(26.56% 44.95%,32.55% 39.57%,32.55% 57.54%,31.85% 57.41%,31.77% 51.06%,28.12% 51.06%,27.98% 54.23%,26.56% 54.23%);-webkit-clip-path:polygon(26.56% 44.95%,32.55% 39.57%,32.55% 57.54%,31.85% 57.41%,31.77% 51.06%,28.12% 51.06%,27.98% 54.23%,26.56% 54.23%)}
+.amb-window--b1{clip-path:polygon(33.33% 29.95%,40.14% 23.80%,40.14% 31.28%,33.33% 37.41%);-webkit-clip-path:polygon(33.33% 29.95%,40.14% 23.80%,40.14% 31.28%,33.33% 37.41%)}
+.amb-window--b2{clip-path:polygon(33.33% 38.86%,40.14% 32.74%,40.14% 56.81%,39.81% 54.50%,35.79% 57.14%,35.79% 60.82%,33.33% 63.07%);-webkit-clip-path:polygon(33.33% 38.86%,40.14% 32.74%,40.14% 56.81%,39.81% 54.50%,35.79% 57.14%,35.79% 60.82%,33.33% 63.07%)}
+.amb-window--c1{clip-path:polygon(40.85% 23.16%,46.21% 18.32%,46.21% 25.83%,40.85% 30.65%);-webkit-clip-path:polygon(40.85% 23.16%,46.21% 18.32%,46.21% 25.83%,40.85% 30.65%)}
+.amb-window--c2{clip-path:polygon(40.85% 32.10%,46.21% 27.28%,46.21% 51.28%,40.85% 56.19%);-webkit-clip-path:polygon(40.85% 32.10%,46.21% 27.28%,46.21% 51.28%,40.85% 56.19%)}
+.amb-winbox{position:absolute;left:26.19%;top:17.20%;width:20.31%;height:52.91%;opacity:0;transition:opacity 1.6s ease}
 .amb-sky-dawn{background:radial-gradient(ellipse 86% 42% at 52% 98%,rgba(255,232,184,.92) 0%,rgba(255,214,160,.55) 46%,rgba(255,200,150,0) 78%),linear-gradient(180deg,rgba(174,158,208,.84) 0%,rgba(218,176,198,.80) 30%,rgba(246,190,168,.80) 58%,rgba(255,208,156,.86) 82%,rgba(255,224,170,.90) 100%)}
 .amb-sky-sunset{background:radial-gradient(ellipse 88% 44% at 58% 99%,rgba(255,230,160,.94) 0%,rgba(255,204,122,.60) 44%,rgba(255,190,110,0) 78%),linear-gradient(180deg,rgba(134,94,142,.82) 0%,rgba(208,112,120,.84) 30%,rgba(244,146,98,.88) 58%,rgba(255,188,102,.90) 84%,rgba(255,212,128,.92) 100%)}
 .amb-sky-night{background:radial-gradient(ellipse 95% 34% at 50% 101%,rgba(118,140,190,.42) 0%,rgba(90,112,170,0) 72%),linear-gradient(180deg,rgba(13,21,54,.95) 0%,rgba(21,34,78,.93) 34%,rgba(33,52,102,.90) 66%,rgba(52,74,120,.86) 88%,rgba(66,88,134,.82) 100%)}
@@ -963,20 +954,20 @@ body{line-height:1.62}
   background:linear-gradient(180deg,rgba(255,196,110,0) 0%,rgba(255,202,120,.48) 26%,rgba(255,212,140,.92) 50%,rgba(255,202,120,.48) 74%,rgba(255,196,110,0) 100%);
   -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.88) 32%,rgba(0,0,0,0) 98%);
   mask-image:linear-gradient(90deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.88) 32%,rgba(0,0,0,0) 98%)}
-.amb-golden-1{left:37.2%;top:49.4%;width:27%;height:23%;transform:rotate(43deg)}
-.amb-golden-2{left:37.8%;top:49.0%;width:23%;height:9%;transform:rotate(37deg)}
+.amb-golden-1{left:31.5%;top:63%;width:26%;height:22%;transform:rotate(42deg)}
+.amb-golden-2{left:32.5%;top:61.5%;width:22%;height:9%;transform:rotate(36deg)}
 
-/* 밤 — 책상 노트북·라디오·책상 주변 따뜻한 호박색 불빛 */
+/* 밤 — 창가 줌 노트북·원형 테이블 민트 라디오 주변 따뜻한 호박색 불빛 */
 .amb-lamp{mix-blend-mode:screen;background:
-  radial-gradient(ellipse 5.8% 8% at 53.1% 41.7%,rgba(255,206,112,.85) 0%,rgba(255,186,84,.38) 40%,rgba(255,170,70,0) 74%),
-  radial-gradient(ellipse 4.2% 5.4% at 54.6% 48.2%,rgba(255,198,104,.72) 0%,rgba(255,178,82,.28) 46%,rgba(255,170,70,0) 76%),
-  radial-gradient(ellipse 14% 18% at 52.8% 48.4%,rgba(255,184,96,.42) 0%,rgba(255,176,84,.16) 46%,rgba(255,170,70,0) 74%),
-  radial-gradient(ellipse 16% 13% at 51.6% 59.2%,rgba(255,182,92,.18) 0%,rgba(255,170,80,0) 72%)}
+  radial-gradient(ellipse 4.6% 6.2% at 39.6% 59.8%,rgba(255,206,112,.85) 0%,rgba(255,186,84,.38) 40%,rgba(255,170,70,0) 74%),
+  radial-gradient(ellipse 3.8% 5.0% at 51.0% 42.6%,rgba(255,198,104,.72) 0%,rgba(255,178,82,.28) 46%,rgba(255,170,70,0) 76%),
+  radial-gradient(ellipse 13% 15% at 45.5% 56.5%,rgba(255,184,96,.40) 0%,rgba(255,176,84,.15) 46%,rgba(255,170,70,0) 74%),
+  radial-gradient(ellipse 15% 11% at 46% 65%,rgba(255,182,92,.18) 0%,rgba(255,170,80,0) 72%)}
 
 /* 바람 — 커튼·창가에 일렁이는 은은한 바람결 */
 .amb-wind{background:linear-gradient(104deg,transparent 26%,rgba(255,252,240,.20) 37%,rgba(255,252,240,.36) 45%,rgba(255,252,240,.16) 52%,transparent 64%);
-  -webkit-mask-image:radial-gradient(ellipse 26% 38% at 38% 40%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 50%,transparent 86%);
-  mask-image:radial-gradient(ellipse 26% 38% at 38% 40%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 50%,transparent 86%);
+  -webkit-mask-image:radial-gradient(ellipse 24% 36% at 36% 43%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 50%,transparent 86%);
+  mask-image:radial-gradient(ellipse 24% 36% at 36% 43%,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 50%,transparent 86%);
   animation:ambWind 5.8s ease-in-out infinite alternate}
 @keyframes ambWind{0%{transform:translate3d(-1.6%,0,0)}100%{transform:translate3d(1.6%,.6%,0)}}
 
@@ -1002,6 +993,66 @@ body{line-height:1.62}
 .amb[data-mood="sunset"][data-wx="cloud"] .amb-golden{opacity:.42}
 .amb[data-mood="sunset"][data-wx="rain"] .amb-golden{opacity:.22}
 .amb[data-mood="sunset"][data-wx="snow"] .amb-golden{opacity:.4}
+
+/* ---------- 문 위 실시간 디지털 원목 벽시계 (KST · pointer-events:none · 벽 각도 skewY) ---------- */
+.wallclock{position:absolute;left:72.92%;top:33.86%;z-index:1;pointer-events:none;
+  font-size:1.42cqw;line-height:1;width:5.4em;padding:.2em;border-radius:.22em;
+  transform:translate(-50%,-50%) skewY(26.5deg);transform-origin:center center;
+  background:linear-gradient(180deg,#D9B077 0%,#BA864C 48%,#946330 100%);
+  box-shadow:inset 0 .06em 0 rgba(255,238,205,.7), inset 0 -.08em .1em rgba(70,40,10,.35), 0 .18em .32em rgba(70,48,24,.28)}
+.wallclock::before{content:"";position:absolute;inset:0;border-radius:.22em;pointer-events:none;
+  box-shadow:inset 0 0 0 .07em rgba(110,68,28,.55)}
+.wc-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.09em;
+  padding:.16em .18em .14em;border-radius:.12em;
+  background:linear-gradient(180deg,#FFFBF0 0%,#F7EEDB 55%,#EFE1C4 100%);
+  box-shadow:inset 0 .08em .18em rgba(120,84,36,.25), inset 0 -.06em 0 rgba(255,255,255,.65);
+  transition:background 1.2s ease,box-shadow 1.2s ease}
+.wc-date{font-size:.58em;font-weight:800;letter-spacing:.02em;color:#6E5B43;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+.wc-time{font-size:1em;font-weight:900;letter-spacing:.005em;color:#2F2720;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.02}
+@media (max-width:719px){ .wallclock{font-size:2.7cqw} }
+/* 밤 — 은은한 호박색 백라이트 */
+.amb[data-mood="night"] ~ .wallclock .wc-face{background:linear-gradient(180deg,#FFF1CE 0%,#F7E1B0 55%,#EACB92 100%);
+  box-shadow:inset 0 .08em .16em rgba(140,86,26,.28), inset 0 0 .5em rgba(255,190,96,.55), 0 0 .55em rgba(255,178,84,.55)}
+.amb[data-mood="night"] ~ .wallclock .wc-time{color:#33261A;text-shadow:0 0 .32em rgba(255,196,110,.85)}
+.amb[data-mood="night"] ~ .wallclock .wc-date{color:#6A4E2E}
+
+/* ---------- 스페셜 데이 자동 꾸미기 (전구 가랜드·별·리스·플래그·풍선 · pointer-events:none) ---------- */
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.deco-svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.deco-svg [data-layer]{display:none}
+.deco-svg [data-layer].is-on{display:inline}
+.deco-svg .gl-wire{fill:none;stroke:#8C6A44;stroke-width:1.8;stroke-linecap:round;opacity:.72}
+.deco-svg .fl-wire{fill:none;stroke:#9A7A52;stroke-width:1.5;stroke-linecap:round;opacity:.62}
+.deco-svg .bulb{animation:bulbTw 3.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes bulbTw{0%,100%{opacity:.78}50%{opacity:1}}
+.deco-svg .star{fill:#FFF2BF;transform-box:fill-box;transform-origin:center;animation:starTw 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes starTw{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+.deco-svg .flag{transform-box:fill-box;transform-origin:50% 0%;opacity:.94;animation:flagSway 5.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes flagSway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.deco-svg .balloon-in{animation:balloonBob 5.8s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes balloonBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+
+/* ---------- #cal 한 번에 캘린더에 넣기 (.ics 일괄 가져오기) ---------- */
+.ics-card{margin:0 0 14px;padding:14px 16px 15px;border-radius:18px;border:1px solid rgba(45,117,176,.30);
+  background:linear-gradient(160deg,#F7FBFF 0%,#EEF5FC 60%,#E7F0F9 100%);box-shadow:0 6px 16px rgba(45,117,176,.10)}
+.ics-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ics-main{flex:1 1 260px;min-width:0}
+.ics-title{display:block;font-size:clamp(16.5px,1.9vw,18.5px);font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.35}
+.ics-sub{display:block;margin-top:2px;font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.5}
+.ics-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:999px;border:0;
+  background:var(--blue);color:#fff;font-weight:800;font-size:15px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(45,117,176,.28);transition:background .15s,transform .15s;text-decoration:none;cursor:pointer}
+.ics-btn:hover{background:var(--blue-d);transform:translateY(-1px)}
+.ics-btn.is-done{background:var(--sage)}
+.ics-guide{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.65}
+.ics-guide b{font-weight:800;color:var(--ink)}
+.ics-guide a{font-weight:800;color:var(--blue-d);text-decoration:underline;text-underline-offset:2px}
+.ics-guide .ics-line{display:block}
+@media (max-width:560px){
+  .ics-card{padding:12px 13px 13px;border-radius:16px}
+  .ics-btn{width:100%;padding:12px 14px;font-size:15.5px}
+  .ics-guide{font-size:13.5px}
+}
 
 /* ---------- 오늘의 캐롤(12월) · 오늘의 클래식(#classic) ---------- */
 .cl-hero{margin:4px 0 16px;padding:22px 24px 24px;border-radius:20px;border:1px solid rgba(184,95,65,.26);
@@ -1074,13 +1125,6 @@ body{line-height:1.62}
   <main>
     <section class="room-wrap" aria-label="탐습운 라운지 — 물건을 누르면 자료 서랍이 열려요">
       <section class="livebar" id="livebar" aria-label="라운지 실시간 현황 — 한국 시간(KST) 기준">
-        <div class="lb-cell lb-clock" role="timer" aria-label="현재 시간">
-          <span class="lb-k" id="lbDate">날짜 계산 중…</span>
-          <div class="lb-main">
-            <span class="lb-time"><span id="lbTime">--:--:--</span><small>KST</small></span>
-          </div>
-          <span class="lb-subrow" aria-hidden="true"></span>
-        </div>
         <div class="lb-cell lb-today">
           <span class="lb-k">오늘의 운동</span>
           <div class="lb-main">
@@ -1128,7 +1172,7 @@ body{line-height:1.62}
       <div class="room" id="room">
         <div class="room-inner">
           <img class="bg" src="bg.png" width="1344" height="756" draggable="false"
-               alt="따뜻한 미색 종이 배경 위 탐습운 라운지 일러스트 — 책상 위 노트북과 미니 라디오, 벽 공지 보드와 달력, 선반, 요가매트와 덤벨, 사이드 테이블">
+               alt="따뜻한 미색 종이 배경 위 탐습운 라운지 일러스트 — 초대형 통창 앞의 줌 노트북, 원형 테이블 위 민트 라디오, 벽 공지 보드·달력·가훈 액자와 선반, 요가매트와 폼롤러, 서랍장·덤벨 트리, 문 위 벽시계와 문에 걸린 저항밴드">
           <div class="amb" id="roomAmb" data-mood="day" data-wx="clear" data-wind="0" data-source="fallback" aria-hidden="true">
             <div class="amb-l amb-room-dawn"></div>
             <div class="amb-l amb-room-sunset"></div>
@@ -1137,7 +1181,47 @@ body{line-height:1.62}
             <div class="amb-l amb-wxrain-room"></div>
             <div class="amb-l amb-wxsnow-room"></div>
             <div class="amb-l amb-lamp"></div>
-            <div class="amb-window">
+            <div class="amb-window amb-window--a1">
+              <div class="amb-winbox amb-sky-dawn"></div>
+              <div class="amb-winbox amb-sky-sunset"></div>
+              <div class="amb-winbox amb-sky-night"></div>
+              <div class="amb-winbox amb-sky-cloud"></div>
+              <div class="amb-winbox amb-sky-rain"></div>
+              <div class="amb-winbox amb-sky-snow"></div>
+            </div>
+            <div class="amb-window amb-window--a2">
+              <div class="amb-winbox amb-sky-dawn"></div>
+              <div class="amb-winbox amb-sky-sunset"></div>
+              <div class="amb-winbox amb-sky-night"></div>
+              <div class="amb-winbox amb-sky-cloud"></div>
+              <div class="amb-winbox amb-sky-rain"></div>
+              <div class="amb-winbox amb-sky-snow"></div>
+            </div>
+            <div class="amb-window amb-window--b1">
+              <div class="amb-winbox amb-sky-dawn"></div>
+              <div class="amb-winbox amb-sky-sunset"></div>
+              <div class="amb-winbox amb-sky-night"></div>
+              <div class="amb-winbox amb-sky-cloud"></div>
+              <div class="amb-winbox amb-sky-rain"></div>
+              <div class="amb-winbox amb-sky-snow"></div>
+            </div>
+            <div class="amb-window amb-window--b2">
+              <div class="amb-winbox amb-sky-dawn"></div>
+              <div class="amb-winbox amb-sky-sunset"></div>
+              <div class="amb-winbox amb-sky-night"></div>
+              <div class="amb-winbox amb-sky-cloud"></div>
+              <div class="amb-winbox amb-sky-rain"></div>
+              <div class="amb-winbox amb-sky-snow"></div>
+            </div>
+            <div class="amb-window amb-window--c1">
+              <div class="amb-winbox amb-sky-dawn"></div>
+              <div class="amb-winbox amb-sky-sunset"></div>
+              <div class="amb-winbox amb-sky-night"></div>
+              <div class="amb-winbox amb-sky-cloud"></div>
+              <div class="amb-winbox amb-sky-rain"></div>
+              <div class="amb-winbox amb-sky-snow"></div>
+            </div>
+            <div class="amb-window amb-window--c2">
               <div class="amb-winbox amb-sky-dawn"></div>
               <div class="amb-winbox amb-sky-sunset"></div>
               <div class="amb-winbox amb-sky-night"></div>
@@ -1151,13 +1235,114 @@ body{line-height:1.62}
             <canvas class="amb-fx" id="ambFx" width="1344" height="756"></canvas>
           </div>
           
-          <button type="button" class="hotspot" data-drawer="board" aria-haspopup="dialog" aria-label="벽 공지 보드 — 신입 한 장 가이드 &amp; 추천 소식 열기" style="--x:53.1%;--y:32.3%;--w:4.8%;--h:11.6%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" aria-hidden="true">📌 신입 가이드</span><span class="pin" aria-hidden="true">📌</span></button>
-        <button type="button" class="hotspot" data-drawer="calendar" aria-haspopup="dialog" aria-label="벽 달력 — 2027 주요 일정 열기" style="--x:58.1%;--y:37.2%;--w:3.6%;--h:11.0%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" aria-hidden="true">📅 2027 일정</span><span class="pin" aria-hidden="true">📅</span></button>
-        <button type="button" class="hotspot" data-drawer="shelf" aria-haspopup="dialog" aria-label="벽 선반 — 출석부 &amp; 기본자료 열기" style="--x:64.1%;--y:40.8%;--w:8.4%;--h:16.8%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">📋 출석부·자료</span><span class="pin" aria-hidden="true">📋</span></button>
-        <button type="button" class="hotspot" data-drawer="zoom" aria-haspopup="dialog" aria-label="책상 위 노트북 — 줌 &amp; 라이브 운동방 열기" style="--x:53.0%;--y:42.5%;--w:5.4%;--h:8.0%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--left" aria-hidden="true">💻 줌·운동방</span><span class="pin" aria-hidden="true" style="--pinl:16%">💻</span></button>
-        <button type="button" class="hotspot" data-drawer="radio" aria-haspopup="dialog" aria-label="책상 위 미니 라디오 — 녹음 / 라디오 열기" style="--x:55.2%;--y:48.9%;--w:4.6%;--h:4.8%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">📻 녹음·라디오</span><span class="pin" aria-hidden="true" style="--pinl:93%">📻</span></button>
-        <button type="button" class="hotspot" data-drawer="mat" aria-haspopup="dialog" aria-label="요가매트 · 덤벨 · 밴드 — 자세별 코칭 노트 열기" style="--x:54.4%;--y:68.5%;--w:17.3%;--h:19.4%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">💪 자세 코칭</span><span class="pin" aria-hidden="true">💪</span></button>
-        <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="사이드 테이블 쉐이커통 — 추천 운동템 고르는 기준 열기" style="--x:65.85%;--y:59.3%;--w:5.3%;--h:13.2%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--right" aria-hidden="true">🥤 추천 운동템</span><span class="pin" aria-hidden="true">🥤</span></button>
+          <div class="wallclock" id="wallClock" aria-hidden="true">
+            <div class="wc-face">
+              <div class="wc-date" id="wcDate">--.-- (--) </div>
+              <div class="wc-time" id="wcTime">--:--:--</div>
+            </div>
+          </div>
+          <div class="deco" id="roomDeco" data-event="none" aria-hidden="true">
+            <svg class="deco-svg" viewBox="0 0 1344 756" preserveAspectRatio="none" focusable="false">
+              <defs>
+                <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFE2A0" stop-opacity=".85"/>
+                  <stop offset="45%" stop-color="#FFD98C" stop-opacity=".38"/>
+                  <stop offset="100%" stop-color="#FFD98C" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g data-layer="garland">
+                <path class="gl-wire" d="M292 252 Q474 182 672 56"/>
+                <path class="gl-wire" d="M672 56 Q880 176 1052 255"/>
+                <g class="bulb" style="--d:-0.00s"><circle cx="312.1" cy="244.1" r="8.5" fill="url(#bgGlow)"/><circle cx="312.1" cy="244.1" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-0.31s"><circle cx="341.8" cy="231.9" r="8.5" fill="url(#bgGlow)"/><circle cx="341.8" cy="231.9" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-0.62s"><circle cx="371.7" cy="219.0" r="8.5" fill="url(#bgGlow)"/><circle cx="371.7" cy="219.0" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-0.93s"><circle cx="401.8" cy="205.4" r="8.5" fill="url(#bgGlow)"/><circle cx="401.8" cy="205.4" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-1.24s"><circle cx="432.1" cy="191.0" r="8.5" fill="url(#bgGlow)"/><circle cx="432.1" cy="191.0" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-1.55s"><circle cx="462.7" cy="175.8" r="8.5" fill="url(#bgGlow)"/><circle cx="462.7" cy="175.8" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-1.86s"><circle cx="493.4" cy="160.0" r="8.5" fill="url(#bgGlow)"/><circle cx="493.4" cy="160.0" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-2.17s"><circle cx="524.4" cy="143.4" r="8.5" fill="url(#bgGlow)"/><circle cx="524.4" cy="143.4" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-2.48s"><circle cx="555.5" cy="126.1" r="8.5" fill="url(#bgGlow)"/><circle cx="555.5" cy="126.1" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-2.79s"><circle cx="586.9" cy="108.0" r="8.5" fill="url(#bgGlow)"/><circle cx="586.9" cy="108.0" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-3.10s"><circle cx="618.5" cy="89.2" r="8.5" fill="url(#bgGlow)"/><circle cx="618.5" cy="89.2" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-3.41s"><circle cx="650.3" cy="69.7" r="8.5" fill="url(#bgGlow)"/><circle cx="650.3" cy="69.7" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-3.72s"><circle cx="694.8" cy="69.1" r="8.5" fill="url(#bgGlow)"/><circle cx="694.8" cy="69.1" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-4.03s"><circle cx="727.9" cy="87.9" r="8.5" fill="url(#bgGlow)"/><circle cx="727.9" cy="87.9" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-4.34s"><circle cx="760.5" cy="106.1" r="8.5" fill="url(#bgGlow)"/><circle cx="760.5" cy="106.1" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-0.25s"><circle cx="792.7" cy="123.8" r="8.5" fill="url(#bgGlow)"/><circle cx="792.7" cy="123.8" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-0.56s"><circle cx="824.4" cy="141.0" r="8.5" fill="url(#bgGlow)"/><circle cx="824.4" cy="141.0" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-0.87s"><circle cx="855.6" cy="157.6" r="8.5" fill="url(#bgGlow)"/><circle cx="855.6" cy="157.6" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-1.18s"><circle cx="886.3" cy="173.7" r="8.5" fill="url(#bgGlow)"/><circle cx="886.3" cy="173.7" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-1.49s"><circle cx="916.6" cy="189.3" r="8.5" fill="url(#bgGlow)"/><circle cx="916.6" cy="189.3" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-1.80s"><circle cx="946.4" cy="204.3" r="8.5" fill="url(#bgGlow)"/><circle cx="946.4" cy="204.3" r="3.1" fill="#FFF1C6"/></g>
+                <g class="bulb" style="--d:-2.11s"><circle cx="975.7" cy="218.8" r="8.5" fill="url(#bgGlow)"/><circle cx="975.7" cy="218.8" r="3.1" fill="#FFE6A6"/></g>
+                <g class="bulb" style="--d:-2.42s"><circle cx="1004.6" cy="232.8" r="8.5" fill="url(#bgGlow)"/><circle cx="1004.6" cy="232.8" r="3.1" fill="#FFD98C"/></g>
+                <g class="bulb" style="--d:-2.73s"><circle cx="1033.0" cy="246.2" r="8.5" fill="url(#bgGlow)"/><circle cx="1033.0" cy="246.2" r="3.1" fill="#FFF1C6"/></g>
+              </g>
+              <g data-layer="stars">
+                <path class="star" style="--d:-0.00s" d="M330.0 201.4 Q330.0 206.0 334.6 206.0 Q330.0 206.0 330.0 210.6 Q330.0 206.0 325.4 206.0 Q330.0 206.0 330.0 201.4 Z"/>
+                <path class="star" style="--d:-0.53s" d="M386.0 184.6 Q386.0 188.0 389.4 188.0 Q386.0 188.0 386.0 191.4 Q386.0 188.0 382.6 188.0 Q386.0 188.0 386.0 184.6 Z"/>
+                <path class="star" style="--d:-1.06s" d="M438.0 147.8 Q438.0 152.0 442.2 152.0 Q438.0 152.0 438.0 156.2 Q438.0 152.0 433.8 152.0 Q438.0 152.0 438.0 147.8 Z"/>
+                <path class="star" style="--d:-1.59s" d="M503.0 117.7 Q503.0 121.0 506.3 121.0 Q503.0 121.0 503.0 124.3 Q503.0 121.0 499.7 121.0 Q503.0 121.0 503.0 117.7 Z"/>
+                <path class="star" style="--d:-2.12s" d="M566.0 87.0 Q566.0 91.0 570.0 91.0 Q566.0 91.0 566.0 95.0 Q566.0 91.0 562.0 91.0 Q566.0 91.0 566.0 87.0 Z"/>
+                <path class="star" style="--d:-2.65s" d="M706.0 83.8 Q706.0 88.0 710.2 88.0 Q706.0 88.0 706.0 92.2 Q706.0 88.0 701.8 88.0 Q706.0 88.0 706.0 83.8 Z"/>
+                <path class="star" style="--d:-3.18s" d="M770.0 102.8 Q770.0 106.0 773.2 106.0 Q770.0 106.0 770.0 109.2 Q770.0 106.0 766.8 106.0 Q770.0 106.0 770.0 102.8 Z"/>
+                <path class="star" style="--d:-3.71s" d="M836.0 123.2 Q836.0 127.0 839.8 127.0 Q836.0 127.0 836.0 130.8 Q836.0 127.0 832.2 127.0 Q836.0 127.0 836.0 123.2 Z"/>
+                <path class="star" style="--d:-4.24s" d="M890.0 168.8 Q890.0 172.0 893.2 172.0 Q890.0 172.0 890.0 175.2 Q890.0 172.0 886.8 172.0 Q890.0 172.0 890.0 168.8 Z"/>
+              </g>
+              <g data-layer="wreath">
+                <g transform="translate(986 348) skewY(26.5)">
+                  <circle r="20.5" fill="none" stroke="#4E7A54" stroke-width="7.5" stroke-linecap="round"/>
+                  <circle r="20.5" fill="none" stroke="#6C9B70" stroke-width="7.5" stroke-dasharray="2.4 6.5" opacity=".6"/>
+                  <circle r="15.5" fill="none" stroke="#35593E" stroke-width="1" stroke-dasharray="1 7" opacity=".35"/>
+                  <circle cx="10" cy="-16" r="2.6" fill="#C9584B"/><circle cx="-14" cy="-12" r="2.4" fill="#C9584B"/><circle cx="16" cy="6" r="2.4" fill="#D96A5A"/><circle cx="-16" cy="9" r="2.6" fill="#C9584B"/><circle cx="2" cy="-21" r="2.2" fill="#D96A5A"/>
+                  <path d="M-1.5 16 Q-9 24 -14 31 Q-7 31 -3 25 Z" fill="#C9584B"/>
+                  <path d="M1.5 16 Q9 24 14 31 Q7 31 3 25 Z" fill="#C9584B"/>
+                  <path d="M-2 19 L-5.5 31 M2 19 L5.5 31" stroke="#C9584B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                  <circle cx="0" cy="17" r="3.6" fill="#B24A3E"/>
+                </g>
+              </g>
+              <g data-layer="flags">
+                <path class="fl-wire" d="M292 278 Q474 208 672 82"/>
+                <path class="fl-wire" d="M672 82 Q880 202 1052 281"/>
+                <path class="flag" style="--d:-0.00s" fill="#BFD8EE" d="M314.2 266.4 L328.2 266.4 L321.2 283.4 Z"/>
+                <path class="flag" style="--d:-0.41s" fill="#CBE5D2" d="M345.1 253.5 L359.1 253.5 L352.1 270.5 Z"/>
+                <path class="flag" style="--d:-0.82s" fill="#F6E3B4" d="M376.3 239.8 L390.3 239.8 L383.3 256.8 Z"/>
+                <path class="flag" style="--d:-1.23s" fill="#F5D5C8" d="M407.6 225.3 L421.6 225.3 L414.6 242.3 Z"/>
+                <path class="flag" style="--d:-1.64s" fill="#D9DDF0" d="M439.2 210.1 L453.2 210.1 L446.2 227.1 Z"/>
+                <path class="flag" style="--d:-2.05s" fill="#BFD8EE" d="M471.0 194.0 L485.0 194.0 L478.0 211.0 Z"/>
+                <path class="flag" style="--d:-2.46s" fill="#CBE5D2" d="M503.0 177.1 L517.0 177.1 L510.0 194.1 Z"/>
+                <path class="flag" style="--d:-2.87s" fill="#F6E3B4" d="M535.3 159.5 L549.3 159.5 L542.3 176.5 Z"/>
+                <path class="flag" style="--d:-3.28s" fill="#F5D5C8" d="M567.8 141.1 L581.8 141.1 L574.8 158.1 Z"/>
+                <path class="flag" style="--d:-3.69s" fill="#D9DDF0" d="M600.5 121.8 L614.5 121.8 L607.5 138.8 Z"/>
+                <path class="flag" style="--d:-4.10s" fill="#BFD8EE" d="M633.4 101.8 L647.4 101.8 L640.4 118.8 Z"/>
+                <path class="flag" style="--d:-4.51s" fill="#CBE5D2" d="M698.0 100.9 L712.0 100.9 L705.0 117.9 Z"/>
+                <path class="flag" style="--d:-4.92s" fill="#F6E3B4" d="M732.3 120.3 L746.3 120.3 L739.3 137.3 Z"/>
+                <path class="flag" style="--d:-0.13s" fill="#F5D5C8" d="M766.0 139.0 L780.0 139.0 L773.0 156.0 Z"/>
+                <path class="flag" style="--d:-0.54s" fill="#D9DDF0" d="M799.1 157.2 L813.1 157.2 L806.1 174.2 Z"/>
+                <path class="flag" style="--d:-0.95s" fill="#BFD8EE" d="M831.8 174.7 L845.8 174.7 L838.8 191.7 Z"/>
+                <path class="flag" style="--d:-1.36s" fill="#CBE5D2" d="M864.0 191.7 L878.0 191.7 L871.0 208.7 Z"/>
+                <path class="flag" style="--d:-1.77s" fill="#F6E3B4" d="M895.7 208.2 L909.7 208.2 L902.7 225.2 Z"/>
+                <path class="flag" style="--d:-2.18s" fill="#F5D5C8" d="M926.8 224.0 L940.8 224.0 L933.8 241.0 Z"/>
+                <path class="flag" style="--d:-2.59s" fill="#D9DDF0" d="M957.5 239.3 L971.5 239.3 L964.5 256.3 Z"/>
+                <path class="flag" style="--d:-3.00s" fill="#BFD8EE" d="M987.6 254.0 L1001.6 254.0 L994.6 271.0 Z"/>
+                <path class="flag" style="--d:-3.41s" fill="#CBE5D2" d="M1017.2 268.1 L1031.2 268.1 L1024.2 285.1 Z"/>
+              </g>
+              <g data-layer="balloons">
+              <g transform="translate(306 300)"><g class="balloon-in" style="--d:-0.40s"><path d="M0 16 q6 24 -3 54" stroke="#B99A78" stroke-width="1.3" fill="none" opacity=".62"/><ellipse rx="12.5" ry="15.5" fill="#F3C4CC"/><ellipse cx="-4.2" cy="-5.4" rx="3.4" ry="4.8" fill="#fff" opacity=".5"/><path d="M-3.2 15.0 L0 20.0 L3.2 15.0 Z" fill="#E3A1AB"/></g></g>
+              <g transform="translate(338 324)"><g class="balloon-in" style="--d:-1.90s"><path d="M0 16 q6 24 -3 54" stroke="#B99A78" stroke-width="1.3" fill="none" opacity=".62"/><ellipse rx="12.5" ry="15.5" fill="#C9DDF0"/><ellipse cx="-4.2" cy="-5.4" rx="3.4" ry="4.8" fill="#fff" opacity=".5"/><path d="M-3.2 15.0 L0 20.0 L3.2 15.0 Z" fill="#A9C3DE"/></g></g>
+              <g transform="translate(1047 360)"><g class="balloon-in" style="--d:-3.10s"><path d="M0 16 q6 24 -3 54" stroke="#B99A78" stroke-width="1.3" fill="none" opacity=".62"/><ellipse rx="12.5" ry="15.5" fill="#CFE5D0"/><ellipse cx="-4.2" cy="-5.4" rx="3.4" ry="4.8" fill="#fff" opacity=".5"/><path d="M-3.2 15.0 L0 20.0 L3.2 15.0 Z" fill="#AFCDB2"/></g></g>
+              </g>
+            </svg>
+          </div>
+
+          <button type="button" class="hotspot" data-drawer="board" aria-haspopup="dialog" aria-label="벽 공지 보드 — 신입 한 장 가이드 &amp; 추천 소식 열기" style="--x:53.50%;--y:33.20%;--w:5.06%;--h:12.70%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--up" style="--bn:-34px" aria-hidden="true">📌 신입 가이드</span><span class="pin" aria-hidden="true">📌</span></button>
+          <button type="button" class="hotspot" data-drawer="calendar" aria-haspopup="dialog" aria-label="벽 달력 — 2027 주요 일정 열기" style="--x:58.00%;--y:38.36%;--w:3.20%;--h:11.38%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">📅 2027 일정</span><span class="pin" aria-hidden="true">📅</span></button>
+          <button type="button" class="hotspot" data-drawer="shelf" aria-haspopup="dialog" aria-label="벽 선반 — 출석부 &amp; 기본자료 열기" style="--x:64.81%;--y:41.73%;--w:9.38%;--h:17.33%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" style="--bn:-36px" aria-hidden="true">📋 출석부·자료</span><span class="pin" aria-hidden="true">📋</span></button>
+          <button type="button" class="hotspot" data-drawer="zoom" aria-haspopup="dialog" aria-label="창가 줌 노트북 — 줌 &amp; 라이브 운동방 열기" style="--x:39.58%;--y:60.25%;--w:7.74%;--h:12.04%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">💻 줌·운동방</span><span class="pin" aria-hidden="true">💻</span></button>
+          <button type="button" class="hotspot" data-drawer="radio" aria-haspopup="dialog" aria-label="원형 테이블 위 민트 라디오 — 녹음 / 라디오 열기" style="--x:50.97%;--y:43.52%;--w:5.51%;--h:8.73%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">📻 녹음·라디오</span><span class="pin" aria-hidden="true">📻</span></button>
+          <button type="button" class="hotspot" data-drawer="mat" aria-haspopup="dialog" aria-label="요가매트 · 폼롤러 — 자세별 코칭 노트 열기" style="--x:53.94%;--y:68.12%;--w:16.07%;--h:15.87%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" style="--bn:-28px" aria-hidden="true">💪 자세 코칭</span><span class="pin" aria-hidden="true">💪</span></button>
+          <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="3단 서랍장 · 문 저항밴드 — 추천 운동템 고르는 기준 열기" style="--x:67.52%;--y:61.18%;--w:9.30%;--h:17.06%"><span class="breath" aria-hidden="true"></span></button>
+          <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="덤벨 트리 · 바닥 덤벨 — 추천 운동템 고르는 기준 열기" style="--x:60.34%;--y:77.71%;--w:13.54%;--h:15.74%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">🥤 추천 운동템</span><span class="pin" aria-hidden="true">🥤</span></button>
         </div>
       </div>
       </div>
@@ -1192,16 +1377,16 @@ body{line-height:1.62}
   <button type="button" class="sheet-close" id="sheetClose" aria-label="서랍 닫기">✕</button>
   <div class="sheet-scroll" id="sheetScroll">
 
-    <!-- ============ 1. 💻 책상 위 노트북 → 줌 & 라이브 운동방 ============ -->
+    <!-- ============ 1. 💻 창가 바닥 줌 노트북 → 줌 & 라이브 운동방 ============ -->
     <div class="panel tone-blue" data-panel="zoom" hidden>
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">💻</span>
         <div>
-          <p class="p-kicker">책상 위 노트북 · 초록 타이머 화면</p>
+          <p class="p-kicker">창가 바닥 줌 노트북 · zoom 화면</p>
           <h2 class="p-title" id="pt-zoom">줌 &amp; 라이브 운동방</h2>
         </div>
       </header>
-      <p class="p-desc">매일 하루 12타임, 줌 라이브로 함께 운동해요. 노트북 화면엔 초록 타이머가 돌아가고 있어요.</p>
+      <p class="p-desc">매일 하루 12타임, 줌 라이브로 함께 운동해요. 창가에 놓인 노트북처럼 언제든 줌으로 들어와 함께 운동해요.</p>
 
       <h3 class="sec-title" style="margin-top:6px">⏱ 자동 타임키퍼</h3>
       <a class="link-card timer-card" href="https://tomsworkout.mistaeri550748.chatgpt.site/" target="_blank" rel="noopener noreferrer"><span class="ico" aria-hidden="true">⏱️</span><span class="lc-main"><span class="nm">탐습운 자동 타임키퍼</span><span class="ds">타임 시작·종료를 자동으로 알려 주는 타임키퍼 — 눌러서 열기</span></span><span class="go" aria-hidden="true">↗</span></a><p class="timer-solo"><a class="timer-solo-link" href="https://tomsworkout.mistaeri550748.chatgpt.site/?mode=zoom" target="_blank" rel="noopener noreferrer">혼자 운동하기! <span aria-hidden="true">↗</span></a></p>
@@ -1298,6 +1483,14 @@ body{line-height:1.62}
         </div>
       </header>
       <p class="p-desc">일정을 누르면 내 구글 캘린더에 바로 저장돼요. 총 17개 일정이에요.</p>
+
+      <section class="ics-card" aria-labelledby="icsTitle">
+        <div class="ics-top">
+          <span class="ics-main"><strong class="ics-title" id="icsTitle">📅 2027 주요 일정 17개, 한 번에 캘린더에 넣기</strong><span class="ics-sub">아래 버튼을 누르면 17개 일정이 담긴 <b>.ics</b> 파일 하나가 내려받아져요.</span></span>
+          <a class="ics-btn" id="icsBtn" href="tamseubun_2027.ics" download="2027_탐습운_주요일정.ics"><span aria-hidden="true">📅</span> 한 번에 캘린더에 넣기 <span aria-hidden="true">⤓</span></a>
+        </div>
+        <p class="ics-guide"><span class="ics-line"><b>PC</b>: 위 버튼으로 <b>.ics</b> 내려받기 → <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer">구글 캘린더 가져오기</a>에서 파일을 선택하면 17개 일정이 한 번에 들어가요!</span><span class="ics-line"><b>아이폰/갤럭시</b>: 내려받은 파일을 누르면 기본 캘린더에 바로 추가돼요.</span></p>
+      </section>
 
       <div class="tabs" role="tablist" aria-label="일정 구분" data-tabs="cal">
         <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>17</i></button>
@@ -1457,12 +1650,12 @@ body{line-height:1.62}
       <p class="empty" id="shelfEmpty" hidden>검색 결과가 없어요. 다른 기수나 이름으로 검색해 보세요.</p>
     </div>
 
-    <!-- ============ 5. 💪 요가매트 · 덤벨 · 밴드 → 자세별 코칭 노트 ============ -->
+    <!-- ============ 5. 💪 요가매트 · 폼롤러 → 자세별 코칭 노트 ============ -->
     <div class="panel tone-blue" data-panel="mat" hidden>
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">💪</span>
         <div>
-          <p class="p-kicker">요가매트 · 덤벨 · 밴드</p>
+          <p class="p-kicker">요가매트 · 폼롤러</p>
           <h2 class="p-title" id="pt-mat">자세별 코칭 노트</h2>
         </div>
       </header>
@@ -1557,12 +1750,12 @@ body{line-height:1.62}
 <div class="principle"><span class="pn">03</span><div><h4>정중하고 나이스하게 아낌없이!</h4><p>도와주려는 마음이니까 주저 말고 편하게 짚어 주세요. 군대 교관 NO! 따뜻하고 다정한 톤으로 안내하면 좋아요.</p></div></div><p class="quote">“운동을 잘하는 사람보다, 함께 돕는 마음을 가진 분이 탐습운 코치입니다.”</p></div>
     </div>
 
-    <!-- ============ 6. 🥤 사이드 테이블 → 추천 운동템 고르는 기준 ============ -->
+    <!-- ============ 6. 🥤 3단 서랍장 · 덤벨 · 저항밴드 → 추천 운동템 고르는 기준 ============ -->
     <div class="panel tone-warm" data-panel="gear" hidden>
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">🥤</span>
         <div>
-          <p class="p-kicker">사이드 테이블 · 쉐이커통 · 보충제 통</p>
+          <p class="p-kicker">3단 서랍장 · 쉐이커통 · 유리병 · 덤벨 · 저항밴드</p>
           <h2 class="p-title" id="pt-gear">추천 운동템 고르는 기준</h2>
         </div>
       </header>
@@ -1581,22 +1774,22 @@ body{line-height:1.62}
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">📻</span>
         <div>
-          <p class="p-kicker">책상 위 미니 라디오 · 녹음기</p>
+          <p class="p-kicker">원형 테이블 위 민트 라디오 · 녹음기</p>
           <h2 class="p-title" id="pt-radio">녹음 / 라디오</h2>
         </div>
       </header>
-      <p class="p-desc">책상 위 미니 라디오를 누르면 열리는 녹음 서랍이에요. 탐습운 타이머 녹음을 바로 열 수 있어요.</p>
+      <p class="p-desc">원형 테이블 위 민트 라디오를 누르면 열리는 녹음 서랍이에요. 탐습운 타이머 녹음을 바로 열 수 있어요.</p>
 
       <div class="radio-stage">
         <div class="radio-art" aria-hidden="true">📻</div>
         <h3>탐습운 타이머 녹음</h3>
-        <p class="rn">책상 위 레트로 라디오에 연결된 녹음 페이지예요. 아래 버튼을 누르면 탐습운 타이머 녹음이 새 창으로 열려요.</p>
+        <p class="rn">원형 테이블 위 민트 레트로 라디오에 연결된 녹음 페이지예요. 아래 버튼을 누르면 탐습운 타이머 녹음이 새 창으로 열려요.</p>
         <a class="btn-record" href="https://tomsworkout.mistaeri550748.chatgpt.site/voice" target="_blank" rel="noopener noreferrer">🎙️ 탐습운 타이머 녹음 시작 <span aria-hidden="true">↗</span></a>
       </div>
 
       <h3 class="sec-title">안내</h3>
       <ul class="info-list">
-        <li><b>이 라디오는?</b> 책상 앞쪽에 놓인 작은 미니 라디오예요. 누르면 이 녹음·라디오 서랍이 열려요.</li>
+        <li><b>이 라디오는?</b> 원형 사이드 테이블 위에 놓인 민트색 미니 라디오예요. 누르면 이 녹음·라디오 서랍이 열려요.</li>
         <li><b>탐습운 타이머 녹음</b> 위의 ‘탐습운 타이머 녹음 시작’ 버튼 한 번으로 녹음 페이지가 새 창에서 열려요.</li>
         <li><b>자동 타임키퍼</b> 탐습운 자동 타임키퍼는 <button type="button" class="inline-link" data-drawer="zoom">줌 &amp; 라이브 운동방 서랍 →</button>에서도 열 수 있어요.</li>
         <li><b id="radioMusicB">오늘의 캐롤</b> 매일 아침 날짜에 맞는 한 곡 — <button type="button" class="inline-link" data-drawer="classic" id="radioMusicLink">오늘의 캐롤 바로 보기 →</button></li>
@@ -1962,9 +2155,9 @@ body{line-height:1.62}
   var lastKstDate = '';
   function renderLive(){
     var t = kstNow();
-    var tEl = $('#lbTime'), dEl = $('#lbDate');
-    if (tEl) tEl.textContent = pad2(t.hh) + ':' + pad2(t.mm) + ':' + pad2(t.ss);
-    if (dEl) dEl.textContent = t.m + '.' + pad2(t.d) + ' (' + WEEK_KO[t.wd] + ')';
+    var wcT = $('#wcTime'), wcD = $('#wcDate');
+    if (wcT) wcT.textContent = pad2(t.hh) + ':' + pad2(t.mm) + ':' + pad2(t.ss);
+    if (wcD) wcD.textContent = t.m + '.' + pad2(t.d) + ' (' + WEEK_KO[t.wd] + ')';
     var letter = seqLetter(t.dayIdx), cy = CYCLE[letter];
     var badge = $('#lbBadge'), name = $('#lbName');
     if (badge) { badge.textContent = letter; badge.style.background = cy.color; }
@@ -1977,7 +2170,7 @@ body{line-height:1.62}
     if (nr) nr.textContent = nw.room;
     if (nc) nc.textContent = fmtLeft(nw.left);
     var key = t.y + '-' + t.m + '-' + t.d;
-    if (key !== lastKstDate) { lastKstDate = key; renderAnniv(t); renderDayCount(); }
+    if (key !== lastKstDate) { lastKstDate = key; renderAnniv(t); renderDayCount(); updateSpecialDecor(); }
   }
   function liveTick(){
     renderLive();
@@ -2039,10 +2232,15 @@ body{line-height:1.62}
     if (!amb || !fx) return;
     var ctx = fx.getContext ? fx.getContext('2d') : null;
     var W = 1344, H = 756;
-    var GLASS = [[498, 377], [497, 371], [496, 366], [494, 359], [493, 353], [493, 347], [494, 341], [496, 336], [499, 330], [502, 322], [505, 312], [507, 301], [509, 291], [511, 280], [512, 272], [513, 262], [514, 252], [514, 244], [514, 238], [516, 236], [519, 233.5], [522, 230.5], [525, 228], [528, 225.5], [531, 223.5], [534, 221.5], [537, 219.5], [540, 218], [544, 216.5], [548, 215.5], [552, 215], [556, 215], [560, 215.5], [563, 216.3], [566, 217.6], [569, 219.8], [571.5, 222], [574, 226], [575.5, 230], [576.5, 236], [577, 242], [577.3, 246], [576.5, 251], [576, 257], [576, 290], [576, 315], [576, 337], [574, 339], [570, 341], [560, 346], [550, 351], [540, 356], [530, 361], [520, 366], [510, 371], [500, 376]];      /* 창문 유리 폴리곤(bg.png 픽셀 실측) */
-    var MULLV = [532.5, 210, 10.0, 175];      /* 세로 창살 */
-    var MULLH = [[507, 280.6], [578, 244.0], [578, 252.4], [507, 289.7]];      /* 가로 창살 */
-    var BOX = { x0: 492, y0: 208, x1: 582, y1: 384 };
+    var PANES = [      /* 초대형 통창 유리 6칸 폴리곤(v19 bg.png 픽셀 실측 · 창살·몬스테라·줌 노트북 제외) */
+      [[357,272.6],[437.5,231.8],[437.5,288.1],[357,328.9]],
+      [[357,339.9],[437.5,299.1],[437.5,435],[428,434],[427,386],[378,386],[376,410],[357,410]],
+      [[448,226.4],[539.5,179.9],[539.5,236.5],[448,282.8]],
+      [[448,293.8],[539.5,247.5],[539.5,429.5],[535,412],[481,432],[481,459.8],[448,476.8]],
+      [[549,175.1],[621,138.5],[621,195.3],[549,231.7]],
+      [[549,242.7],[621,206.3],[621,387.7],[549,424.8]]
+    ];
+    var BOX = { x0: 352, y0: 130, x1: 625, y1: 530 };
     var API = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,weather_code,wind_speed_10m,is_day&daily=sunrise,sunset&timezone=Asia%2FSeoul';
     var REFRESH_MS = 15 * 60 * 1000;
     var HALF = 45;                      /* 일출·일몰 전후 45분 = 새벽·노을 */
@@ -2074,7 +2272,7 @@ body{line-height:1.62}
     var dbg = { mood: null, wx: null, wind: null };
     try {
       var q = new URLSearchParams(location.search);
-      var dm = (q.get('mood') || '').toLowerCase();
+      var dm = (q.get('tod') || q.get('mood') || '').toLowerCase();
       if (dm === 'dawn' || dm === 'day' || dm === 'sunset' || dm === 'night') dbg.mood = dm;
       var dw = (q.get('wx') || '').toLowerCase();
       if (dw) {
@@ -2156,22 +2354,18 @@ body{line-height:1.62}
       return inside;
     }
     function inPane(x, y){
-      if (!pointIn(GLASS, x, y)) return false;
-      if (x >= MULLV[0] && x <= MULLV[0] + MULLV[2] && y >= MULLV[1] && y <= MULLV[1] + MULLV[3]) return false;
-      if (pointIn(MULLH, x, y)) return false;
-      return true;
+      for (var i = 0; i < PANES.length; i++) if (pointIn(PANES[i], x, y)) return true;
+      return false;
     }
     var clipPath = null;
     try {
       clipPath = new Path2D();
-      addPoly(clipPath, GLASS);
-      clipPath.rect(MULLV[0], MULLV[1], MULLV[2], MULLV[3]);
-      addPoly(clipPath, MULLH);
+      for (var pi = 0; pi < PANES.length; pi++) addPoly(clipPath, PANES[pi]);
     } catch (e) { clipPath = null; }
 
     var seed = 20261227;
     function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-    var MOON = { x: 559.5, y: 236, r: 7.2 };
+    var MOON = { x: 498, y: 226, r: 7.0 };
     var RAIN = [], SNOW = [], STARS = [];
     (function(){
       var i, j;
@@ -2187,8 +2381,8 @@ body{line-height:1.62}
           ph: rnd() * 6.28, a: .62 + rnd() * .34 });
       }
       var guard = 0;
-      while (STARS.length < 14 && guard++ < 600) {
-        var sx = 498 + rnd() * 78, sy = 220 + rnd() * 128;
+      while (STARS.length < 16 && guard++ < 900) {
+        var sx = 360 + rnd() * 258, sy = 142 + rnd() * 376;
         if (!inPane(sx, sy)) continue;
         if (Math.hypot(sx - MOON.x, sy - MOON.y) < 13) continue;
         var dup = false;
@@ -2274,6 +2468,70 @@ body{line-height:1.62}
       ctx.globalAlpha = 1;
     }
 
+    /* 벚꽃잎(sakura)·단풍잎(autumn) — 통창 유리 안쪽에만 천천히 흩날림 */
+    var PETALS = [];
+    function petalSpot(){
+      for (var t = 0; t < 40; t++) {
+        var x = BOX.x0 + rnd() * (BOX.x1 - BOX.x0), y = BOX.y0 + rnd() * (BOX.y1 - BOX.y0);
+        if (inPane(x, y)) return [x, y];
+      }
+      return [BOX.x0 + rnd() * (BOX.x1 - BOX.x0), BOX.y0 + rnd() * (BOX.y1 - BOX.y0)];
+    }
+    (function(){
+      for (var i = 0; i < 34; i++) {
+        var sp = petalSpot();
+        PETALS.push({
+          x: sp[0], y: sp[1],
+          s: 3.6 + rnd() * 3.0, vy: 13 + rnd() * 15, vx: -7 + rnd() * 14,
+          amp: 6 + rnd() * 9, fr: .5 + rnd() * .7, ph: rnd() * 6.28,
+          rot: rnd() * 6.28, vr: -.9 + rnd() * 1.8, a: .6 + rnd() * .35, k: rnd()
+        });
+      }
+    })();
+    function drawPetals(ts, dt, kind){
+      var sakura = kind === 'sakura';
+      var cols = sakura ? ['#FFD3DE', '#FFC2D4', '#FFE3EA', '#F9B7CC'] : ['#E89A5B', '#D9773F', '#F0B25E', '#C9643B'];
+      var t = ts || 0;
+      for (var i = 0; i < PETALS.length; i++) {
+        var p = PETALS[i];
+        if (!reduce && dt > 0) {
+          p.y += p.vy * dt;
+          p.x += (p.vx + Math.sin(t * .001 * p.fr + p.ph) * p.amp) * dt;
+          p.rot += p.vr * dt;
+          if (p.y > BOX.y1 + 6) { var np = petalSpot(); p.x = np[0]; p.y = BOX.y0 + (np[1] - BOX.y0) % 30 - 6; }
+          if (p.x < BOX.x0 - 8) p.x = BOX.x1 + 4; else if (p.x > BOX.x1 + 8) p.x = BOX.x0 - 4;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.a;
+        ctx.fillStyle = cols[Math.floor(p.k * cols.length) % cols.length];
+        if (sakura) {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.s);
+          ctx.bezierCurveTo(p.s * .95, -p.s * .55, p.s * .75, p.s * .62, p.s * .16, p.s);
+          ctx.lineTo(0, p.s * .72);
+          ctx.lineTo(-p.s * .16, p.s);
+          ctx.bezierCurveTo(-p.s * .75, p.s * .62, -p.s * .95, -p.s * .55, 0, -p.s);
+          ctx.closePath(); ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -p.s * 1.05);
+          ctx.quadraticCurveTo(p.s * .55, -p.s * .5, p.s * .9, -p.s * .05);
+          ctx.quadraticCurveTo(p.s * .42, -p.s * .05, p.s * .5, p.s * .38);
+          ctx.quadraticCurveTo(p.s * .12, p.s * .2, 0, p.s * .95);
+          ctx.quadraticCurveTo(-p.s * .12, p.s * .2, -p.s * .5, p.s * .38);
+          ctx.quadraticCurveTo(-p.s * .42, -p.s * .05, -p.s * .9, -p.s * .05);
+          ctx.quadraticCurveTo(-p.s * .55, -p.s * .5, 0, -p.s * 1.05);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(140,70,30,.35)'; ctx.lineWidth = .6;
+          ctx.beginPath(); ctx.moveTo(0, -p.s * .9); ctx.lineTo(0, p.s * .85); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+
     function draw(ts, dt){
       if (!ctx) return;
       sizeCanvas();
@@ -2286,12 +2544,16 @@ body{line-height:1.62}
       drawNight(ts);
       if (view.wx === 'rain') drawRain(dt);
       else if (view.wx === 'snow') drawSnow(ts, dt);
+      var ev = amb.getAttribute('data-event') || '';
+      if (ev === 'sakura' || ev === 'autumn') drawPetals(ts, dt, ev);
       ctx.restore();
     }
 
     var raf = 0, lastTs = 0;
     function alive(){
       if (reduce) return false;
+      var ev = amb.getAttribute('data-event') || '';
+      if (ev === 'sakura' || ev === 'autumn') return true;   /* 꽃잎·단풍잎 */
       if (view.wx === 'rain' || view.wx === 'snow') return true;
       if (view.mood === 'night') return true;            /* 별 반짝임 */
       return false;
@@ -2329,6 +2591,7 @@ body{line-height:1.62}
     });
     window.addEventListener('online', function(){ fetchWx(); });
     window.addEventListener('resize', function(){ kick(); });
+    amb._kick = kick;
   })();
 
 
@@ -2489,6 +2752,130 @@ body{line-height:1.62}
     }
     applyTab('classic', tabVal);
   }
+  /* ---------- 스페셜 데이 자동 꾸미기 (KST 날짜 기준 · 검수용 ?event=yearend|xmas|sakura|autumn|party|none · ?date=) ---------- */
+  function specialEventState(){
+    var forced = '';
+    try { forced = (new URLSearchParams(location.search).get('event') || '').toLowerCase(); } catch (e) {}
+    var st = { key: 'none', garland: false, stars: false, wreath: false, flags: false, balloons: false, petal: '' };
+    if (forced === 'none') return st;
+    if (forced === 'yearend') { st.key = 'yearend'; st.garland = true; st.stars = true; return st; }
+    if (forced === 'xmas') { st.key = 'xmas'; st.garland = true; st.wreath = true; return st; }
+    if (forced === 'sakura') { st.key = 'sakura'; st.petal = 'sakura'; return st; }
+    if (forced === 'autumn') { st.key = 'autumn'; st.petal = 'autumn'; return st; }
+    if (forced === 'party') { st.key = 'party'; st.flags = true; st.balloons = true; return st; }
+    var t = musicToday(), m = t.m, d = t.d;
+    if ((m === 12 && d >= 26) || (m === 1 && d <= 3)) { st.key = 'yearend'; st.garland = true; st.stars = true; }
+    else if (m === 12 && d >= 1 && d <= 25) { st.key = 'xmas'; st.garland = true; st.wreath = true; }
+    else if ((m === 3 && d >= 20) || (m === 4 && d <= 15)) { st.key = 'sakura'; st.petal = 'sakura'; }
+    else if ((m === 10 && d >= 15) || (m === 11 && d <= 15)) { st.key = 'autumn'; st.petal = 'autumn'; }
+    if (hasAnnivToday(t)) { st.flags = true; st.balloons = true; st.key = (st.key === 'none') ? 'anniv' : (st.key + '+anniv'); }
+    return st;
+  }
+  /* 기수 기념일(100일 단위·N주년) — 현수막(renderAnniv)과 같은 기준 */
+  function hasAnnivToday(t){
+    for (var i = 0; i < ANNIV_D1.length; i++) {
+      var sp = ANNIV_D1[i][1].split('-').map(Number);
+      var days = t.dayIdx - ymdToDay(ANNIV_D1[i][1]) + 1;
+      if (days >= 100 && days % 100 === 0) return true;
+      var years = t.y - sp[0];
+      if (years >= 1 && t.m === sp[1] && t.d === sp[2]) return true;
+    }
+    return false;
+  }
+  function updateSpecialDecor(){
+    var box = document.getElementById('roomDeco'), ambEl = document.getElementById('roomAmb');
+    if (!box) return;
+    var st = specialEventState();
+    box.setAttribute('data-event', st.key);
+    var layers = box.querySelectorAll('[data-layer]');
+    for (var i = 0; i < layers.length; i++) {
+      var n = layers[i].getAttribute('data-layer');
+      var on = (n === 'garland' && st.garland) || (n === 'stars' && st.stars) || (n === 'wreath' && st.wreath) || (n === 'flags' && st.flags) || (n === 'balloons' && st.balloons);
+      layers[i].classList.toggle('is-on', !!on);
+    }
+    if (ambEl) {
+      var cur = ambEl.getAttribute('data-event') || 'none';
+      var want = st.petal || 'none';
+      if (cur !== want) { ambEl.setAttribute('data-event', want); if (ambEl._kick) ambEl._kick(); }
+    }
+  }
+  updateSpecialDecor();
+
+  /* ---------- #cal 한 번에 캘린더에 넣기 (.ics 일괄 가져오기 · 17개 일정) ---------- */
+  (function(){
+    var btn = document.getElementById('icsBtn');
+    if (!btn) return;
+    function icsFold(line){
+      var out = '', cur = '', curLen = 0;
+      for (var i = 0; i < line.length; i++) {
+        var code = line.charCodeAt(i);
+        var bl = code < 0x80 ? 1 : (code < 0x800 ? 2 : 3);
+        if (curLen + bl > 75) { out += cur + '\r\n '; cur = ''; curLen = 0; }
+        cur += line.charAt(i); curLen += bl;
+      }
+      return out + cur;
+    }
+    function icsEsc(s){ return String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+    function dtParts(v){
+      var m = /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2}))?/.exec(v || '');
+      return m ? { date: m[1] + m[2] + m[3], time: m[4] ? (m[4] + m[5] + m[6]) : null } : null;
+    }
+    function buildIcs(){
+      var rows = document.querySelectorAll('[data-panel="calendar"] .cal-row');
+      var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//탐습운 라운지//2027 주요일정//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:탐습운 2027 주요 일정', 'X-WR-TIMEZONE:Asia/Seoul',
+        'BEGIN:VTIMEZONE', 'TZID:Asia/Seoul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:KST', 'END:STANDARD', 'END:VTIMEZONE'];
+      var n = 0;
+      for (var i = 0; i < rows.length; i++) {
+        var u;
+        try { u = new URL(rows[i].href); } catch (e) { continue; }
+        var te = rows[i].querySelector('.cal-title');
+        var text = te ? ('[탐습운] ' + te.textContent.trim()) : (u.searchParams.get('text') || '');
+        var dates = u.searchParams.get('dates') || '', det = u.searchParams.get('details') || '';
+        var parts = dates.split('/');
+        var s = dtParts(parts[0]), e = dtParts(parts[1] || parts[0]);
+        if (!s || !e) continue;
+        n++;
+        L.push('BEGIN:VEVENT');
+        L.push('UID:tomsworkout-2027-' + n + '@mistaeri.github.io');
+        L.push('DTSTAMP:20261228T000000Z');
+        if (s.time && e.time) {
+          L.push('DTSTART;TZID=Asia/Seoul:' + s.date + 'T' + s.time);
+          L.push('DTEND;TZID=Asia/Seoul:' + e.date + 'T' + e.time);
+        } else {
+          L.push('DTSTART;VALUE=DATE:' + s.date);
+          L.push('DTEND;VALUE=DATE:' + e.date);
+        }
+        L.push('SUMMARY:' + icsEsc(text));
+        if (det) L.push('DESCRIPTION:' + icsEsc(det));
+        L.push('TRANSP:OPAQUE');
+        L.push('END:VEVENT');
+      }
+      L.push('END:VCALENDAR');
+      return L.map(icsFold).join('\r\n') + '\r\n';
+    }
+    window.buildTomIcs = buildIcs;
+    btn.addEventListener('click', function(ev){
+      var text = null;
+      try { text = buildIcs(); } catch (e) { text = null; }
+      if (!text) return;      /* 실패하면 href(tamseubun_2027.ics) 기본 다운로드로 넘어감 */
+      ev.preventDefault();
+      var url = null;
+      try {
+        var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+        url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = '2027_탐습운_주요일정.ics';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ if (url) URL.revokeObjectURL(url); }, 4000);
+        var old = btn.innerHTML;
+        btn.classList.add('is-done');
+        btn.innerHTML = '<span aria-hidden="true">✅</span> 내려받았어요 — 캘린더에서 열어 보세요';
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function(){ btn.classList.remove('is-done'); btn.innerHTML = old; }, 3200);
+      } catch (e) {}
+    });
+  })();
+
   renderMusic();
 
   openFromHash();
