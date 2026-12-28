@@ -555,11 +555,11 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .lb-main{flex:1 1 auto;display:flex;align-items:center;min-height:34px;min-width:0}
 .lb-subrow{flex:none;display:flex;align-items:center;min-height:20px;margin-top:3px;min-width:0}
 .lb-v{display:block;line-height:1.2;min-width:0}
-/* 왼쪽 실시간 시계 — 라벨 문구 없이 숫자만, 칸 세로 중심에 정렬 */
-.lb-clock{justify-content:center;align-items:center;text-align:center;gap:3px;padding:11px 12px 10px}
-.lb-time{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:clamp(27px,2.35vw,34px);font-weight:800;letter-spacing:-.01em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 왼쪽 실시간 시계 — 다른 3칸과 같은 「라벨 줄(날짜) + 메인 줄(시각)」 구조, 가운데 정렬 */
+.lb-clock{padding:11px 12px 10px;text-align:center}
+.lb-clock .lb-main{justify-content:center}
+.lb-time{display:flex;align-items:baseline;justify-content:center;gap:5px;font-size:clamp(27px,2.35vw,34px);font-weight:800;letter-spacing:-.01em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lb-time small{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--blue-d);line-height:1}
-.lb-date{display:block;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--muted);line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lb-today-v{display:flex;align-items:center;gap:8px;min-width:0}
 .lb-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:10px;
   background:#168A4C;color:#fff;font-size:16.5px;font-weight:800;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
@@ -590,9 +590,9 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   .livebar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px}
   .lb-cell{padding:9px 11px 10px}
   .lb-cell + .lb-cell{border-left:0}
-  .lb-clock{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:8px 11px 7px;border-bottom:1px solid var(--line)}
+  .lb-clock{grid-column:1/-1;padding:9px 11px 10px;border-bottom:1px solid var(--line)}
+  .lb-clock .lb-subrow{display:none}
   .lb-time{font-size:28px;gap:4px}
-  .lb-date{font-size:13.5px}
   .lb-next{border-left:1px solid var(--line)}
   .lb-people{grid-column:1/-1;border-top:1px solid var(--line)}
   .lb-k{height:17px;line-height:17px;margin-bottom:5px;font-size:13px;letter-spacing:.01em}
@@ -1077,8 +1077,11 @@ body{line-height:1.62}
     <section class="room-wrap" aria-label="탐습운 라운지 — 물건을 누르면 자료 서랍이 열려요">
       <section class="livebar" id="livebar" aria-label="라운지 실시간 현황 — 한국 시간(KST) 기준">
         <div class="lb-cell lb-clock" role="timer" aria-label="현재 시간">
-          <span class="lb-time"><span id="lbTime">--:--:--</span><small>KST</small></span>
-          <span class="lb-date" id="lbDate">날짜 계산 중…</span>
+          <span class="lb-k" id="lbDate">날짜 계산 중…</span>
+          <div class="lb-main">
+            <span class="lb-time"><span id="lbTime">--:--:--</span><small>KST</small></span>
+          </div>
+          <span class="lb-subrow" aria-hidden="true"></span>
         </div>
         <div class="lb-cell lb-today">
           <span class="lb-k">오늘의 운동</span>
@@ -1090,7 +1093,7 @@ body{line-height:1.62}
         <div class="lb-cell lb-next">
           <span class="lb-k">다음 운동</span>
           <div class="lb-main">
-            <span class="lb-v lb-next-v"><span class="lb-badge lb-badge-next" id="lbNextBadge">B</span><span class="lb-daytag" id="lbNextDay">오늘</span><span class="lb-next-time" id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span></span>
+            <span class="lb-v lb-next-v"><span class="lb-daytag" id="lbNextDay">오늘</span><span class="lb-next-time" id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span></span>
           </div>
           <span class="lb-subrow"><span class="lb-count" id="lbCount">--</span></span>
         </div>
@@ -1969,16 +1972,11 @@ body{line-height:1.62}
     if (badge) { badge.textContent = letter; badge.style.background = cy.color; }
     if (name) name.textContent = cy.ko;
     var nw = nextWorkout(t);
-    var nd = $('#lbNextDay'), nn = $('#lbNextName'), nr = $('#lbNextRoom'), nc = $('#lbCount'), nb = $('#lbNextBadge');
+    var nd = $('#lbNextDay'), nn = $('#lbNextName'), nr = $('#lbNextRoom'), nc = $('#lbCount');
     if (nd) nd.textContent = nw.tomorrow ? '내일' : '오늘';
     if (nn) nn.textContent = nw.t;
     if (nr) nr.textContent = nw.room;
     if (nc) nc.textContent = fmtLeft(nw.left);
-    if (nb) {
-      var nextLetter = seqLetter(t.dayIdx + (nw.tomorrow ? 1 : 0)), ncy = CYCLE[nextLetter];
-      nb.textContent = nextLetter;
-      nb.style.background = ncy.color;
-    }
     var key = t.y + '-' + t.m + '-' + t.d;
     if (key !== lastKstDate) { lastKstDate = key; renderAnniv(t); renderDayCount(); }
   }
