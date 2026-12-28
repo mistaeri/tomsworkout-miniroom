@@ -523,6 +523,40 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
   .starter-grid{grid-template-columns:1fr}
 }
 
+/* ---------- 35기 OT 예습 PDF 카드 (board · shelf) ---------- */
+.ot-pdf-card{margin-top:14px;border:1px solid rgba(45,117,176,.3);border-radius:18px;
+  background:linear-gradient(180deg,#F1F8FE,var(--card));padding:14px 15px;box-shadow:0 3px 10px rgba(80,60,30,.05)}
+.ot-pdf-head{display:flex;align-items:center;gap:12px}
+.ot-pdf-ico{flex:none;width:44px;height:44px;border-radius:13px;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 5px 12px rgba(45,117,176,.24)}
+.ot-pdf-txt{min-width:0}
+.ot-pdf-txt h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.ot-pdf-txt p{margin:2px 0 0;font-size:13px;color:var(--ink-2);font-weight:600;line-height:1.4}
+.ot-pdf-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:10px 16px;border-radius:999px;
+  font-weight:800;font-size:14px;line-height:1.2;text-decoration:none;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s,transform .15s}
+.ot-btn--primary{background:var(--blue);color:#fff;border:1.5px solid var(--blue);box-shadow:0 5px 12px rgba(45,117,176,.22)}
+.ot-btn--primary:hover{background:var(--blue-d);border-color:var(--blue-d);transform:translateY(-1px)}
+.ot-btn--ghost{background:#fff;color:var(--blue-d);border:1.5px solid rgba(45,117,176,.45)}
+.ot-btn--ghost:hover{background:var(--blue-soft);border-color:var(--blue)}
+.ot-shelf-card{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 13px;border-radius:14px;border:1px solid rgba(45,117,176,.3);
+  background:linear-gradient(180deg,#F1F8FE,var(--card));min-width:0}
+.ot-shelf-main{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
+.ot-shelf-ico{flex:none;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.ot-shelf-txt{min-width:0}
+.ot-shelf-card .r-name{display:block;font-weight:800;font-size:14px;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.ot-shelf-card .r-sub{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:1px}
+.ot-shelf-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ot-shelf-card .ot-btn{padding:8px 12px;font-size:13px}
+@media (max-width:479px){
+  .ot-shelf-card{align-items:flex-start}
+  .ot-shelf-actions{width:100%}
+  .ot-shelf-card .ot-btn{flex:1}
+}
+
 /* ---------- radio ---------- */
 .radio-stage{text-align:center;padding:24px 18px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 6px 18px rgba(80,60,30,.06)}
 .radio-art{font-size:56px;line-height:1}
@@ -1395,6 +1429,20 @@ body{line-height:1.62}
       </header>
       <p class="p-desc">처음 오신 분들을 위한 한 장 가이드예요. 이미지를 누르면 크게 볼 수 있어요.</p>
 
+      <section class="ot-pdf-card" aria-labelledby="otpdf-board-title">
+        <div class="ot-pdf-head">
+          <span class="ot-pdf-ico" aria-hidden="true">📘</span>
+          <div class="ot-pdf-txt">
+            <h3 id="otpdf-board-title">35기 OT 예습 자료 (PDF 원문)</h3>
+            <p>하루 12~18분, 평생 가는 몸을 만듭니다 · 9쪽</p>
+          </div>
+        </div>
+        <div class="ot-pdf-actions">
+          <a class="ot-btn ot-btn--primary" href="tamseubun_35_ot_preview.pdf" target="_blank" rel="noopener noreferrer">PDF 보기 <span aria-hidden="true">↗</span></a>
+          <a class="ot-btn ot-btn--ghost" href="tamseubun_35_ot_preview.pdf" download="탐습운_35기_OT예습자료_최종.pdf">다운로드 <span aria-hidden="true">⤓</span></a>
+        </div>
+      </section>
+
       <a class="cta cta-kakao" href="https://open.kakao.com/o/gEBYkY0i" target="_blank" rel="noopener noreferrer">
         <span class="ico" aria-hidden="true">💬</span>
         <span><strong>35기 8AM 신입방 오픈채팅 입장</strong><small>신입 인사·궁금한 점은 여기서 바로 물어보세요 — 카카오톡 오픈채팅으로 이동</small></span>
@@ -1511,7 +1559,7 @@ body{line-height:1.62}
       </div>
     </div>
 
-    <!-- ============ 4. 📋 벽 선반 → 출석부 36개 & 기본자료 ============ -->
+    <!-- ============ 4. 📋 벽 선반 → 출석부 36개 & 기본자료 4개 ============ -->
     <div class="panel tone-sage" data-panel="shelf" hidden>
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">📋</span>
@@ -1520,7 +1568,7 @@ body{line-height:1.62}
           <h2 class="p-title" id="pt-shelf">출석부 &amp; 기본자료</h2>
         </div>
       </header>
-      <p class="p-desc">각 기수 출석부 36개 시트와 오리엔테이션·특강 기본자료 3개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
+      <p class="p-desc">각 기수 출석부 36개 시트와 35기 OT 예습 자료·오리엔테이션·특강 기본자료 4개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
 
       <section class="daycount-card" aria-labelledby="dcTitle"><div class="dc-head"><h3 class="dc-title" id="dcTitle">📅 기수별 운동 일수 <small>오늘 기준 자동 계산</small></h3><p class="dc-today" id="dcToday">오늘 날짜 계산 중…</p></div><ul class="dc-grid" id="dcGrid" aria-live="polite"></ul><p class="dc-note">시트 검증일(각 기수 출석체크 시트 첫 운동일 D1) 기준 · 5기·산소방은 확정 기념일 기준 · 1~4기·6기·유럽·미국방은 제외</p></section>
 
@@ -1568,15 +1616,15 @@ body{line-height:1.62}
       </div>
 
       <div class="tabs" role="tablist" aria-label="출석부 구분" data-tabs="shelf">
-        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>39</i></button>
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>40</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g1" data-label="7~16기">7~16기 <i>10</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g2" data-label="17~26기">17~26기 <i>10</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g3" data-label="27~34기">27~34기 <i>8</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g4" data-label="특별반·크루">특별반·크루 <i>8</i></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="docs" data-label="기본자료">기본자료 <i>3</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="docs" data-label="기본자료">기본자료 <i>4</i></button>
       </div>
 
-      <p class="result-note" id="shelfCount" aria-live="polite" data-default="출석부 시트 36개 · 기본자료 3개 · 총 39개 항목 — 검색하거나 기수 탭으로 골라 보세요.">출석부 시트 36개 · 기본자료 3개 · 총 39개 항목 — 검색하거나 기수 탭으로 골라 보세요.</p>
+      <p class="result-note" id="shelfCount" aria-live="polite" data-default="출석부 시트 36개 · 기본자료 4개 · 총 40개 항목 — 검색하거나 기수 탭으로 골라 보세요.">출석부 시트 36개 · 기본자료 4개 · 총 40개 항목 — 검색하거나 기수 탭으로 골라 보세요.</p>
 
       <div class="shelf-list" id="shelfList">
         <section class="shelf-group" data-group="g1"><h3 class="sec-title">출석부 ① · 7~16기</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/154Mu9lnGRVFcOHGvortPs6RlmrmqTF5813wmlmz3z0o/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="7기 출석부 탐습운 7기 출석체크&amp;타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">7기 출석부</span><span class="r-sub">탐습운 7기 출석체크&amp;타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
@@ -1615,7 +1663,7 @@ body{line-height:1.62}
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/13AOxr-NbQdab-IfqAfVB3ugWiEGn4X10LPQ8le0otZc/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="작은산소관 출석부 탐습운 작은산소관 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">작은산소관 출석부</span><span class="r-sub">탐습운 작은산소관</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1_k-ixOAEJqSvup4ISB_v43ojes69qcD5ZbYv8ZmjZRY/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="프라임2 출석부 탐습운 프라임2 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">프라임2 출석부</span><span class="r-sub">탐습운 프라임2</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1xvIZJkaPKQU6jsFok9MCVFyaEtLOSiDDBzD8xLgIhoA/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="프라임3기 출석부 탐습운 프라임3기 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">프라임3기 출석부</span><span class="r-sub">탐습운 프라임3기</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
-        <section class="shelf-group" data-group="docs"><h3 class="sec-title">📚 기본자료 · 오리엔테이션 · 특강 · 워크샵</h3><div class="rows"><a class="shelf-row row" href="https://drive.google.com/file/d/1nIlAkxKmFpWRkHDJ9XitJdHCpMpyilsX/view?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_오리엔테이션_v3_0.pdf PDF 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📄</span><span class="r-main"><span class="r-name">탐습운_오리엔테이션_v3_0.pdf</span><span class="r-sub">기본자료 · PDF</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+        <section class="shelf-group" data-group="docs"><h3 class="sec-title">📚 기본자료 · 오리엔테이션 · 특강 · 워크샵</h3><div class="rows"><div class="shelf-row ot-shelf-card" role="group" aria-labelledby="otpdf-shelf-title" data-cat="docs" data-search="35기 OT 예습 자료 PDF 원문 하루 12~18분 평생 가는 몸을 만듭니다 9쪽 탐습운 오리엔테이션 기본자료"><div class="ot-shelf-main"><span class="ot-shelf-ico" aria-hidden="true">📘</span><span class="ot-shelf-txt"><span class="r-name" id="otpdf-shelf-title">35기 OT 예습 자료 (PDF 원문)</span><span class="r-sub">하루 12~18분, 평생 가는 몸을 만듭니다 · 9쪽</span></span></div><div class="ot-shelf-actions"><a class="ot-btn ot-btn--primary" href="tamseubun_35_ot_preview.pdf" target="_blank" rel="noopener noreferrer">PDF 보기 <span aria-hidden="true">↗</span></a><a class="ot-btn ot-btn--ghost" href="tamseubun_35_ot_preview.pdf" download="탐습운_35기_OT예습자료_최종.pdf">다운로드 <span aria-hidden="true">⤓</span></a></div></div><a class="shelf-row row" href="https://drive.google.com/file/d/1nIlAkxKmFpWRkHDJ9XitJdHCpMpyilsX/view?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_오리엔테이션_v3_0.pdf PDF 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📄</span><span class="r-main"><span class="r-name">탐습운_오리엔테이션_v3_0.pdf</span><span class="r-sub">기본자료 · PDF</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/presentation/d/13raPo-1zdH77o6XYS-rKioOB8BWgtXGD/edit?usp=drivesdk&amp;ouid=109037830742567043811&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_오리엔테이션_v3_0.pptx PPT 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📑</span><span class="r-main"><span class="r-name">탐습운_오리엔테이션_v3_0.pptx</span><span class="r-sub">기본자료 · PPT</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://drive.google.com/file/d/1xmENjptmsDVj0zNoVe2dhnldCBYw0E9l/view?usp=drivesdk" target="_blank" rel="noopener" data-cat="docs" data-search="탐습운_특강_v2_0.pdf PDF 기본자료 워크샵 오리엔테이션 특강"><span class="r-ico" aria-hidden="true">📄</span><span class="r-main"><span class="r-name">탐습운_특강_v2_0.pdf</span><span class="r-sub">기본자료 · PDF</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
       </div>
