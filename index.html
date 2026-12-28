@@ -1091,7 +1091,7 @@ body{line-height:1.62}
         <div class="lb-cell lb-next">
           <span class="lb-k">다음 운동</span>
           <div class="lb-main">
-            <span class="lb-v lb-next-v"><span class="lb-daytag" id="lbNextDay">오늘</span><span class="lb-next-time" id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span></span>
+            <span class="lb-v lb-next-v"><span class="lb-daytag" id="lbNextDay" hidden>내일</span><span class="lb-next-time" id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span></span>
           </div>
           <span class="lb-subrow"><span class="lb-count" id="lbCount">--</span></span>
         </div>
@@ -1971,7 +1971,8 @@ body{line-height:1.62}
     if (name) name.textContent = cy.ko;
     var nw = nextWorkout(t);
     var nd = $('#lbNextDay'), nn = $('#lbNextName'), nr = $('#lbNextRoom'), nc = $('#lbCount');
-    if (nd) nd.textContent = nw.tomorrow ? '내일' : '오늘';
+    /* 「오늘」 칩은 표시하지 않고, 내일로 넘어갈 때만 「내일」 칩 표시 */
+    if (nd) { nd.textContent = nw.tomorrow ? '내일' : ''; nd.hidden = !nw.tomorrow; }
     if (nn) nn.textContent = nw.t;
     if (nr) nr.textContent = nw.room;
     if (nc) nc.textContent = fmtLeft(nw.left);
