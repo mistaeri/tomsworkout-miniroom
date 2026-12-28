@@ -581,21 +581,20 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .livebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   margin:0 0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);
   box-shadow:0 8px 22px rgba(70,56,36,.08);overflow:hidden}
-.lb-cell{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:11px 16px 10px;min-width:0}
+.lb-cell{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:12px 16px;min-width:0}
 .lb-cell + .lb-cell{border-left:1px solid var(--line)}
 .lb-k{display:block;flex:none;height:18px;margin:0 0 6px;font-size:13.5px;font-weight:800;letter-spacing:.02em;color:var(--muted);line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-main{flex:1 1 auto;display:flex;align-items:center;min-height:34px;min-width:0}
-.lb-subrow{flex:none;display:flex;align-items:center;min-height:20px;margin-top:3px;min-width:0}
+.lb-main{flex:none;display:flex;align-items:center;min-height:35px;min-width:0}
 .lb-v{display:block;line-height:1.2;min-width:0}
 .lb-today-v{display:flex;align-items:center;gap:8px;min-width:0}
 .lb-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:10px;
   background:#168A4C;color:#fff;font-size:16.5px;font-weight:800;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums}
 .lb-name{font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-next-v{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
-.lb-daytag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue-d);font-size:12.5px;font-weight:800;line-height:1.35;white-space:nowrap}
+.lb-next-v{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}
+.lb-daytag{display:inline-flex;align-items:center;align-self:center;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue-d);font-size:12.5px;font-weight:800;line-height:1.35;white-space:nowrap}
 #lbNextName{font-size:18.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lb-room{font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
-.lb-count{display:block;font-size:14.5px;font-weight:800;color:var(--blue-d);font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
+.lb-count{display:inline-block;font-size:14.5px;font-weight:800;color:var(--blue-d);font-variant-numeric:tabular-nums;line-height:1.35;white-space:nowrap}
 .lb-people-btn{align-self:center;display:inline-flex;align-items:center;gap:3px;padding:5px 14px;border-radius:999px;
   background:var(--blue);color:#fff;font-weight:800;font-size:18.5px;text-decoration:none;line-height:1.3;white-space:nowrap;
   box-shadow:0 5px 12px rgba(45,117,176,.24);transition:background .15s,transform .15s}
@@ -606,14 +605,11 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 .lbp-unit{font-weight:800}
 .lb-people-btn.has-count .lbp-num{box-shadow:0 0 0 2px rgba(255,244,234,.55)}
 @media (max-width:719px){
-  .livebar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px}
-  .lb-cell{padding:9px 11px 10px}
-  .lb-cell + .lb-cell{border-left:0}
-  .lb-cell:nth-child(2){border-left:1px solid var(--line)}
-  .lb-cell:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line)}
-  .lb-k{height:17px;line-height:17px;margin-bottom:5px;font-size:13px;letter-spacing:.01em}
-  .lb-main{min-height:30px}
-  .lb-subrow{min-height:18px;margin-top:2px}
+  .livebar{grid-template-columns:1fr;border-radius:16px}
+  .lb-cell{padding:9px 12px}
+  .lb-cell + .lb-cell{border-left:0;border-top:1px solid var(--line)}
+  .lb-k{height:17px;line-height:17px;margin-bottom:4px;font-size:13px;letter-spacing:.01em}
+  .lb-main{min-height:28px}
   .lb-badge{width:25px;height:25px;border-radius:8px;font-size:14px}
   .lb-today-v{gap:6px}
   .lb-next-v{gap:5px}
@@ -1160,14 +1156,12 @@ body{line-height:1.62}
           <div class="lb-main">
             <span class="lb-v lb-today-v"><span class="lb-badge" id="lbBadge">L</span><span class="lb-name" id="lbName">Legs · 하체</span></span>
           </div>
-          <span class="lb-subrow" aria-hidden="true"></span>
         </div>
         <div class="lb-cell lb-next">
           <span class="lb-k">다음 운동</span>
           <div class="lb-main">
-            <span class="lb-v lb-next-v"><span class="lb-daytag" id="lbNextDay" hidden>내일</span><span class="lb-next-time" id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span></span>
+            <span class="lb-v lb-next-v"><span class="lb-daytag" id="lbNextDay" hidden>내일</span><span class="lb-next-time" id="lbNextName">--:--</span><span class="lb-room" id="lbNextRoom"></span><span class="lb-count" id="lbCount">--</span></span>
           </div>
-          <span class="lb-subrow"><span class="lb-count" id="lbCount">--</span></span>
         </div>
         <div class="lb-cell lb-people">
           <span class="lb-k">오늘 운동 인원</span>
@@ -1175,7 +1169,6 @@ body{line-height:1.62}
             <a class="lb-people-btn" id="lbPeopleBtn" href="https://tomsworkout-alpha.vercel.app/muscle-room/beta5.html" target="_blank" rel="noopener noreferrer"
                data-people-state="loading" aria-label="실시간 오탐완 — 누르면 근육퀘스트에서 실시간 확인 (새 창)"><span class="lbp-main" id="lbPeopleMain">🔥 실시간 오탐완<b class="lbp-num" id="lbPeopleNum">···</b><span class="lbp-unit" id="lbPeopleUnit">명</span></span></a>
           </div>
-          <span class="lb-subrow" aria-hidden="true"></span>
         </div>
       </section>
 
