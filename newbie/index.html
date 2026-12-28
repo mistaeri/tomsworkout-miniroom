@@ -1232,6 +1232,11 @@ body{line-height:1.62}
   filter:drop-shadow(0 2.5px 2.2px rgba(59,42,24,.32))}
 .minimi--woman{--o:46% 86%}
 .minimi--man,.minimi--kid,.minimi--senior{--o:50% 100%}
+.minimi--senior img{transform:scaleX(-1)}   /* 어르신은 문 쪽(오른쪽)을 바라보도록 좌우반전 */
+/* 어르신 저항밴드 — 문 왼쪽 틈 앵커 → 양손 손잡이(버클) 2곳 · 스프라이트 변환을 매 프레임 그대로 따라가 밴드가 늘고 줄어듦 (2026-12-28) */
+.mm-band{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;overflow:visible;pointer-events:none}
+.mm-band-line{fill:none;stroke:#3a322d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.mm-band-hi{fill:none;stroke:#8f7f72;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transform:translate(-0.35px,-0.95px)}
 .minimi:hover img{filter:brightness(1.05) drop-shadow(0 2.5px 2.6px rgba(59,42,24,.36))}
 .minimi.is-cheer img{filter:brightness(1.08) drop-shadow(0 3px 3.4px rgba(59,42,24,.42))}
 /* B · BBC — 크런치 · 암컬 펌핑 · 덤벨로우 당기기 · 밴드로우 당기기 */
@@ -1492,10 +1497,17 @@ body{line-height:1.62}
 
           <!-- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(요가매트 코어 · 암컬 · 덤벨로우 · 밴드로우) · 오늘의 운동(B/C/L)별 부드러운 동작 · 톡 누르면 응원 말풍선 2.5초 -->
           <div class="minimi-layer" id="minimiLayer" data-workout="B" role="group" aria-label="라운지 미니미 — 오늘의 운동하는 탐습인 친구들 (누르면 응원 한마디)">
+            <!-- 어르신 저항밴드 SVG — 문 왼쪽 틈 클립(944.2,457) → 양손 손잡이(버클) 2곳 · JS가 스프라이트 변환에 맞춰 d 갱신 -->
+            <svg class="mm-band" id="mmBand" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="mm-band-line" data-band-end="far" d="M944.2 457 L889.6 526.8"/>
+              <path class="mm-band-hi" data-band-end="far" d="M944.2 457 L889.6 526.8"/>
+              <path class="mm-band-line" data-band-end="near" d="M944.2 457 L861.2 526.8"/>
+              <path class="mm-band-hi" data-band-end="near" d="M944.2 457 L861.2 526.8"/>
+            </svg>
             <button type="button" class="minimi minimi--woman" data-mm="woman" data-slot="mat" style="--x:48.735%;--y:60.185%;--w:9.8140%;--ar:347/279;--d:-.12s" aria-label="청년 여성 미니미 — 요가매트 위 코어(크런치) · 누르면 응원 한마디"><img src="../minimi/woman.png" width="264" height="212" alt="" draggable="false"></button>
             <button type="button" class="minimi minimi--man" data-mm="man" data-slot="two" style="--x:41.071%;--y:72.487%;--w:5.1786%;--ar:232/399;--d:-.03s" aria-label="청년 남성 미니미 — 아령 이두 컬 · 누르면 응원 한마디"><img src="../minimi/man.png" width="139" height="239" alt="" draggable="false"></button>
             <button type="button" class="minimi minimi--kid" data-mm="kid" data-slot="three" style="--x:52.083%;--y:79.365%;--w:4.0402%;--ar:194/355;--d:-.27s" aria-label="아가 미니미 — 덤벨로우 · 누르면 응원 한마디"><img src="../minimi/kid.png" width="109" height="199" alt="" draggable="false"></button>
-            <button type="button" class="minimi minimi--senior" data-mm="senior" data-slot="door" style="--x:63.988%;--y:58.730%;--w:5.9375%;--ar:280/397;--d:-.18s" aria-label="어르신 미니미 — 저항밴드 로우 · 누르면 응원 한마디"><img src="../minimi/senior.png" width="160" height="226" alt="" draggable="false"></button>
+            <button type="button" class="minimi minimi--senior" data-mm="senior" data-slot="door" style="--x:61.607%;--y:59.788%;--w:5.9375%;--ar:280/397;--d:-.18s" aria-label="어르신 미니미 — 저항밴드 로우 · 누르면 응원 한마디"><img src="../minimi/senior.png" width="160" height="226" alt="" draggable="false"></button>
           </div>
           <div class="mm-pop" id="mmPop" aria-hidden="true"><span class="mm-bub" id="mmPopBub"></span></div>
         </div>
@@ -2811,6 +2823,42 @@ body{line-height:1.62}
         btn._cheerT = setTimeout(function(){ btn.classList.remove('is-cheer'); }, 2500);
       });
     });
+  })();
+
+  /* ---------- 어르신 저항밴드 — 문 왼쪽 틈 앵커 → 양손 손잡이(버클) 2곳 · 스프라이트 변환을 매 프레임 그대로 따라가 밴드가 늘고 줄어듦 (2026-12-28) ---------- */
+  (function initSeniorBand(){
+    var layer = $('#minimiLayer'); if (!layer) return;
+    var svg = $('#mmBand'); if (!svg) return;
+    var btn = $('.minimi--senior', layer); if (!btn) return;
+    var inner = layer.parentNode;
+    var AX = 944.2, AY = 457.0;             /* bg 좌표(viewBox 1344×756) — 문 왼쪽 틈 저항밴드 클립 */
+    var FY = 150 / 226;                      /* 손잡이 버클의 스프라이트 세로 비율 */
+    var AR = 397 / 280;                      /* 스프라이트 높이/너비(--ar) */
+    var ends = [
+      { fx: 0.771875, els: $$('[data-band-end="far"]', svg) },
+      { fx: 0.415625, els: $$('[data-band-end="near"]', svg) }
+    ];
+    var W = parseFloat(btn.style.getPropertyValue('--w')) / 100 || 0.059375;
+    var X = parseFloat(btn.style.getPropertyValue('--x')) / 100 || 0;
+    var Y = parseFloat(btn.style.getPropertyValue('--y')) / 100 || 0;
+    function draw(){
+      var cs = getComputedStyle(btn), m = cs.transform, v = null;
+      if (m && m !== 'none') { var k = m.indexOf('('); if (k >= 0) v = m.slice(k + 1, -1).split(',').map(parseFloat); }
+      var og = (cs.transformOrigin || '').split(' ');
+      var ox = parseFloat(og[0]) || 0, oy = parseFloat(og[1]) || 0;   /* 변환 기준점(50% 100% = 발밑 중앙) */
+      var iw = inner.clientWidth || 1, ih = inner.clientHeight || 1;
+      var bw = W * iw, bh = bw * AR;
+      for (var i = 0; i < ends.length; i++) {
+        var lx = ends[i].fx * bw, ly = FY * bh, px = lx, py = ly;
+        if (v && v.length === 6) { var ux = lx - ox, uy = ly - oy; px = ox + v[0] * ux + v[2] * uy + v[4]; py = oy + v[1] * ux + v[3] * uy + v[5]; }
+        var x = (X * iw + px) * (1344 / iw), y = (Y * ih + py) * (756 / ih);
+        var d = 'M' + AX.toFixed(2) + ' ' + AY.toFixed(2) + ' L' + x.toFixed(2) + ' ' + y.toFixed(2);
+        for (var j = 0; j < ends[i].els.length; j++) ends[i].els[j].setAttribute('d', d);
+      }
+    }
+    function loop(){ draw(); requestAnimationFrame(loop); }
+    draw();
+    requestAnimationFrame(loop);
   })();
   renderMusic();
 
