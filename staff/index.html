@@ -10,7 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="탐습운 라운지 · 코칭·운영진 전용">
 <meta property="og:description" content="코칭·이끔이·운영진 전용 라운지 — 35기 현황 시트 · 바로가기 링크 복사 · OT 예습 PDF · 2027 일정">
-<meta property="og:image" content="https://mistaeri.github.io/tomsworkout-miniroom/bg.png">
+<meta property="og:image" content="https://mistaeri.github.io/tomsworkout-miniroom/og_v2.png?v=20261229">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="탐습운 라운지 운동방 — 통창 너머 바다, 요가매트 위 미니미 4명, 문고리 저항밴드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="탐습운 라운지 · 코칭·운영진 전용">
+<meta name="twitter:description" content="코칭·이끔이·운영진 전용 라운지 — 35기 현황 시트 · 바로가기 링크 복사 · OT 예습 PDF · 2027 일정">
+<meta name="twitter:image" content="https://mistaeri.github.io/tomsworkout-miniroom/og_v2.png?v=20261229">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏅%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../bg.png" as="image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1250,25 +1257,32 @@ body{line-height:1.62}
 .minimi .mm-f2{opacity:0;animation-name:mmF2}
 @keyframes mmF1{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
 @keyframes mmF2{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
-/* 어르신 저항밴드 — 문 왼쪽 틈 앵커(944.2,457) → 양손 손잡이(버클) 2곳 · B(밴드로우) 날에만 표시 · 2프레임 전환에 맞춰 늘고 줄어듦 (2026-12-28) */
+/* 어르신 저항밴드 — 문 왼쪽 틈 앵커(944.2,457) → 양손 손잡이(버클) 2곳 · B(밴드로우) 날은 팽팽하게 당김(2프레임 전환에 맞춰 늘고 줄어듦) · C·L 날은 문고리에 걸어 둔 대기 상태 (2026-12-29) */
 .mm-band{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;overflow:visible;pointer-events:none}
-.minimi-layer:not([data-workout="B"]) .mm-band{display:none}
+.mm-band-grip{fill:none;stroke:#3a322d;stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+/* B(밴드로우) 날 = 문틈 앵커↔어르신 양손 팽팽 · C·L(밴드 안 쓰는 날) = 문고리에 대롱대롱 걸어 둔 대기 상태 (2026-12-29) */
+.mm-band-stretch{display:block}
+.mm-band-hang{display:none}
+.minimi-layer:not([data-workout="B"]) .mm-band-stretch{display:none}
+.minimi-layer:not([data-workout="B"]) .mm-band-hang{display:block}
 .mm-band-line{fill:none;stroke:#3a322d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .mm-band-hi{fill:none;stroke:#8f7f72;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transform:translate(-0.35px,-0.95px)}
 .minimi:hover .mm-f{filter:brightness(1.05) drop-shadow(0 2.5px 2.6px rgba(59,42,24,.36))}
 .minimi.is-cheer .mm-f{filter:brightness(1.08) drop-shadow(0 3px 3.4px rgba(59,42,24,.42))}
 /* 2프레임 교차(프레임당 체류) — B · BBC: 싯업 · 바이셉스 컬 · 덤벨로우 · 문고리 밴드로우 */
-.minimi-layer[data-workout="B"] .minimi--woman{--md:1.35s}
+/* 여자 미니미 위치 — 요가매트 자유면(실측 quad 741,473·800,506·679,573·618,540 · 중심 709.5,523) 중앙 위 · 날짜별 포즈 중심 보정 (2026-12-29) */
+.minimi--woman{--x:42.7052%;--y:60.7253%;--w:13.3929%}
+.minimi-layer[data-workout="B"] .minimi--woman{--md:1.35s;--x:42.7052%;--y:60.7253%}
 .minimi-layer[data-workout="B"] .minimi--man{--md:1.35s}
 .minimi-layer[data-workout="B"] .minimi--sanso{--md:1.35s}
 .minimi-layer[data-workout="B"] .minimi--senior{--md:1.45s}
 /* C · CST: 체스트 프레스(폼롤러 받침) · 숄더 프레스 · 무릎 푸시업 · 트라이셉스 킥백 */
-.minimi-layer[data-workout="C"] .minimi--woman{--md:1.5s}
+.minimi-layer[data-workout="C"] .minimi--woman{--md:1.5s;--x:43.1083%;--y:60.7253%}
 .minimi-layer[data-workout="C"] .minimi--man{--md:1.4s}
 .minimi-layer[data-workout="C"] .minimi--sanso{--md:1.45s}
 .minimi-layer[data-workout="C"] .minimi--senior{--md:1.4s}
 /* L · Legs: 사이드런지 스트레칭(한 프레임 4.2초 지그시 유지 · 거의 부동자세) · 스쿼트 v3(조금 천천히 2.1초) · 클린 런지 · 카프 레이즈 */
-.minimi-layer[data-workout="L"] .minimi--woman{--md:4.2s}
+.minimi-layer[data-workout="L"] .minimi--woman{--md:4.2s;--x:45.0459%;--y:59.7994%}
 .minimi-layer[data-workout="L"] .minimi--man{--md:2.1s}
 .minimi-layer[data-workout="L"] .minimi--sanso{--md:1.45s}
 .minimi-layer[data-workout="L"] .minimi--senior{--md:1.45s}
@@ -1617,14 +1631,30 @@ body{line-height:1.62}
 
           <!-- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(여성 · 남성 · 산소 · 어르신) · 12동작 2프레임 스프라이트(투명 PNG) · 오늘의 운동 B/C/L별 동작 자동 연동 · 톡 누르면 응원 말풍선 2.5초 -->
           <div class="minimi-layer" id="minimiLayer" data-workout="B" role="group" aria-label="라운지 미니미 — 오늘의 운동하는 탐습인 친구들 (누르면 응원 한마디)">
-            <!-- 어르신 저항밴드 SVG — 문 왼쪽 틈 클립(944.2,457) → 양손 손잡이(버클) 2곳 · B(밴드로우) 날에만 표시, JS가 2프레임 전환에 맞춰 d 갱신 -->
+            <!-- 어르신 저항밴드 SVG — B(밴드로우) 날: 문 왼쪽 틈 클립(944.2,457) → 양손 손잡이(버클) 2곳(JS가 2프레임 전환에 맞춰 d 갱신) · C·L 날: 문고리에 걸어 둔 대기 상태 (2026-12-29) -->
             <svg class="mm-band" id="mmBand" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path class="mm-band-line" data-band-end="a" d="M944.2 457 L979.25 570.0"/>
-              <path class="mm-band-hi" data-band-end="a" d="M944.2 457 L979.25 570.0"/>
-              <path class="mm-band-line" data-band-end="b" d="M944.2 457 L993.75 567.0"/>
-              <path class="mm-band-hi" data-band-end="b" d="M944.2 457 L993.75 567.0"/>
+              <!-- B(밴드로우) 날: 문틈 앵커(944.2,457) → 어르신 양손 손잡이(버클) 2곳 · JS가 2프레임 전환에 맞춰 d 갱신 -->
+              <g class="mm-band-stretch">
+                <path class="mm-band-line" data-band-end="a" d="M944.2 457 L979.25 570.0"/>
+                <path class="mm-band-hi" data-band-end="a" d="M944.2 457 L979.25 570.0"/>
+                <path class="mm-band-line" data-band-end="b" d="M944.2 457 L993.75 567.0"/>
+                <path class="mm-band-hi" data-band-end="b" d="M944.2 457 L993.75 567.0"/>
+              </g>
+              <!-- C·L(저항밴드 안 쓰는 날): 문고리에 걸어 둔 대기 상태 — 문 위로 늘어뜨린 밴드와 아래로 대롱대롱한 손잡이 2개 (2026-12-29) -->
+              <g class="mm-band-hang">
+                <path class="mm-band-hi" d="M1004.8 450.0 Q1012 435.5 1019.2 450.0"/>
+                <path class="mm-band-hi" d="M1004.8 450.0 C1001.5 474 998.5 498 1000 520"/>
+                <path class="mm-band-hi" d="M1019.2 450.0 C1022.5 476 1025.5 502 1023.5 523"/>
+                <path class="mm-band-line" d="M1004.8 450.0 Q1012 435.5 1019.2 450.0"/>
+                <path class="mm-band-line" d="M1004.8 450.0 C1001.5 474 998.5 498 1000 520"/>
+                <path class="mm-band-line" d="M1019.2 450.0 C1022.5 476 1025.5 502 1023.5 523"/>
+                <path class="mm-band-line" d="M994.5 520.5 L992.5 531 Q992.2 534.6 995.8 534.8 L1003.6 535.2 Q1007.4 535.3 1007.6 531.6 L1005.5 520.5"/>
+                <path class="mm-band-grip" d="M994.6 520.5 L1005.4 520.5"/>
+                <path class="mm-band-line" d="M1018 523.5 L1016 534 Q1015.7 537.6 1019.3 537.8 L1027.1 538.2 Q1030.9 538.3 1031.1 534.6 L1029 523.5"/>
+                <path class="mm-band-grip" d="M1018.1 523.5 L1028.9 523.5"/>
+              </g>
             </svg>
-            <button type="button" class="minimi minimi--woman" data-mm="woman" data-slot="mat" style="--x:45.536%;--y:59.392%;--w:16.0714%;--ar:432/226;--d:-.12s" aria-label="청년 여성 미니미 — 싯업 · 체스트 프레스 · 사이드런지 스트레칭 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/woman_B_1.png" width="432" height="226" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/woman_B_2.png" width="432" height="226" alt="" draggable="false"></button>
+            <button type="button" class="minimi minimi--woman" data-mm="woman" data-slot="mat" style="--ar:432/226;--d:-.12s" aria-label="청년 여성 미니미 — 싯업 · 체스트 프레스 · 사이드런지 스트레칭 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/woman_B_1.png" width="432" height="226" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/woman_B_2.png" width="432" height="226" alt="" draggable="false"></button>
             <button type="button" class="minimi minimi--man" data-mm="man" data-slot="two" style="--x:39.621%;--y:72.288%;--w:7.8125%;--ar:210/251;--d:-.03s" aria-label="청년 남성 미니미 — 바이셉스 컬 · 숄더 프레스 · 스쿼트 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/man_B_1.png" width="210" height="251" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/man_B_2.png" width="210" height="251" alt="" draggable="false"></button>
             <button type="button" class="minimi minimi--sanso" data-mm="sanso" data-slot="three" style="--x:47.452%;--y:78.108%;--w:10.0074%;--ar:269/219;--d:-.27s" aria-label="산소 미니미 — 덤벨로우 · 무릎 푸시업 · 클린 런지 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/sanso_B_1.png" width="269" height="219" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/sanso_B_2.png" width="269" height="219" alt="" draggable="false"></button>
             <button type="button" class="minimi minimi--senior" data-mm="senior" data-slot="door" style="--x:67.169%;--y:66.931%;--w:7.0312%;--ar:189/216;--d:-.18s" aria-label="어르신 미니미 — 문고리 밴드로우 · 트라이셉스 킥백 · 카프 레이즈 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/senior_B_1.png" width="189" height="216" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/senior_B_2.png" width="189" height="216" alt="" draggable="false"></button>
