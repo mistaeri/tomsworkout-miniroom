@@ -1224,7 +1224,7 @@ body{line-height:1.62}
   .site-head .lead{margin-top:6px}
 }
 
-/* ---------- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(여성 · 남성 · 산소 · 어르신) · 12동작 2프레임 스프라이트(투명 PNG) · 오늘의 운동(B/C/L)별 동작 자동 연동 (2026-12-28 최종) ---------- */
+/* ---------- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(청년 여성 2 · 산소 · 어르신 = 남 2 · 여 2) · 12동작 2프레임 스프라이트(투명 PNG) · 오늘의 운동(B/C/L)별 동작 자동 연동 (2026-12-28 최종 · 2026-12-30 남자→여자 교체·L날 스텝박스 카프레이즈·스트레칭 30초 전환) ---------- */
 .minimi-layer{position:absolute;inset:0;z-index:7;pointer-events:none}
 .minimi{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ar);
   margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;z-index:1;line-height:0;
@@ -1244,6 +1244,8 @@ body{line-height:1.62}
 .mm-band-hang{display:none}
 .minimi-layer:not([data-workout="B"]) .mm-band-stretch{display:none}
 .minimi-layer:not([data-workout="B"]) .mm-band-hang{display:block}
+/* L 날은 어르신이 문 앞 스텝박스 카프 레이즈(손으로 문을 짚음)라 문틈에 걸어 둔 밴드 대기 상태가 머리 뒤로 겹쳐 보임 → L 날만 문틈 밴드 숨김 (2026-12-30) */
+.minimi-layer[data-workout="L"] .mm-band{display:none}
 .mm-band-line{fill:none;stroke:#3a322d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .mm-band-hi{fill:none;stroke:#8f7f72;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transform:translate(-0.35px,-0.95px)}
 .minimi:hover .mm-f{filter:brightness(1.05) drop-shadow(0 2.5px 2.6px rgba(59,42,24,.36))}
@@ -1260,11 +1262,12 @@ body{line-height:1.62}
 .minimi-layer[data-workout="C"] .minimi--man{--md:1.4s}
 .minimi-layer[data-workout="C"] .minimi--sanso{--md:1.45s}
 .minimi-layer[data-workout="C"] .minimi--senior{--md:1.4s}
-/* L · Legs: 사이드런지 스트레칭(한 프레임 4.2초 지그시 유지 · 거의 부동자세) · 스쿼트 v3(조금 천천히 2.1초) · 클린 런지 · 카프 레이즈 */
-.minimi-layer[data-workout="L"] .minimi--woman{--md:4.2s;--x:45.0459%;--y:59.7994%}
+/* L · Legs: 사이드런지 스트레칭(한 자세로 거의 멈춰 30초 유지 → 30초마다 반대쪽 자세로 전환 · 한 주기 60초) · 여자 스쿼트 v3(2.1초) · 클린 런지 · 문 앞 스텝박스 카프 레이즈 */
+.minimi-layer[data-workout="L"] .minimi--woman{--md:60s;--x:45.0459%;--y:59.7994%}
 .minimi-layer[data-workout="L"] .minimi--man{--md:2.1s}
 .minimi-layer[data-workout="L"] .minimi--sanso{--md:1.45s}
-.minimi-layer[data-workout="L"] .minimi--senior{--md:1.45s}
+/* L 날 어르신 — 문 앞 가로 스텝박스에 앞꿈치를 걸치고 양손바닥을 문에 짚은 채 뒤꿈치만 카프 레이즈(프레임1 내림~스트레치 / 프레임2 올림~까치발) · 스텝박스가 스프라이트에 함께 들어 있어 L 날에만 슬롯 위치·비율을 바꿔 단다 (2026-12-30 v2 정밀 수정) */
+.minimi-layer[data-workout="L"] .minimi--senior{--md:1.45s;--x:69.1964% !important;--y:56.6138% !important;--w:5.6548% !important;--ar:76/138 !important}
 /* 응원 말풍선 — 톡 누르면 2.5초 떴다가 사라짐 (핫스팟·핀 위에 뜨도록 별도 레이어 z3) */
 .mm-pop{position:absolute;left:0;top:0;z-index:8;pointer-events:none}
 .mm-bub{position:absolute;left:0;top:0;pointer-events:none;opacity:0;
@@ -1620,7 +1623,7 @@ body{line-height:1.62}
           <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="3단 서랍장 · 문 저항밴드 — 추천 운동템 고르는 기준 열기" style="--x:67.52%;--y:61.18%;--w:9.30%;--h:17.06%"><span class="breath" aria-hidden="true"></span></button>
           <button type="button" class="hotspot" data-drawer="gear" aria-haspopup="dialog" aria-label="덤벨 트리 · 바닥 덤벨 — 추천 운동템 고르는 기준 열기" style="--x:60.34%;--y:77.71%;--w:13.54%;--h:15.74%"><span class="breath" aria-hidden="true"></span><span class="bubble bubble--down" aria-hidden="true">🥤 추천 운동템</span><span class="pin" aria-hidden="true">🥤</span></button>
 
-          <!-- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(여성 · 남성 · 산소 · 어르신) · 12동작 2프레임 스프라이트(투명 PNG) · 오늘의 운동 B/C/L별 동작 자동 연동 · 톡 누르면 응원 말풍선 2.5초 -->
+          <!-- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(청년 여성 · 청년 여성 · 산소 · 어르신 = 남 2 · 여 2) · 12동작 2프레임 스프라이트(투명 PNG) · 오늘의 운동 B/C/L별 동작 자동 연동 · 톡 누르면 응원 말풍선 2.5초 -->
           <div class="minimi-layer" id="minimiLayer" data-workout="B" role="group" aria-label="라운지 미니미 — 오늘의 운동하는 탐습인 친구들 (누르면 응원 한마디)">
             <!-- 어르신 저항밴드 SVG — B(밴드로우) 날: 문 왼쪽 틈 클립(944.2,457) → 양손 손잡이(버클) 2곳(JS가 2프레임 전환에 맞춰 d 갱신) · C·L 날: 왼쪽 문틈 앵커(944.2,457)에 걸어 둔 대기 상태 (2026-12-29 v3) -->
             <svg class="mm-band" id="mmBand" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -1646,9 +1649,9 @@ body{line-height:1.62}
               </g>
             </svg>
             <button type="button" class="minimi minimi--woman" data-mm="woman" data-slot="mat" style="--ar:432/226;--d:-.12s" aria-label="청년 여성 미니미 — 싯업 · 체스트 프레스 · 사이드런지 스트레칭 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/woman_B_1.png" width="432" height="226" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/woman_B_2.png" width="432" height="226" alt="" draggable="false"></button>
-            <button type="button" class="minimi minimi--man" data-mm="man" data-slot="two" style="--x:39.621%;--y:72.288%;--w:7.8125%;--ar:210/251;--d:-.03s" aria-label="청년 남성 미니미 — 바이셉스 컬 · 숄더 프레스 · 스쿼트 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/man_B_1.png" width="210" height="251" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/man_B_2.png" width="210" height="251" alt="" draggable="false"></button>
+            <button type="button" class="minimi minimi--man" data-mm="man" data-slot="two" style="--x:40.4023%;--y:75.6081%;--w:6.25%;--ar:210/251;--d:-.03s" aria-label="청년 여성 미니미 — 바이셉스 컬 · 숄더 프레스 · 스쿼트 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/man_B_1.png" width="210" height="251" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/man_B_2.png" width="210" height="251" alt="" draggable="false"></button>
             <button type="button" class="minimi minimi--sanso" data-mm="sanso" data-slot="three" style="--x:47.452%;--y:78.108%;--w:10.0074%;--ar:269/219;--d:-.27s" aria-label="산소 미니미 — 덤벨로우 · 무릎 푸시업 · 클린 런지 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/sanso_B_1.png" width="269" height="219" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/sanso_B_2.png" width="269" height="219" alt="" draggable="false"></button>
-            <button type="button" class="minimi minimi--senior" data-mm="senior" data-slot="door" style="--x:67.169%;--y:66.931%;--w:7.0312%;--ar:189/216;--d:-.18s" aria-label="어르신 미니미 — 문고리 밴드로우 · 트라이셉스 킥백 · 카프 레이즈 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/senior_B_1.png" width="189" height="216" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/senior_B_2.png" width="189" height="216" alt="" draggable="false"></button>
+            <button type="button" class="minimi minimi--senior" data-mm="senior" data-slot="door" style="--x:67.169%;--y:66.931%;--w:7.0312%;--ar:189/216;--d:-.18s" aria-label="어르신 미니미 — 문고리 밴드로우 · 트라이셉스 킥백 · 스텝박스 카프 레이즈 (누르면 응원 한마디)"><img class="mm-f mm-f1" src="../minimi_v2/senior_B_1.png" width="189" height="216" alt="" draggable="false"><img class="mm-f mm-f2" src="../minimi_v2/senior_B_2.png" width="189" height="216" alt="" draggable="false"></button>
           </div>
           <div class="mm-pop" id="mmPop" aria-hidden="true"><span class="mm-bub" id="mmPopBub"></span></div>
         </div>
@@ -1770,7 +1773,7 @@ body{line-height:1.62}
         <div class="starter-card"><h4>📱 필수 앱 3종</h4><div class="app-chips"><span class="app-chip">Zoom</span><span class="app-chip">Google Sheets</span><span class="app-chip">Interval Timer</span></div><p class="st-tip">📱 아이폰은 최초 접속 시 <b>“사파리에서 열기”</b> 안내가 나와요.</p><p class="st-tip">🏷 이름 규칙 — <b>카톡 · Zoom · 출석시트 이름만 입력</b> (닉네임 불가)</p></div>
         <a class="starter-card starter-link" href="https://www.instagram.com/p/DLYoPInzvWx/?igsh=emNjcXc2eDJuZXJr" target="_blank" rel="noopener noreferrer"><h4>📸 탐습운 가이드 (인스타그램)</h4><p class="st-sub">처음 오신 분을 위한 탐습운 가이드 보기</p><span class="st-go">인스타그램에서 보기 ↗</span></a>
       </div>
-      <section class="b35-card" aria-labelledby="b35Title"><h4 id="b35Title">🌱 35기 50일 챌린지 안내</h4><div class="b35-period"><b>1월 1일 ~ 2월 19일</b> (50일간) · 매일 <b>8:00AM (KST)</b></div><ul class="sf-list"><li><b>이름 통일</b> — 카톡 · Zoom · 출석시트 <b>이름만</b> 입력 (닉네임 불가)</li><li><b>출석 기준</b> — 50일 모두 출석 / 부득이 불참 시 <b>5회 이내</b> 당일 자정까지 운동 인증영상 업로드 시 인정 <span class="sf-eg">(하루라도 빠지면 탈락·퇴장)</span></li><li><b>완주 후 안내</b> — 정식 <b>35기</b> → 2월 말까지 같은 시간 신입방 줌 유지 → <b>3월부터</b> 다른 기수와 통합방·다양한 시간대 줌 오픈</li><li><b>사진·영상 활용 안내</b> — 오픈채팅방 운동 사진·영상은 향후 탐스쿨 공식 인스타 스토리·릴스 등 콘텐츠로 활용될 수 있어요.</li></ul></section>
+      <section class="b35-card" aria-labelledby="b35Title"><h4 id="b35Title">🌱 35기 50일 챌린지 안내</h4><div class="b35-period"><b>1월 1일 ~ 2월 19일</b> (50일간) · 매일 <b>8:00AM (KST)</b></div><ul class="sf-list"><li><b>이름 통일</b> — 카톡 · Zoom · 출석시트 <b>이름만</b> 입력 (닉네임 불가)</li><li><b>출석 기준</b> — 50일 모두 출석 / 부득이 불참 시 <b>8회 이내</b> 당일 자정까지 운동 인증영상 업로드 시 인정 <span class="sf-eg">(하루라도 빠지면 탈락·퇴장)</span></li><li><b>완주 후 안내</b> — 정식 <b>35기</b> → 2월 말까지 같은 시간 신입방 줌 유지 → <b>3월부터</b> 다른 기수와 통합방·다양한 시간대 줌 오픈</li><li><b>사진·영상 활용 안내</b> — 오픈채팅방 운동 사진·영상은 향후 탐스쿨 공식 인스타 스토리·릴스 등 콘텐츠로 활용될 수 있어요.</li></ul></section>
       <section class="sf-card" aria-labelledby="sfTitle"><h4 id="sfTitle">🍬 첫 필수 과제 — “Sugar-Free Home” 만들기 <span class="sf-share">+ 폐기 인증샷 공유</span> <span class="sf-due">12월 말까지 필수!</span></h4><ul class="sf-list"><li><b>고체 음식</b> — 1회 섭취량 총 중량의 <b>10% 이상</b> 당류면 폐기 <span class="sf-eg">(예: 50g 중 5g 이상 · 기준치 %가 아닌 절대 당 함량 g 기준)</span></li><li><b>액체 음료</b> — 1병(또는 1팩) 기준 <b>당 3g 이상</b> 폐기 <span class="sf-eg">(단, 우유 예외)</span></li><li><b>양념류(요리용)</b> — 폐기 대상 아님, 사용량 최소화</li><li><b>폐기할 제품이 없으면</b> 직접 확인한 영양성분표 인증샷 공유</li></ul></section>
 
       <h3 class="sec-title">📣 모집 포스터</h3>
@@ -1871,7 +1874,7 @@ body{line-height:1.62}
       </div>
     </div>
 
-    <!-- ============ 4. 📋 벽 선반 → 출석부 36개 & 기본자료 4개 ============ -->
+    <!-- ============ 4. 📋 벽 선반 → 출석부 37개 & 기본자료 4개 ============ -->
     <div class="panel tone-sage" data-panel="shelf" hidden>
       <header class="p-head">
         <span class="p-emoji" aria-hidden="true">📋</span>
@@ -1880,7 +1883,7 @@ body{line-height:1.62}
           <h2 class="p-title" id="pt-shelf">출석부 &amp; 기본자료</h2>
         </div>
       </header>
-      <p class="p-desc">각 기수 출석부 36개 시트와 35기 OT 예습 자료·오리엔테이션·특강 기본자료 4개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
+      <p class="p-desc">각 기수 출석부 37개 시트와 35기 OT 예습 자료·오리엔테이션·특강 기본자료 4개예요. 검색하거나 기수 탭으로 찾아보세요.</p>
 
       <section class="daycount-card" aria-labelledby="dcTitle"><div class="dc-head"><h3 class="dc-title" id="dcTitle">📅 기수별 운동 일수 <small>오늘 기준 자동 계산</small></h3><p class="dc-today" id="dcToday">오늘 날짜 계산 중…</p></div><ul class="dc-grid" id="dcGrid" aria-live="polite"></ul><p class="dc-note">시트 검증일(각 기수 출석체크 시트 첫 운동일 D1) 기준 · 5기·산소방은 확정 기념일 기준 · 1~4기·6기·유럽·미국방은 제외</p></section>
 
@@ -1928,15 +1931,15 @@ body{line-height:1.62}
       </div>
 
       <div class="tabs" role="tablist" aria-label="출석부 구분" data-tabs="shelf">
-        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>40</i></button>
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="all" data-label="전체">전체 <i>41</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g1" data-label="7~16기">7~16기 <i>10</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g2" data-label="17~26기">17~26기 <i>10</i></button>
-        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g3" data-label="27~34기">27~34기 <i>8</i></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g3" data-label="27~35기">27~35기 <i>9</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="g4" data-label="특별반·크루">특별반·크루 <i>8</i></button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-tab="docs" data-label="기본자료">기본자료 <i>4</i></button>
       </div>
 
-      <p class="result-note" id="shelfCount" aria-live="polite" data-default="출석부 시트 36개 · 기본자료 4개 · 총 40개 항목 — 검색하거나 기수 탭으로 골라 보세요.">출석부 시트 36개 · 기본자료 4개 · 총 40개 항목 — 검색하거나 기수 탭으로 골라 보세요.</p>
+      <p class="result-note" id="shelfCount" aria-live="polite" data-default="출석부 시트 37개 · 기본자료 4개 · 총 41개 항목 — 검색하거나 기수 탭으로 골라 보세요.">출석부 시트 37개 · 기본자료 4개 · 총 41개 항목 — 검색하거나 기수 탭으로 골라 보세요.</p>
 
       <div class="shelf-list" id="shelfList">
         <section class="shelf-group" data-group="g1"><h3 class="sec-title">출석부 ① · 7~16기</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/154Mu9lnGRVFcOHGvortPs6RlmrmqTF5813wmlmz3z0o/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g1" data-search="7기 출석부 탐습운 7기 출석체크&amp;타임키퍼 출석부 ① · 7~16기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">7기 출석부</span><span class="r-sub">탐습운 7기 출석체크&amp;타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
@@ -1959,14 +1962,15 @@ body{line-height:1.62}
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1sgJX6cQzjZkAhPohx_iso8MjxaYkznRdiijmQC3EqCE/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="24기 출석부 탐습운 24기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">24기 출석부</span><span class="r-sub">탐습운 24기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1MivLexbHZplZuLVrbDcsARuvpDhrg8qmtyPv0LFM4pk/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="25기 출석부 탐습운 25기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">25기 출석부</span><span class="r-sub">탐습운 25기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1A8PT1DQ6xWRIxW_Zdb0PlEktFpyBGi99LhFo5qz6gmM/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g2" data-search="26기 출석부 탐습운 26기 출석체크 &amp; 타임키퍼 출석부 ② · 17~26기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">26기 출석부</span><span class="r-sub">탐습운 26기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
-        <section class="shelf-group" data-group="g3"><h3 class="sec-title">출석부 ③ · 27~34기</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1iC5flD92SbXo7vYzcj0J7ykk_Q0mB97c-9XwUB_WYpI/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="27기 출석부 탐습운 27기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">27기 출석부</span><span class="r-sub">탐습운 27기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1I6VAxumwienZqWlXzO2s7bmdL9lKgo4D9D4z-nfB_vU/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="28기 출석부 탐습운 28기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">28기 출석부</span><span class="r-sub">탐습운 28기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/11nCJmR2zOBDcSMdFLo7loNFvvya6T2-HMbGjcyv5dOI/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="29기 출석부 💪탐습운 29기 출석체크 및 타임키퍼⏱️ 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">29기 출석부</span><span class="r-sub">💪탐습운 29기 출석체크 및 타임키퍼⏱️</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1BKNy4hQtVuVCy9iGxavEM-p37Y0s_wfuc3irY6Ja9bg/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="30기 출석부 탐습운 30기 출석체크 및 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">30기 출석부</span><span class="r-sub">탐습운 30기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1bWOFcH2KqsE5D5du84pHYcJHs9dkSscUaYC-VG_auu8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="31기 출석부 탐습운 31기 출석체크 및 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">31기 출석부</span><span class="r-sub">탐습운 31기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1syHlU-U0Yh4jl6haTmeLi_Nvi8Qngm6xwa_NFtz0mw4/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="32기 출석부 탐습운 32기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">32기 출석부</span><span class="r-sub">탐습운 32기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1HuFqKvavv_x3oPA53CRB-2oUBQFc_IWcqpekwZWRwN8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="33기 출석부 탐습운 33기 출석체크 및 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">33기 출석부</span><span class="r-sub">탐습운 33기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
-<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1j9qteGz9BYN6ayZW6TadCiJDMWnlSaJhDOzwFqASD6w/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="34기 출석부 탐습운 34기 출석체크 및 타임키퍼 출석부 ③ · 27~34기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">34기 출석부</span><span class="r-sub">탐습운 34기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
+        <section class="shelf-group" data-group="g3"><h3 class="sec-title">출석부 ③ · 27~35기</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1iC5flD92SbXo7vYzcj0J7ykk_Q0mB97c-9XwUB_WYpI/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="27기 출석부 탐습운 27기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">27기 출석부</span><span class="r-sub">탐습운 27기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1I6VAxumwienZqWlXzO2s7bmdL9lKgo4D9D4z-nfB_vU/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="28기 출석부 탐습운 28기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">28기 출석부</span><span class="r-sub">탐습운 28기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/11nCJmR2zOBDcSMdFLo7loNFvvya6T2-HMbGjcyv5dOI/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="29기 출석부 💪탐습운 29기 출석체크 및 타임키퍼⏱️ 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">29기 출석부</span><span class="r-sub">💪탐습운 29기 출석체크 및 타임키퍼⏱️</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1BKNy4hQtVuVCy9iGxavEM-p37Y0s_wfuc3irY6Ja9bg/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="30기 출석부 탐습운 30기 출석체크 및 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">30기 출석부</span><span class="r-sub">탐습운 30기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1bWOFcH2KqsE5D5du84pHYcJHs9dkSscUaYC-VG_auu8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="31기 출석부 탐습운 31기 출석체크 및 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">31기 출석부</span><span class="r-sub">탐습운 31기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1syHlU-U0Yh4jl6haTmeLi_Nvi8Qngm6xwa_NFtz0mw4/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="32기 출석부 탐습운 32기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">32기 출석부</span><span class="r-sub">탐습운 32기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1HuFqKvavv_x3oPA53CRB-2oUBQFc_IWcqpekwZWRwN8/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="33기 출석부 탐습운 33기 출석체크 및 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">33기 출석부</span><span class="r-sub">탐습운 33기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1j9qteGz9BYN6ayZW6TadCiJDMWnlSaJhDOzwFqASD6w/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="34기 출석부 탐습운 34기 출석체크 및 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">34기 출석부</span><span class="r-sub">탐습운 34기 출석체크 및 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
+<a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/15uoc7uvp59RSu-gRRi2QajziOY5eG31A3_LABfCLHw0/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g3" data-search="35기 출석부 탐습운 35기 출석체크 &amp; 타임키퍼 출석부 ③ · 27~35기"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">35기 출석부</span><span class="r-sub">탐습운 35기 출석체크 &amp; 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a></div></section>
         <section class="shelf-group" data-group="g4"><h3 class="sec-title">출석부 ④ · 특별반·크루</h3><div class="rows"><a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1E0kCc0H6iDjr1AUU-pd5JS7Y1CVme2GHrftEOCb2ttM/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="MARA:TOM 출석체크 MARA:TOM 출석체크 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">MARA:TOM 출석체크</span><span class="r-sub">MARA:TOM 출석체크</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1h1OX5Ut_O3xqFaiGNCXxunvty5X1rb7Lx9XRaimJ1zM/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="개근 리스트 탐습운 개근 리스트 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">개근 리스트</span><span class="r-sub">탐습운 개근 리스트</span></span><span class="r-go" aria-hidden="true">↗</span></a>
 <a class="shelf-row row" href="https://docs.google.com/spreadsheets/d/1eCxOu_FTS5HQJryBhw6rz7lld60YIoAlAPei00sLme4/edit?usp=drivesdk" target="_blank" rel="noopener" data-cat="g4" data-search="끊끊5기 출석부 탐습운 끊끊5기 출석체크 타임키퍼 출석부 ④ · 특별반·크루"><span class="r-ico" aria-hidden="true">📊</span><span class="r-main"><span class="r-name">끊끊5기 출석부</span><span class="r-sub">탐습운 끊끊5기 출석체크 타임키퍼</span></span><span class="r-go" aria-hidden="true">↗</span></a>
@@ -3313,7 +3317,7 @@ body{line-height:1.62}
     layer.setAttribute('data-workout', cur);
     setMinimiSprites(layer, cur);
     setTimeout(function(){ try { preloadMinimi(layer, cur); } catch (e) {} }, 1200);
-    var MOVE_CHEER = {"B": {"mat": ["싯업! 손이 무릎까지!", "복근 힘으로 쭉 올라와요!"], "two": ["암컬! 흔들지 말고!", "이두 조이기! 하나 둘!"], "three": ["덤벨로우! 등으로 당겨!", "산소도 등 운동! 당겨!"], "door": ["밴드로우! 등짝 모아!", "팔꿈치 뒤로 쭉 당겨!"]}, "C": {"mat": ["체스트 프레스! 폼롤러 딱 받치고!", "가슴 위로 쭉 밀어 올려!"], "two": ["숄더 프레스! 머리 위로 번쩍!", "어깨로 밀어 올려요!"], "three": ["푸시업! 엉덩이 안 처지게!", "산소도 힘내서 푸시업!"], "door": ["킥백! 팔 뒤로 쭉 펴!", "위팔 고정하고 삼두 집중!"]}, "L": {"mat": ["스트레칭! 허벅지 안쪽 쭉!", "천천히 늘려 줘요!"], "two": ["스쿼트! 허벅지 수평까지!", "덤벨 앞으로 쭉!"], "three": ["런지! 앞무릎 90도!", "산소랑 같이 한 발 앞으로!"], "door": ["카프 레이즈! 까치발 쭉!", "종아리 힘! 천천히 올라와!"]}};
+    var MOVE_CHEER = {"B": {"mat": ["싯업! 손이 무릎까지!", "복근 힘으로 쭉 올라와요!"], "two": ["암컬! 흔들지 말고!", "이두 조이기! 하나 둘!"], "three": ["덤벨로우! 등으로 당겨!", "산소도 등 운동! 당겨!"], "door": ["밴드로우! 등짝 모아!", "팔꿈치 뒤로 쭉 당겨!"]}, "C": {"mat": ["체스트 프레스! 폼롤러 딱 받치고!", "가슴 위로 쭉 밀어 올려!"], "two": ["숄더 프레스! 머리 위로 번쩍!", "어깨로 밀어 올려요!"], "three": ["푸시업! 엉덩이 안 처지게!", "산소도 힘내서 푸시업!"], "door": ["킥백! 팔 뒤로 쭉 펴!", "위팔 고정하고 삼두 집중!"]}, "L": {"mat": ["스트레칭! 허벅지 안쪽 쭉!", "천천히 늘려 줘요!"], "two": ["스쿼트! 허벅지 수평까지!", "덤벨 앞으로 쭉!"], "three": ["런지! 앞무릎 90도!", "산소랑 같이 한 발 앞으로!"], "door": ["스텝박스 카프 레이즈! 뒷꿈치 쭉!", "종아리 힘! 천천히 올려요!"]}};
     $$('.minimi', layer).forEach(function(btn){
       btn.addEventListener('click', function(){
         var cur = layer.getAttribute('data-workout') || 'B';
