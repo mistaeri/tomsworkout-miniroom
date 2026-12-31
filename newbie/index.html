@@ -1248,13 +1248,18 @@ body{line-height:1.62}
 .minimi-layer[data-workout="L"] .mm-band{display:none}
 .mm-band-line{fill:none;stroke:#3a322d;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .mm-band-hi{fill:none;stroke:#8f7f72;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transform:translate(-0.35px,-0.95px)}
+/* 거꾸로 Y자 저항밴드 (2026-12-31) — 문틈 앵커 → 분기점까지 한 줄(몸통, 살짝 도톰 · 하이라이트도 같이 도톰) · 분기점에 작은 매듭(원) · 분기점 → 손잡이 버클 2곳까지 두 줄 */
+.mm-band-trunk{fill:none;stroke:#3a322d;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.mm-band-trunk-hi{fill:none;stroke:#8f7f72;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.62;transform:translate(-0.5px,-1.1px)}
+.mm-band-knot{fill:#3a322d;stroke:#3a322d;stroke-width:.6}
+.mm-band-knot-hi{fill:#8f7f72;opacity:.7;transform:translate(-0.6px,-1.1px)}
 .minimi:hover .mm-f{filter:brightness(1.05) drop-shadow(0 2.5px 2.6px rgba(59,42,24,.36))}
 .minimi.is-cheer .mm-f{filter:brightness(1.08) drop-shadow(0 3px 3.4px rgba(59,42,24,.42))}
 /* 2프레임 교차(프레임당 체류) — B · BBC: 싯업 · 바이셉스 컬 · 덤벨로우 · 문고리 밴드로우 */
 /* 여자 미니미 위치 — 요가매트 자유면(실측 quad 741,473·800,506·679,573·618,540 · 중심 709.5,523) 중앙 위 · 날짜별 포즈 중심 보정 (2026-12-29) */
 .minimi--woman{--x:42.7052%;--y:60.7253%;--w:13.3929%}
 .minimi-layer[data-workout="B"] .minimi--woman{--md:1.35s;--x:42.7052%;--y:60.7253%}
-.minimi-layer[data-workout="B"] .minimi--man{--md:1.35s}
+.minimi-layer[data-workout="B"] .minimi--man{--md:1.35s;--x:40.0154% !important}
 .minimi-layer[data-workout="B"] .minimi--sanso{--md:1.35s}
 .minimi-layer[data-workout="B"] .minimi--senior{--md:1.45s}
 /* C · CST: 체스트 프레스(폼롤러 받침) · 숄더 프레스 · 무릎 푸시업 · 트라이셉스 킥백 */
@@ -1573,14 +1578,18 @@ body{line-height:1.62}
 
           <!-- 라운지 미니미 — 싸이월드 미니홈피 감성 4명(청년 여성 · 청년 여성 · 산소 · 어르신 = 남 2 · 여 2) · 12동작 2프레임 스프라이트(투명 PNG) · 오늘의 운동 B/C/L별 동작 자동 연동 · 톡 누르면 응원 말풍선 2.5초 -->
           <div class="minimi-layer" id="minimiLayer" data-workout="B" role="group" aria-label="라운지 미니미 — 오늘의 운동하는 탐습인 친구들 (누르면 응원 한마디)">
-            <!-- 어르신 저항밴드 SVG — B(밴드로우) 날: 문 왼쪽 틈 클립(944.2,457) → 양손 손잡이(버클) 2곳(JS가 2프레임 전환에 맞춰 d 갱신) · C·L 날: 왼쪽 문틈 앵커(944.2,457)에 걸어 둔 대기 상태 (2026-12-29 v3) -->
+            <!-- 어르신 저항밴드 SVG — B(밴드로우) 날: 문 왼쪽 틈 클립(944.2,457) → 분기점 J까지 한 줄(몸통)·매듭 → 양손 손잡이(버클) 2곳까지 두 줄 = 거꾸로 Y자 (JS가 2프레임 전환에 맞춰 d·cx·cy 갱신, 2026-12-31) · C·L 날: 왼쪽 문틈 앵커(944.2,457)에 걸어 둔 대기 상태 (2026-12-29 v3) -->
             <svg class="mm-band" id="mmBand" viewBox="0 0 1344 756" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <!-- B(밴드로우) 날: 문틈 앵커(944.2,457) → 어르신 양손 손잡이(버클) 2곳 · JS가 2프레임 전환에 맞춰 d 갱신 -->
               <g class="mm-band-stretch">
-                <path class="mm-band-line" data-band-end="a" d="M944.2 457 L979.25 570.0"/>
-                <path class="mm-band-hi" data-band-end="a" d="M944.2 457 L979.25 570.0"/>
-                <path class="mm-band-line" data-band-end="b" d="M944.2 457 L993.75 567.0"/>
-                <path class="mm-band-hi" data-band-end="b" d="M944.2 457 L993.75 567.0"/>
+                <!-- 거꾸로 Y자 저항밴드 (2026-12-31) — 문틈 앵커(944.2,457) → 분기점 J까지 한 줄(몸통) → 손잡이 버클 2곳까지 두 줄 · JS가 2프레임(f1↔f2) 전환에 맞춰 d·cx·cy 갱신 -->
+                <path class="mm-band-trunk-hi" data-band-trunk d="M944.20 457.00 L911.37 502.90"/>
+                <path class="mm-band-trunk" data-band-trunk d="M944.20 457.00 L911.37 502.90"/>
+                <path class="mm-band-line" data-band-end="a" d="M911.37 502.90 L873.17 548.81"/>
+                <path class="mm-band-hi" data-band-end="a" d="M911.37 502.90 L873.17 548.81"/>
+                <path class="mm-band-line" data-band-end="b" d="M911.37 502.90 L883.89 548.81"/>
+                <path class="mm-band-hi" data-band-end="b" d="M911.37 502.90 L883.89 548.81"/>
+                <circle class="mm-band-knot" data-band-knot cx="911.37" cy="502.90" r="3.6"/>
+                <circle class="mm-band-knot-hi" data-band-knot cx="911.37" cy="502.90" r="1.15"/>
               </g>
               <!-- C·L(저항밴드 안 쓰는 날): 왼쪽 문틈 앵커 클립(944.2,457)에 걸어 둔 대기 상태 — 클립 위로 걸친 고리 → 두 줄로 축 늘어져 → 아래로 대롱대롱한 D형 손잡이 2개 · 어르신 머리(위 y≈509~) 위에서 끝나게 길이를 맞춤 (2026-12-29 v3) -->
               <g class="mm-band-hang">
@@ -2998,7 +3007,7 @@ body{line-height:1.62}
     });
   })();
 
-  /* ---------- 어르신 저항밴드 — 문 왼쪽 틈 앵커(944.2,457) → 양손 손잡이(버클) 2곳 · B(밴드로우) 날에만 표시 · 2프레임 전환에 맞춰 밴드가 늘고 줄어듦 (2026-12-28) ---------- */
+  /* ---------- 어르신 저항밴드 — 거꾸로 Y자 (2026-12-31): 문 왼쪽 틈 앵커(944.2,457) → 분기점 J까지 한 줄(몸통) → 양손 손잡이(버클) 2곳까지 두 줄 · B(밴드로우) 날에만 표시 · 2프레임 전환에 맞춰 밴드가 늘고 줄어듦 ---------- */
   (function initSeniorBand(){
     var layer = $('#minimiLayer'); if (!layer) return;
     var svg = $('#mmBand'); if (!svg) return;
@@ -3009,6 +3018,10 @@ body{line-height:1.62}
       { els: $$('[data-band-end="a"]', svg), f1: [0.70629, 0.29403], f2: [0.52214, 0.48955] },
       { els: $$('[data-band-end="b"]', svg), f1: [0.85315, 0.29403], f2: [0.60606, 0.50597] }
     ];
+    var TRUNK = $$('[data-band-trunk]', svg);
+    var KNOTS = $$('[data-band-knot]', svg);
+    /* 분기점 J = 앵커 → 양손 중점(M) 사이 SPLIT 지점 (f1: 팽팽하게 뻗은 비율 / f2: 팔 당겨진 비율) */
+    var SPLIT = { 1: 0.5, 2: 0.62 };
     var W = (parseFloat(btn.style.getPropertyValue('--w')) || 5.4315) / 100;   /* 방 너비 대비 캔버스 폭 */
     var X = (parseFloat(btn.style.getPropertyValue('--x')) || 0) / 100;
     var Y = (parseFloat(btn.style.getPropertyValue('--y')) || 0) / 100;
@@ -3023,7 +3036,7 @@ body{line-height:1.62}
       try {
         if (imgA && imgA.getAnimations) {
           var a = imgA.getAnimations();
-          for (var i = 0; i < a.length; i++){
+          for (var i = 0; i < a.length; i++) {
             var ct = a[i].effect && a[i].effect.getComputedTiming ? a[i].effect.getComputedTiming() : null;
             if (ct && typeof ct.progress === 'number') { prog = ct.progress; break; }
           }
@@ -3044,11 +3057,20 @@ body{line-height:1.62}
       var fr = frameIndex();
       if (fr === lastFrame) return;
       lastFrame = fr;
-      for (var i = 0; i < ENDS.length; i++){
+      var pts = [];
+      for (var i = 0; i < ENDS.length; i++) {
         var f = fr === 1 ? ENDS[i].f1 : ENDS[i].f2;
-        var x = X * 1344 + f[0] * BW, y = Y * 756 + f[1] * BH;
-        var d = 'M' + AX.toFixed(2) + ' ' + AY.toFixed(2) + ' L' + x.toFixed(2) + ' ' + y.toFixed(2);
-        for (var j = 0; j < ENDS[i].els.length; j++) ENDS[i].els[j].setAttribute('d', d);
+        pts.push([X * 1344 + f[0] * BW, Y * 756 + f[1] * BH]);
+      }
+      var mx = (pts[0][0] + pts[1][0]) / 2, my = (pts[0][1] + pts[1][1]) / 2;
+      var t = (SPLIT[fr] !== undefined) ? SPLIT[fr] : 0.5;
+      var jx = AX + (mx - AX) * t, jy = AY + (my - AY) * t;
+      var dt = 'M' + AX.toFixed(2) + ' ' + AY.toFixed(2) + ' L' + jx.toFixed(2) + ' ' + jy.toFixed(2);
+      for (var k = 0; k < TRUNK.length; k++) TRUNK[k].setAttribute('d', dt);
+      for (var m = 0; m < KNOTS.length; m++) { KNOTS[m].setAttribute('cx', jx.toFixed(2)); KNOTS[m].setAttribute('cy', jy.toFixed(2)); }
+      for (var i2 = 0; i2 < ENDS.length; i2++) {
+        var d = 'M' + jx.toFixed(2) + ' ' + jy.toFixed(2) + ' L' + pts[i2][0].toFixed(2) + ' ' + pts[i2][1].toFixed(2);
+        for (var j = 0; j < ENDS[i2].els.length; j++) ENDS[i2].els[j].setAttribute('d', d);
       }
     }
     function loop(){ draw(); requestAnimationFrame(loop); }
