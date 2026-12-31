@@ -762,6 +762,23 @@ a.row:hover{border-color:rgba(45,117,176,.55);box-shadow:0 6px 14px rgba(45,117,
 @media (max-width:560px){
   .dl-grid{grid-template-columns:1fr}
 }
+/* 전체 모음 ZIP 강조 카드 (#cal · 2026-12-31) */
+.dl-all{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:13px 16px;border-radius:18px;
+  background:linear-gradient(135deg,var(--blue),#1F5D92);color:#fff;text-decoration:none;
+  box-shadow:0 8px 20px rgba(45,117,176,.26);transition:filter .15s,transform .15s,box-shadow .15s}
+.dl-all:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 10px 24px rgba(45,117,176,.32)}
+.dl-all-ico{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.dl-all-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.dl-all-title{display:block;font-size:clamp(16.5px,1.9vw,18px);font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff}
+.dl-all-sub{display:block;margin-top:2px;font-size:14px;font-weight:600;line-height:1.5;color:#DCEBFA}
+.dl-all-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:11px 18px;border-radius:999px;
+  background:#fff;color:var(--blue-d);font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(12,45,78,.20);transition:background .15s,color .15s}
+.dl-all:hover .dl-all-btn{background:#EAF3FB}
+@media (max-width:560px){
+  .dl-all{flex-wrap:wrap;gap:10px;padding:12px 13px}
+  .dl-all-btn{width:100%;padding:12px 14px;font-size:15.5px}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1119px){
@@ -1832,6 +1849,7 @@ body{line-height:1.62}
       <a class="dl-card" href="../downloads/wp_2027_mobile_iphone.zip?v=20261231b" download="2027_탐습운_모바일배경화면_손글씨_아이폰_1-12월.zip"><span class="dl-ico" aria-hidden="true">📲</span><span class="dl-main"><span class="dl-name">모바일 배경화면 아이폰 (1~12월)</span><span class="dl-meta">ZIP · 12개월 12장 (1290×2796) · 28.4MB · 손글씨</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
       <a class="dl-card" href="../downloads/wp_2027_mobile_galaxy.zip?v=20261231b" download="2027_탐습운_모바일배경화면_손글씨_갤럭시_1-12월.zip"><span class="dl-ico" aria-hidden="true">📲</span><span class="dl-main"><span class="dl-name">모바일 배경화면 갤럭시 (1~12월)</span><span class="dl-meta">ZIP · 12개월 12장 (1080×2400) · 20.6MB · 손글씨</span></span><span class="dl-go">다운로드 <span aria-hidden="true">⤓</span></span></a>
       </div>
+      <a class="dl-all" href="../downloads/wp_2027_all.zip?v=20261231" download="2027_탐습운_달력_배경화면_전체모음.zip"><span class="dl-all-ico" aria-hidden="true">📦</span><span class="dl-all-main"><strong class="dl-all-title">2027 달력 · 배경화면 전체 모음 ZIP</strong><span class="dl-all-sub">A3 인쇄용 · PC 2종 · 태블릿 · 모바일(아이폰·갤럭시 각 12장) · 57.4MB</span></span><span class="dl-all-btn">전체 받기 <span aria-hidden="true">↓</span></span></a>
       <p class="note">버튼을 누르면 파일이 바로 내려받아져요. 모바일 배경화면은 아이폰·갤럭시용 1~12월 손글씨 ZIP으로 나눠 두었어요(각 12장).</p>
 
       <section class="ics-card" aria-labelledby="icsTitle">
